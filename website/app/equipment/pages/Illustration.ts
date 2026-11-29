@@ -1,5 +1,5 @@
-// Resource route: /equipment/img/{blades|rubbers}/<id>.svg. Prerendered to static .svg files, used by cards, detail pages
-// and the Product structured data.
+// Resource route: /equipment/img/{blades|rubbers}/<id>.svg. Prerendered to static .svg files, used by cards and detail
+// pages.
 import type { Route } from "./+types/Illustration";
 import { bladeSvg, rubberSvg } from "../illustrations";
 import { illustrationSubject } from "../store.server";

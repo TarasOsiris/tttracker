@@ -56,10 +56,10 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
         ...(pictured?.blade.photo
           ? { image: absolute(pictured.blade.photo.src) }
           : {}),
+        // Thing, not Product: a Product without offers, review or aggregateRating fails Google's Product snippet check.
         about: [a, b].map((s) => ({
-          "@type": "Product",
+          "@type": "Thing",
           name: full(s),
-          brand: { "@type": "Brand", name: s.brand.name },
           url: absolute(`/equipment/blades/${s.blade.id}`),
         })),
         publisher: { "@type": "Organization", name: APP_NAME },

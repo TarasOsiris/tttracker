@@ -18,7 +18,7 @@ import { BladeInContext, schematicPlies } from "../components/ItemVisuals";
 import { PlyDiagram } from "../components/PlyDiagram";
 import { DASH, construction, fiberLabels, fiberPositionLabels, formatMm, formatWeight, handleLabels } from "../labels";
 import { bladePayload } from "../store.server";
-import { absolute, breadcrumbs, equipmentMeta } from "../utils/seo";
+import { breadcrumbs, equipmentMeta } from "../utils/seo";
 
 export function loader({ params }: Route.LoaderArgs) {
   const payload = bladePayload(params.bladeId);
@@ -39,45 +39,13 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
     description: `${full} specs${specs ? ` (${specs})` : ""}: construction, handles, ${brand.name}'s own ratings and sources. ${blade.summary}`,
     path,
     image: blade.photo && { ...blade.photo, alt: `${full} blade` },
+    // No Product node: Google requires offers, review or aggregateRating on one, and this catalog has no prices or reviews.
     jsonLd: [
       breadcrumbs([
         { name: "Blades", path: "/equipment/blades" },
         { name: brand.name, path: `/equipment/brands/${brand.id}` },
         { name: full, path },
       ]),
-      {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        name: full,
-        brand: { "@type": "Brand", name: brand.name },
-        category: "Table tennis blade",
-        description: blade.summary,
-        url: absolute(path),
-        image: absolute(blade.photo?.src ?? `/equipment/img/blades/${blade.id}.svg`),
-        additionalProperty: [
-          blade.layup && {
-            "@type": "PropertyValue",
-            name: "Composition",
-            value: blade.layup,
-          },
-          blade.plies != null && {
-            "@type": "PropertyValue",
-            name: "Plies",
-            value: blade.plies,
-          },
-          blade.thicknessMm != null && {
-            "@type": "PropertyValue",
-            name: "Thickness",
-            value: blade.thicknessMm,
-            unitCode: "MMT",
-          },
-          blade.weightG && {
-            "@type": "PropertyValue",
-            name: "Nominal weight",
-            value: formatWeight(blade.weightG),
-          },
-        ].filter(Boolean),
-      },
     ],
   });
 };

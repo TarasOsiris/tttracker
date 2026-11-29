@@ -18,7 +18,7 @@ import {
 import { bandRange } from "../hardness";
 import { DASH, formatHardness, formatThicknesses, rubberTypeLabels } from "../labels";
 import { rubberPayload } from "../store.server";
-import { absolute, breadcrumbs, equipmentMeta } from "../utils/seo";
+import { breadcrumbs, equipmentMeta } from "../utils/seo";
 
 export function loader({ params }: Route.LoaderArgs) {
   const payload = rubberPayload(params.rubberId);
@@ -42,39 +42,13 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
     description: `${full} (${rubberTypeLabels[rubber.type].toLowerCase()}) specs: sponge hardness ${formatHardness(rubber.hardness)}, thicknesses, ${brand.name}'s own ratings and sources. ${rubber.summary}`,
     path,
     image: rubber.photo && { ...rubber.photo, alt: `${full} rubber` },
+    // No Product node: Google requires offers, review or aggregateRating on one, and this catalog has no prices or reviews.
     jsonLd: [
       breadcrumbs([
         { name: "Rubbers", path: "/equipment/rubbers" },
         { name: brand.name, path: `/equipment/brands/${brand.id}` },
         { name: full, path },
       ]),
-      {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        name: full,
-        brand: { "@type": "Brand", name: brand.name },
-        category: "Table tennis rubber",
-        description: rubber.summary,
-        url: absolute(path),
-        image: absolute(rubber.photo?.src ?? `/equipment/img/rubbers/${rubber.id}.svg`),
-        additionalProperty: [
-          {
-            "@type": "PropertyValue",
-            name: "Type",
-            value: rubberTypeLabels[rubber.type],
-          },
-          rubber.hardness && {
-            "@type": "PropertyValue",
-            name: "Sponge hardness",
-            value: formatHardness(rubber.hardness),
-          },
-          rubber.spongeThicknesses.length > 0 && {
-            "@type": "PropertyValue",
-            name: "Sponge thicknesses",
-            value: formatThicknesses(rubber),
-          },
-        ].filter(Boolean),
-      },
     ],
   });
 };
