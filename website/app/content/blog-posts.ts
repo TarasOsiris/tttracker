@@ -78,6 +78,81 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "world-youth-championships-2026-wen-ruibo-hana-goda-win-mixed-team-world-cup-chengdu-opens",
+    title: "World Youth Championships 2026: Wen Ruibo, Hana Goda Win; Mixed Team World Cup Starts",
+    seoTitle: "World Youth Championships 2026 Results: Wen Ruibo, Hana Goda; Mixed Team World Cup",
+    description:
+      "Wen Ruibo took three golds at the 2026 World Youth Championships, Egypt's Hana Goda won U19 girls, and the Mixed Team World Cup opened in Chengdu with China 2-0.",
+    published: "2026-11-30",
+    readMinutes: 4,
+    keywords: [
+      "World Youth Championships 2026 results",
+      "Wen Ruibo",
+      "Hana Goda Egypt",
+      "Mixed Team World Cup 2026 Chengdu",
+      "ITTF World Youth Championships Istanbul",
+      "junior table tennis",
+      "table tennis news",
+    ],
+    hero: {
+      ...hero,
+      caption: "A packed arena at the 2026 World Team Table Tennis Championships in London. Archive photo, not from Istanbul or Chengdu.",
+    },
+    intro:
+      "China's Wen Ruibo left Istanbul with three gold medals, and Egypt's Hana Goda beat the Chinese-dominated field to take the Under-19 girls' singles. While the juniors were finishing, the senior Mixed Team World Cup opened in Chengdu, where China started 2-0 with two 8-1 wins.",
+    takeaways: [
+      "**Wen Ruibo's treble:** per Butterfly, he won U19 boys' singles (4-2 over Li Hechen), U19 boys' doubles with Li and U19 mixed doubles with Jiang Yiyi.",
+      "**Hana Goda (Egypt)** beat France's Leana Hochart 4-1 in the U19 girls' singles final.",
+      "**U15 singles:** Japan's Soma Ono won the boys' title and China's Zhu Qihui beat Liu Ziling 4-3 in an all-China girls' final.",
+      "**Mixed Team World Cup:** China opened with 8-1 wins over India and Brazil; Japan and Germany are also 2-0.",
+      "**Eight days of action** in Chengdu, with the top teams reaching the knockout rounds next weekend.",
+    ],
+    sections: [
+      {
+        heading: "Wen Ruibo's three golds in Istanbul",
+        image: {
+          src: "/blog/mixed-doubles-yog-2018.webp",
+          width: 1000,
+          height: 666,
+          alt: "Wang Chuqin in a red China shirt stretching to reach a ball at the table during a youth mixed doubles final",
+          caption: "Wang Chuqin in the 2018 Youth Olympics mixed doubles final. Archive photo from Buenos Aires, not from Istanbul.",
+          credit: "Marcus Cyron, CC BY-SA 3.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:Table_tennis_at_the_2018_Summer_Youth_Olympics_%E2%80%93_Mixed_Final_Doubles_114.jpg",
+        },
+        blocks: [
+          "[Butterfly's wrap-up](https://butterflyonline.com/ruibo-and-goda-take-top-prizes-at-world-youth-championships/) says Wen Ruibo won every match in the U19 boys' singles, with rounds of 4-0, 4-0, 4-0 and 4-1 before a 4-2 final win over his compatriot Li Hechen. He also took the boys' doubles with Li and the mixed doubles with Jiang Yiyi, for three golds. Jiang and Yao Ruixuan (spelled Ruixian in an earlier report) won the U19 girls' doubles.",
+          "**Why it matters:** the same names keep topping China's junior ladder, and they will soon be knocking on the senior door. Compare with the [team results from earlier in the week](/blog/world-youth-championships-2026-istanbul-china-three-team-titles-japan-u15-boys-usa-bronze).",
+        ],
+      },
+      {
+        heading: "Hana Goda breaks the Chinese run",
+        blocks: [
+          "Egypt's Hana Goda beat France's Leana Hochart 4-1 in the U19 girls' singles final, per Butterfly. In the U15 events, Japan's Soma Ono beat Chinese Taipei's Chen Kai-Cheng for the boys' title (the article lists the score as 4-1 twice, so treat it with care), and Zhu Qihui beat Liu Ziling 4-3 in an all-China girls' final. Zhu also won mixed doubles with Liu Zhang.",
+          "The U15 doubles went to Spain's Alexander Malov with Malaysia's Lai Yong Ren (boys) and France's Albane Rochut and Eva Lam (girls). Counting only the golds Butterfly names, China took nine of the 14 events. We did not find an official medal table. See the [ITTF World Youth Championships on Wikipedia](https://en.wikipedia.org/wiki/ITTF_World_Youth_Championships) for history.",
+          "**Why it matters:** a gold for Egypt in the U19 girls' event is the kind of result that shows the gap is closing outside Asia.",
+        ],
+      },
+      {
+        heading: "Mixed Team World Cup: China 2-0 in Chengdu",
+        blocks: [
+          "[Butterfly's first-day report](https://butterflyonline.com/ittf-mixed-team-world-cup-early-action/) says China beat India 8-1 and Brazil 8-1, while Japan and Germany are also 2-0. Hong Kong is 2-0 as well, and Team USA is 1-1 after losing to Chinese Taipei and beating Australia 8-7. The report covers the first of eight days, with the top teams moving to the knockout rounds the following weekend. We could not confirm full groups or the schedule.",
+          "**Why it matters:** mixed team is on the programme for the 2028 Olympics, so every group match is practice for LA. Background in our [Chengdu preview](/blog/mixed-team-world-cup-2026-chengdu-what-happened-2025-china-japan-8-1-20-teams).",
+        ],
+      },
+      {
+        heading: "Learn from the juniors",
+        blocks: [
+          "Wen Ruibo's run is a lesson in consistency: win the first three balls and the match usually follows. Log your own matches in [Ping Pong & Table Tennis Log](/), copy a reliable serve from the [serve library](/serves), study [spin](/spins), work through the [drills](/drills) and test yourself in the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Butterfly: Ruibo and Goda take top prizes at World Youth Championships", url: "https://butterflyonline.com/ruibo-and-goda-take-top-prizes-at-world-youth-championships/" },
+      { label: "Butterfly: ITTF Mixed Team World Cup, early action", url: "https://butterflyonline.com/ittf-mixed-team-world-cup-early-action/" },
+      { label: "Wikipedia: ITTF World Youth Championships", url: "https://en.wikipedia.org/wiki/ITTF_World_Youth_Championships" },
+    ],
+  },
+  {
     slug: "world-youth-championships-2026-istanbul-china-three-team-titles-japan-u15-boys-usa-bronze",
     title: "World Youth Championships 2026: China Win 3 Team Titles, Japan Take U15 Boys",
     seoTitle: "ITTF World Youth Championships 2026 Istanbul: Team Results, China, Japan, USA",
