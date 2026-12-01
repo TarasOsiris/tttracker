@@ -78,6 +78,94 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "wtt-finals-hong-kong-2026-preview-kai-tak-arena-draw-format-mixed-doubles-pairs",
+    title: "WTT Finals Hong Kong 2026 Preview: Format, Field and Mixed Doubles Pairs",
+    seoTitle: "WTT Finals Hong Kong 2026 Preview: Kai Tak Arena, Format, Players",
+    description:
+      "WTT Finals Hong Kong starts 9 December at Kai Tak Arena: 16 men, 16 women, 8 mixed doubles pairs and $1.3M prize money. Format, who is in and what to watch.",
+    published: "2026-12-01",
+    readMinutes: 4,
+    keywords: [
+      "WTT Finals Hong Kong 2026",
+      "WTT Finals preview",
+      "Kai Tak Arena table tennis",
+      "WTT Finals mixed doubles",
+      "Wang Chuqin Sun Yingsha",
+      "Harimoto defending champion",
+      "table tennis news",
+    ],
+    hero: {
+      src: "/blog/jang-woo-jin-montpellier.webp",
+      width: 1200,
+      height: 675,
+      alt: "Jang Woo-jin of South Korea in a green and purple shirt stretching over the net to reach a short ball",
+      caption: "Jang Woo-jin, one of the men named in the Finals field. Archive photo from the 2017 Asian Table Tennis Championships, not from Hong Kong.",
+      credit: "Xiaoyu Tang, CC BY-SA 2.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Jang_Woo-jin_ATTC2017_1.jpeg",
+    },
+    intro:
+      "One week from tomorrow, the best 16 men and 16 women of the season meet in Hong Kong. The WTT Finals have moved to the brand-new Kai Tak Arena, which holds about 4,000 fewer fans than the old Coliseum, so tickets for 9-13 December may go fast.",
+    takeaways: [
+      "**Dates and venue:** 9-13 December 2026 at Kai Tak Arena, Kai Tak Sports Park. The move from the Hong Kong Coliseum was reported by [Sportcal](https://www.sportcal.com/news/wtt-finals-move-to-kai-tak-arena-in-second-year-of-hong-kong-hosting-deal/) in September.",
+      "**Smaller room:** Kai Tak Arena is about 4,000 seats smaller than the Coliseum's 10,000. The 2025 Finals drew a reported 87,000 fans.",
+      "**Format:** 16-player knockout singles draws and 8 mixed doubles pairs in two round-robin groups of four, per a third-party guide.",
+      "**Prize money:** a reported $1.3 million across the three events.",
+      "**Mixed doubles:** Qiu Dang/Sabine Winter are listed in place of Chinese Taipei's Lin Yun-ju/Cheng I-ching. The host wildcard was not announced.",
+    ],
+    sections: [
+      {
+        heading: "A new home for the season finale",
+        blocks: [
+          "[Sportcal](https://www.sportcal.com/news/wtt-finals-move-to-kai-tak-arena-in-second-year-of-hong-kong-hosting-deal/) reports that 2026 is the second year of a three-year Hong Kong hosting deal, and that the Coliseum is shifting toward concerts. The Finals therefore move to Kai Tak Arena. The article notes the smaller capacity could affect attendance and ticket prices.",
+          "**Why it matters:** a tighter arena should mean a louder one, and home hopes rest on [Wong Chun Ting](https://en.wikipedia.org/wiki/Wong_Chun_Ting) and Doo Hoi Kem in mixed doubles.",
+        ],
+      },
+      {
+        heading: "Format: no easy rounds",
+        image: {
+          ...wangManyuImage,
+          caption: "Wang Manyu, listed in the women's field. Archive photo from 2016, not from Hong Kong.",
+        },
+        blocks: [
+          "According to the [Global Game Guide](https://www.globalgameguide.com/article/wtt-finals-hong-kong-2026-guide), men's and women's singles are 16-player single-elimination draws played best of seven games. Mixed doubles has 8 pairs, 7 direct qualifiers plus a host wildcard, split into two groups of four. The top two from each group go through to the semifinals, in best-of-five matches. The mixed final is on Saturday 12 December and the singles finals on Sunday 13 December.",
+          "That guide is not an official WTT document, so check [worldtabletennis.com](https://www.worldtabletennis.com) for the draw and session times, which had not been published when I looked.",
+        ],
+      },
+      {
+        heading: "Who is in (as of 17 November)",
+        blocks: [
+          "The same guide lists [Wang Chuqin](https://en.wikipedia.org/wiki/Wang_Chuqin), Zhou Qihao and Wen Ruibo for China among the men, alongside [Félix Lebrun](https://en.wikipedia.org/wiki/F%C3%A9lix_Lebrun), Sora Matsushima, [Tomokazu Harimoto](https://en.wikipedia.org/wiki/Tomokazu_Harimoto), Truls Möregårdh, Hugo Calderano, Lin Yun-ju and Jang Woo-jin. For the women it names [Sun Yingsha](https://en.wikipedia.org/wiki/Sun_Yingsha), [Wang Manyu](https://en.wikipedia.org/wiki/Wang_Manyu), Wang Yidi, Kuai Man, Chen Xingtong, Chen Yi and Shi Xunyao, plus Japan's Miwa Harimoto, [Hina Hayata](https://en.wikipedia.org/wiki/Hina_Hayata), Satsuki Odo, Hitomi Sato and Honoka Hashimoto, and Korea's Shin Yu-bin. Zhu Yuling (Macao, China) is also listed.",
+          "That is more than 16 women, so the list is a snapshot and not the final draw. Compare with our [earlier qualifier list](/blog/wtt-finals-hong-kong-2026-qualified-players-lebrun-harimoto-sun-yingsha), and expect withdrawals and replacements.",
+        ],
+      },
+      {
+        heading: "Mixed doubles: the pairs",
+        blocks: [
+          "Direct qualifiers named: Lim Jong-hoon/Shin Yu-bin, Wong Chun Ting/Doo Hoi Kem, Hugo Calderano/Bruna Takahashi, Manush Shah/Diya Chitale, Alvaro Robles/Maria Xiao and Qiu Dang/Sabine Winter. The guide says Qiu and Winter replaced Lin Yun-ju/Cheng I-ching, who withdrew, citing Sing Tao Headline. Wang Chuqin and Sun Yingsha are a theoretical wildcard pick; nothing is confirmed.",
+          "**Why it matters:** last year's mixed final went to South Korea, which beat China's top pair 3-0 in a major upset. Round-robin groups mean one bad night won't end a run.",
+        ],
+      },
+      {
+        heading: "Mixed Team World Cup runs alongside",
+        blocks: [
+          "The Chengdu event is still under way: [Butterfly's day-one report](https://butterflyonline.com/ittf-mixed-team-world-cup-early-action/) had China 2-0 with two 8-1 wins. Details in [our opener](/blog/world-youth-championships-2026-wen-ruibo-hana-goda-win-mixed-team-world-cup-chengdu-opens).",
+        ],
+      },
+      {
+        heading: "Watch like a player",
+        blocks: [
+          "In a best-of-seven between two top-16 players, the first three balls decide most rallies. Track your own serve and receive wins in [Ping Pong & Table Tennis Log](/), pick up new variations in the [serve library](/serves), learn [spin](/spins), run the [drills](/drills) and test yourself in the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Sportcal: WTT Finals move to Kai Tak Arena", url: "https://www.sportcal.com/news/wtt-finals-move-to-kai-tak-arena-in-second-year-of-hong-kong-hosting-deal/" },
+      { label: "Global Game Guide: WTT Finals Hong Kong 2026 guide (third party)", url: "https://www.globalgameguide.com/article/wtt-finals-hong-kong-2026-guide" },
+      { label: "Butterfly: ITTF Mixed Team World Cup, early action", url: "https://butterflyonline.com/ittf-mixed-team-world-cup-early-action/" },
+      { label: "World Table Tennis", url: "https://www.worldtabletennis.com" },
+    ],
+  },
+  {
     slug: "world-youth-championships-2026-wen-ruibo-hana-goda-win-mixed-team-world-cup-chengdu-opens",
     title: "World Youth Championships 2026: Wen Ruibo, Hana Goda Win; Mixed Team World Cup Starts",
     seoTitle: "World Youth Championships 2026 Results: Wen Ruibo, Hana Goda; Mixed Team World Cup",
