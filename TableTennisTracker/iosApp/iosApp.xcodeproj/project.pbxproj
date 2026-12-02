@@ -707,7 +707,7 @@
 			repositoryURL = "https://github.com/PostHog/posthog-ios.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.41.0;
+				minimumVersion = 4.2.4;
 			};
 		};
 		6019B9C865509F0291F3D2E3 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
@@ -715,7 +715,7 @@
 			repositoryURL = "https://github.com/getsentry/sentry-cocoa.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 8.57.3;
+				minimumVersion = 9.36.0;
 			};
 		};
 		7D6B4F1A25E84C0BA9D3F602 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
@@ -723,7 +723,7 @@
 			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 5.88.0;
+				minimumVersion = 5.106.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

@@ -17,7 +17,7 @@ class AndroidAnalyticsService(
 		if (isEnabled) {
 			val apiKey = BuildConfig.POSTHOG_API_KEY
 			if (apiKey.isNotBlank()) {
-				val config = PostHogAndroidConfig(apiKey = apiKey, host = POSTHOG_HOST)
+				val config = PostHogAndroidConfig(projectToken = apiKey, host = POSTHOG_HOST)
 				PostHogAndroid.setup(application, config)
 			}
 		}

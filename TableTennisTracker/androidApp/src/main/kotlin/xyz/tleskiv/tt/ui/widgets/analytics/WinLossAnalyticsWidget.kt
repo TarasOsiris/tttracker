@@ -65,7 +65,7 @@ fun WinLossAnalyticsWidget(stats: SummaryStats) {
 						values = listOf(stats.matchesWon.toFloat(), stats.matchesLost.toFloat()),
 						modifier = Modifier.size(160.dp),
 						slice = { index ->
-							DefaultSlice(color = colors[index], hoverExpandFactor = 1.05f, hoverElement = {})
+							DefaultSlice(color = colors[index], hoverExpandFactor = 1.05f)
 						},
 						holeSize = 0.6f,
 						label = {},

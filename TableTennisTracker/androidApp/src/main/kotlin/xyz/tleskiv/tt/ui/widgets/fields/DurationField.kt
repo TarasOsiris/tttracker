@@ -5,6 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,6 +25,12 @@ private const val DurationSliderSteps = (MaxDurationMinutes - MinDurationMinutes
 
 @Composable
 fun DurationField(durationMinutes: Int, onDurationChange: (Int) -> Unit) {
+	val sliderState = rememberSliderState(
+		durationMinutes.toFloat(),
+		steps = DurationSliderSteps,
+		trackRange = MinDurationMinutes.toFloat()..MaxDurationMinutes.toFloat()
+	)
+	sliderState.value = durationMinutes.toFloat()
 	Column {
 		Row(
 			modifier = Modifier.fillMaxWidth(),
@@ -40,12 +47,10 @@ fun DurationField(durationMinutes: Int, onDurationChange: (Int) -> Unit) {
 		}
 		Spacer(modifier = Modifier.height(8.dp))
 		Slider(
-			value = durationMinutes.toFloat(),
+			state = sliderState,
 			onValueChange = {
 				onDurationChange((it / DurationStepMinutes).roundToInt() * DurationStepMinutes)
 			},
-			valueRange = MinDurationMinutes.toFloat()..MaxDurationMinutes.toFloat(),
-			steps = DurationSliderSteps,
 			track = { SliderDefaults.Track(sliderState = it, drawTick = { _, _ -> }) },
 			modifier = Modifier.fillMaxWidth().testTag(TestTags.DURATION_SLIDER)
 		)

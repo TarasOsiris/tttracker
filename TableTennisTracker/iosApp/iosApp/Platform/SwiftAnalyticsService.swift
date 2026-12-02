@@ -22,7 +22,7 @@ final class SwiftAnalyticsService: NSObject, AnalyticsService {
         super.init()
 
         if shouldEnable {
-            let config = PostHogConfig(apiKey: apiKey, host: Self.host)
+            let config = PostHogConfig(projectToken: apiKey, host: Self.host)
             PostHogSDK.shared.setup(config)
         }
     }
