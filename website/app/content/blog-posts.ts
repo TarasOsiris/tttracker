@@ -78,6 +78,92 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "mixed-team-world-cup-2026-chengdu-group-stage-china-japan-unbeaten-france-sweden-8-7",
+    title: "Mixed Team World Cup 2026: China and Japan Unbeaten, France Edge Sweden 8-7",
+    seoTitle: "Mixed Team World Cup 2026 Chengdu Group Stage: China, Japan, France 8-7 Sweden",
+    description:
+      "Mixed Team World Cup 2026 in Chengdu: China and Japan lead their groups with perfect records, France edged Sweden 8-7 and Britain beat India 8-3. Full picture.",
+    published: "2026-12-03",
+    readMinutes: 4,
+    keywords: [
+      "Mixed Team World Cup 2026 results",
+      "Mixed Team World Cup Chengdu group stage",
+      "China Japan mixed team table tennis",
+      "France Sweden 8-7 table tennis",
+      "Great Britain Mixed Team World Cup",
+      "ITTF Mixed Team World Cup standings",
+      "table tennis news",
+    ],
+    hero: {
+      src: "/blog/wang-chuqin-2016.webp",
+      width: 1200,
+      height: 675,
+      alt: "Teenage Wang Chuqin in a blue and orange shirt clenching his fist and shouting after winning a point",
+      caption: "Wang Chuqin celebrating a point as a teenager in 2016. Archive photo, not from Chengdu.",
+      credit: "XIAOYU TANG, CC BY-SA 2.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Wang_Chuqin_ACTTC2016_1.jpeg",
+    },
+    intro:
+      "Four days into the Mixed Team World Cup in Chengdu, China and Japan have not lost a match, and the tightest result of the day was France squeezing past Sweden 8-7 on Thursday. The knockout rounds start this weekend, so the group tables are already telling us who will be fighting for medals.",
+    takeaways: [
+      "**Group 1:** China has won all its matches so far, including 8-1 over South Korea (1 Dec), 8-2 over France (2 Dec) and 8-0 over Croatia (3 Dec).",
+      "**Group 2:** Japan is also unbeaten, with 8-4 over Germany and 8-0 over Chinese Taipei (2 Dec).",
+      "**Tight one:** France beat Sweden 8-7 on 3 December.",
+      "**Britain:** Great Britain beat India 8-3 on 3 December and Croatia 8-6 a day earlier.",
+      "**Next:** the event runs to 6 December; WTT Finals Hong Kong starts 9 December.",
+    ],
+    sections: [
+      {
+        heading: "China and Japan set the pace",
+        blocks: [
+          "According to [Wikipedia's event page](https://en.wikipedia.org/wiki/2026_ITTF_Mixed_Team_World_Cup), which was still being updated mid-event, China leads Group 1 with a perfect record and Japan leads Group 2 the same way. China beat South Korea 8-1 on 1 December and France 8-2 on 2 December; Korea and France sit just behind it in the table.",
+          "In Group 2, Japan beat Germany 8-4 on 30 November and shut out Chinese Taipei 8-0 on 2 December. Germany, who took bronze in 2025, and Russia are right behind in the standings.",
+          "**Why it matters:** the format is a race to eight games, so a dominant start usually decides the tie. The top two in each group reach the semifinals, with the Group 1 winner facing the Group 2 runner-up.",
+        ],
+      },
+      {
+        heading: "France 8-7 Sweden: the closest match",
+        blocks: [
+          "On 3 December France edged Sweden 8-7, a one-game margin on 3 December (Russia also beat Chinese Taipei 8-7 earlier in the week). France had already lost 8-2 to China a day earlier, so the win keeps them in the hunt for a top-two spot. Sweden, on the other hand, are 2-5 after losing 8-2 to South Korea and 8-3 to Croatia.",
+          "Remember that results after 3 December were still being filled in when I checked, so final group positions may differ. See the [official schedule](https://www.ittf.com/wp-content/uploads/2026/10/2026_XTWC_Schedule_final_neutral.pdf) for the latest.",
+        ],
+      },
+      {
+        heading: "Britain, India and Croatia",
+        image: {
+          src: "/blog/mixed-doubles-yog-2018.webp",
+          width: 1000,
+          height: 666,
+          alt: "Wang Chuqin in a red China shirt stretching to reach a ball at the table during the mixed doubles final in Buenos Aires",
+          caption: "Wang Chuqin in the 2018 Youth Olympics mixed doubles final against Japan's Miu Hirano and Tomokazu Harimoto. Archive photo from Buenos Aires, not from Chengdu.",
+          credit: "Marcus Cyron, CC BY-SA 3.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:Table_tennis_at_the_2018_Summer_Youth_Olympics_%E2%80%93_Mixed_Final_Doubles_114.jpg",
+        },
+        blocks: [
+          "Great Britain had a rough start, losing 8-1 to South Korea, 8-0 to France and 8-0 to China, but bounced back with an 8-6 win over Croatia on 2 December and an 8-3 win over India on 3 December. See our [GB squad preview](/blog/mixed-team-world-cup-chengdu-2026-great-britain-squad-preview-china-japan) for who is playing.",
+          "India beat Sweden 8-5 on 2 December but lost to Britain, while Croatia, last year's story of the group stage, lost to France and China this week.",
+        ],
+      },
+      {
+        heading: "What comes next",
+        blocks: [
+          "The knockout and ranking matches finish on 6 December. A week later, the best singles players of the season gather for [WTT Finals Hong Kong](/blog/wtt-finals-hong-kong-2026-preview-kai-tak-arena-draw-format-mixed-doubles-pairs), 9-13 December. Many of the same names will be there.",
+        ],
+      },
+      {
+        heading: "Watch like a player",
+        blocks: [
+          "Team ties come down to who wins the first three balls of each rally. Log your own serve and receive results in [Ping Pong & Table Tennis Log](/), find new serves in the [serve library](/serves), study [spin](/spins), try the [drills](/drills) and test yourself in the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Wikipedia: 2026 ITTF Mixed Team World Cup (results as of 3 December)", url: "https://en.wikipedia.org/wiki/2026_ITTF_Mixed_Team_World_Cup" },
+      { label: "ITTF: Mixed Team World Cup 2026 schedule (PDF)", url: "https://www.ittf.com/wp-content/uploads/2026/10/2026_XTWC_Schedule_final_neutral.pdf" },
+      { label: "World Table Tennis", url: "https://www.worldtabletennis.com" },
+    ],
+  },
+  {
     slug: "wtt-finals-hong-kong-2026-preview-kai-tak-arena-draw-format-mixed-doubles-pairs",
     title: "WTT Finals Hong Kong 2026 Preview: Format, Field and Mixed Doubles Pairs",
     seoTitle: "WTT Finals Hong Kong 2026 Preview: Kai Tak Arena, Format, Players",
