@@ -78,6 +78,85 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "mixed-team-world-cup-2026-chengdu-semifinal-line-up-china-9-0-japan-germany-russia",
+    title: "Mixed Team World Cup 2026 Semifinals: China 9-0, Russia Edge Romania 8-7",
+    seoTitle: "Mixed Team World Cup 2026 Chengdu: Semifinal Line-Up, China 8-0 Sweden, Russia 8-7 Romania",
+    description:
+      "Mixed Team World Cup 2026 in Chengdu: China finish group play 9-0 after 8-0 over Sweden, Russia beat Romania 8-7 and the semifinals are set for 5 December.",
+    published: "2026-12-04",
+    readMinutes: 4,
+    keywords: [
+      "Mixed Team World Cup 2026 semifinals",
+      "Mixed Team World Cup Chengdu results",
+      "China Sweden 8-0 table tennis",
+      "Russia Romania 8-7 table tennis",
+      "Japan Germany mixed team",
+      "ITTF Mixed Team World Cup standings",
+      "table tennis news",
+    ],
+    hero,
+    intro:
+      "China have not dropped a tie in Chengdu: an 8-0 whitewash of Sweden on 4 December made it nine wins from nine. At the other end of the drama scale, Russia squeaked past Romania 8-7 and the United States edged Poland by the same score. The semifinals start on 5 December.",
+    takeaways: [
+      "**China** are 9-0 in Group 1 after 8-0 over Sweden on 4 December.",
+      "**Japan** lead Group 2 at 8-0 going into their last two ties of the group.",
+      "**Russia 8-7 Romania** and **USA 8-7 Poland** were the tight ones on 4 December.",
+      "**Hong Kong** beat Great Britain 8-4 and India beat Brazil 8-2.",
+      "**Next:** semifinals on 5 December, final on 6 December, then WTT Finals Hong Kong from 9 December.",
+    ],
+    sections: [
+      {
+        heading: "China: nine from nine",
+        blocks: [
+          "According to [Wikipedia's event page](https://en.wikipedia.org/wiki/2026_ITTF_Mixed_Team_World_Cup), China's group record reads 72-8 in games, with the 8-0 win over Sweden the latest result. Since 29 November China have beaten Brazil, India, Hong Kong, South Korea, Great Britain, France, Croatia, Singapore and now Sweden.",
+          "**Why it matters:** the Group 1 winner meets the Group 2 runner-up in the semifinal, and the page lists that as Germany, Chinese Taipei or Russia, depending on the last results.",
+        ],
+      },
+      {
+        heading: "Korea and France settle second place",
+        image: {
+          ...lebrunInline,
+          caption: "Félix Lebrun in action. Archive photo from the 2022 European Championships in Munich, not from Chengdu.",
+        },
+        blocks: [
+          "South Korea and France both entered the final night of Group 1 at 7-1 and played each other on 4 December at 19:30, but no score had been listed when I checked. Whoever wins takes the semifinal against Japan, so [France's squad](/blog/wtt-finals-hong-kong-2026-qualified-players-lebrun-harimoto-sun-yingsha) has plenty to play for.",
+        ],
+      },
+      {
+        heading: "Russia 8-7 Romania, USA 8-7 Poland",
+        blocks: [
+          "Group 2 produced both nail-biters of the day. Russia beat Romania 8-7 in the morning session to reach 7-2, and the United States beat Poland 8-7. Elsewhere Slovakia won 8-0 over Egypt and India beat Brazil 8-2.",
+          "Japan sit on 8-0 with Australia still to play, and Germany (7-1) face Chinese Taipei in the last tie of the group, which will decide who meets China.",
+          "Results after the morning session were not final when I checked, so see the [official schedule](https://www.ittf.com/wp-content/uploads/2026/10/2026_XTWC_Schedule_final_neutral.pdf) for the latest.",
+        ],
+      },
+      {
+        heading: "Hong Kong beat Great Britain",
+        blocks: [
+          "Hong Kong took Great Britain 8-4 on 4 December, leaving both in the placement matches. Britain's earlier wins over Brazil, India, Croatia and Sweden kept them above Croatia, India and Sweden. Read our [GB squad preview](/blog/mixed-team-world-cup-chengdu-2026-great-britain-squad-preview-china-japan).",
+        ],
+      },
+      {
+        heading: "What comes next",
+        blocks: [
+          "Semifinals are on 5 December and the final on 6 December. Then the season's best singles players head to [WTT Finals Hong Kong](/blog/wtt-finals-hong-kong-2026-preview-kai-tak-arena-draw-format-mixed-doubles-pairs), 9-13 December at Kai Tak Arena, where Wang Chuqin and Sun Yingsha are in the mixed doubles by wild card.",
+        ],
+      },
+      {
+        heading: "Watch like a player",
+        blocks: [
+          "Team ties are won by the first three balls. Log your serve and receive results in [Ping Pong & Table Tennis Log](/), explore the [serve library](/serves), study [spin](/spins), try the [drills](/drills) and take the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Wikipedia: 2026 ITTF Mixed Team World Cup (results as of 4 December)", url: "https://en.wikipedia.org/wiki/2026_ITTF_Mixed_Team_World_Cup" },
+      { label: "ITTF: Mixed Team World Cup 2026 schedule (PDF)", url: "https://www.ittf.com/wp-content/uploads/2026/10/2026_XTWC_Schedule_final_neutral.pdf" },
+      { label: "Sportcal: WTT Finals move to Kai Tak Arena", url: "https://www.sportcal.com/news/wtt-finals-move-to-kai-tak-arena-in-second-year-of-hong-kong-hosting-deal/" },
+      { label: "World Table Tennis", url: "https://www.worldtabletennis.com" },
+    ],
+  },
+  {
     slug: "mixed-team-world-cup-2026-chengdu-group-stage-china-japan-unbeaten-france-sweden-8-7",
     title: "Mixed Team World Cup 2026: China and Japan Unbeaten, France Edge Sweden 8-7",
     seoTitle: "Mixed Team World Cup 2026 Chengdu Group Stage: China, Japan, France 8-7 Sweden",
