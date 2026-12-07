@@ -78,6 +78,90 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "mixed-team-world-cup-2026-final-china-beat-japan-8-1-fourth-straight-title",
+    title: "Mixed Team World Cup 2026 Final: China Beat Japan 8-1 for a Fourth Straight Title",
+    seoTitle: "Mixed Team World Cup 2026: China 8-1 Japan, Korea Take Bronze",
+    description:
+      "China beat Japan 8-1 in Chengdu to win a fourth straight Mixed Team World Cup. Japan edged Korea 8-6 in the semifinals and Korea beat Germany 8-3 for bronze.",
+    published: "2026-12-07",
+    readMinutes: 4,
+    keywords: [
+      "Mixed Team World Cup 2026 final",
+      "China Japan 8-1 table tennis",
+      "Mixed Team World Cup Chengdu result",
+      "Wang Chuqin Sun Yingsha",
+      "Korea bronze Mixed Team World Cup",
+      "WTT Finals Hong Kong 2026",
+      "table tennis news",
+    ],
+    hero: {
+      src: "/blog/wang-chuqin-2016.webp",
+      width: 1200,
+      height: 675,
+      alt: "Teenage Wang Chuqin in a blue and orange shirt clenching his fist and shouting after winning a point",
+      caption: "Wang Chuqin celebrating a point as a teenager in 2016. Archive photo, not from Chengdu.",
+      credit: "XIAOYU TANG, CC BY-SA 2.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Wang_Chuqin_ACTTC2016_1.jpeg",
+    },
+    intro:
+      "Four editions, four titles. China beat Japan 8-1 in Chengdu on 6 December to win the Mixed Team World Cup for the fourth year running, finishing the event unbeaten. The only real wobble came a day earlier, when Japan survived South Korea 8-6 to reach the final.",
+    takeaways: [
+      "**Final:** China 8-1 Japan on 6 December, a fourth straight title and an unbeaten run (11-0 per the ITTF).",
+      "**Semifinals:** China 8-1 Germany; Japan 8-6 South Korea.",
+      "**Bronze:** South Korea beat Germany 8-3, per the Wikipedia bracket.",
+      "**Next:** WTT Finals Hong Kong, 9-13 December at Kai Tak Arena.",
+    ],
+    sections: [
+      {
+        heading: "The final: China 8-1 Japan",
+        blocks: [
+          "According to the [ITTF report](https://www.ittf.com/2026/12/06/china-storm-past-japan-to-capture-historic-fourth-consecutive-ittf-mixed-team-world-cup-title/) (I could only read the search snippet, as the page returned an error), Lin Shidong and Kuai Man won the opening game of the mixed doubles against Sora Matsushima and Satsuki Odo 11-6. China took the tie 8-1 and the title with it.",
+          "**Why it matters:** mixed team is on the programme for the 2028 Olympics, and China have now won every edition of this event since 2023. Japan are the closest challengers, but the gap in the final looked wide again.",
+        ],
+      },
+      {
+        heading: "Semifinals: Germany held to one game, Japan survive Korea",
+        image: {
+          src: "/blog/harimoto-tomokazu.webp",
+          width: 1000,
+          height: 666,
+          alt: "Young Tomokazu Harimoto crouching over the table about to serve during a practice session",
+          caption: "Tomokazu Harimoto serving, in an archive photo from 2017. Not from Chengdu.",
+          credit: "Peter Porai-Koshits, CC BY-SA 4.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:ITTF_World_Tour_2017_German_Open_Harimoto_Tomokazu_02.jpg",
+        },
+        blocks: [
+          "China beat Germany 8-1 on 5 December. Lin Shidong and Kuai Man won the doubles 11-6, 11-7, 11-5 over Nina Mittelham and Benedikt Duda, and [Sun Yingsha](https://en.wikipedia.org/wiki/Sun_Yingsha) beat Sabine Winter 11-8, 11-9, 11-7. [Wang Chuqin](https://en.wikipedia.org/wiki/Wang_Chuqin) beat Patrick Franziska 2-1 in a best-of-three game match, 11-4, 11-9, 6-11.",
+          "Japan beat South Korea 8-6 in the other semifinal. Yoo Yerin and Lim Jong-hoon won the mixed doubles 2-1 over Odo and Matsushima, and [Tomokazu Harimoto](https://en.wikipedia.org/wiki/Tomokazu_Harimoto) beat Jang Woo-jin 2-1 (7-11, 14-12, 7-11 from Jang's side). I could only see part of the tie.",
+        ],
+      },
+      {
+        heading: "Bronze to Korea",
+        blocks: [
+          "The Wikipedia bracket lists South Korea 8-3 Germany in the bronze match. I could not see match-by-match scores. Germany took bronze in 2025, so missing the podium is a step back for them, even after a strong group stage.",
+        ],
+      },
+      {
+        heading: "What comes next",
+        blocks: [
+          "The stars move straight to Hong Kong. [WTT Finals Hong Kong](/blog/wtt-finals-hong-kong-2026-preview-kai-tak-arena-draw-format-mixed-doubles-pairs) runs 9-13 December at Kai Tak Arena, where Wang Chuqin and Sun Yingsha have a mixed doubles wild card. See also who [qualified](/blog/wtt-finals-hong-kong-2026-qualified-players-lebrun-harimoto-sun-yingsha).",
+        ],
+      },
+      {
+        heading: "Watch like a player",
+        blocks: [
+          "Team ties turn on serve and receive. Track yours in [Ping Pong & Table Tennis Log](/), browse the [serve library](/serves), learn [spin](/spins), run the [drills](/drills) and test yourself with the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "ITTF: China storm past Japan for a fourth consecutive title (search snippet only)", url: "https://www.ittf.com/2026/12/06/china-storm-past-japan-to-capture-historic-fourth-consecutive-ittf-mixed-team-world-cup-title/" },
+      { label: "Wikipedia: 2026 ITTF Mixed Team World Cup", url: "https://en.wikipedia.org/wiki/2026_ITTF_Mixed_Team_World_Cup" },
+      { label: "Particle: China beats Germany 8-1 in the semifinal", url: "https://particle.news/story/china-beats-germany-8-1-in-chengdu-mixed-team-world-cup-semifinal" },
+      { label: "Sportcal: WTT Finals move to Kai Tak Arena", url: "https://www.sportcal.com/news/wtt-finals-move-to-kai-tak-arena-in-second-year-of-hong-kong-hosting-deal/" },
+    ],
+  },
+  {
     slug: "mixed-team-world-cup-2026-chengdu-semifinal-line-up-china-9-0-japan-germany-russia",
     title: "Mixed Team World Cup 2026 Semifinals: China 9-0, Russia Edge Romania 8-7",
     seoTitle: "Mixed Team World Cup 2026 Chengdu: Semifinal Line-Up, China 8-0 Sweden, Russia 8-7 Romania",
