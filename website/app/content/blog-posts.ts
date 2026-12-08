@@ -78,6 +78,96 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates",
+    title: "Table Tennis 2027 Calendar: Doubles World Cup, Astana Worlds and Every Smash Date",
+    seoTitle: "Table Tennis 2027 Calendar: Dates for Worlds, Smashes & Doubles World Cup",
+    description:
+      "Your 2027 table tennis calendar: Singles World Cup from 29 March, a new Doubles World Cup on 19-25 April, Astana Worlds 22-30 May, plus WTT Smash and Finals dates.",
+    published: "2026-12-08",
+    readMinutes: 5,
+    keywords: [
+      "table tennis 2027 calendar",
+      "WTT 2027 calendar",
+      "Doubles World Cup 2027",
+      "World Table Tennis Championships Astana 2027",
+      "WTT Singapore Smash 2027",
+      "WTT Beijing Smash 2027",
+      "LA 2028 table tennis qualification",
+      "WTT Finals Hong Kong 2027",
+    ],
+    hero: {
+      src: "/blog/asian-games-2026-arena.webp",
+      width: 1200,
+      height: 675,
+      alt: "Packed arena with several blue table tennis courts in play at a World Team Table Tennis Championships",
+      caption: "A packed arena at the 2026 World Team Table Tennis Championships in London. Archive photo, not from a 2027 event.",
+      credit: "Bearas, CC BY-SA 4.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:2026_World_Team_Table_Tennis_Championships_20260503_135123.jpg",
+    },
+    intro:
+      "Table tennis is getting its own World Cup for doubles. The 2027 calendar, released by the ITTF and WTT, adds a Doubles World Cup in April, sends the World Championships to Kazakhstan for the first time and ends the year with another Mixed Team World Cup, a direct route to the LA 2028 Olympics. Here is the season in date order, so you can plan your viewing (and your own practice).",
+    takeaways: [
+      "**New Doubles World Cup, 19-25 April,** with men's, women's and mixed doubles, built as a rehearsal for LA 2028.",
+      "**World Championships Finals in Astana, 22-30 May,** the first time Kazakhstan hosts the event.",
+      "**Singles World Cup opens the season's big dates from 29 March;** WTT Smashes run in Singapore, the USA, Sweden and Beijing.",
+      "**Mixed Team World Cup, 28 November-5 December,** and the WTT Finals in Hong Kong on 7-12 December.",
+      "Dates come from Chinese-language reports of the official calendar; several venues are still to be announced.",
+    ],
+    sections: [
+      {
+        heading: "The big four: World Cups and the Worlds",
+        blocks: [
+          "The ITTF and WTT [unveiled the 2027 calendar](https://www.ittf.com/2026/09/01/ittf-and-wtt-unveil-2027-table-tennis-calendar/) on 1 September, and a [China News Service report](https://m.gmw.cn/2026-09/02/content_1304557644.htm) lists the headline events. The Singles World Cup runs from 29 March to 4 April. The new **Doubles World Cup** follows on 19-25 April, the first World Cup-level event to include men's, women's and mixed doubles. The **World Championships Finals** are in Astana, Kazakhstan, on 22-30 May, the first time the event is held there.",
+          "A longer WTT listing reported by [QQ News](https://news.qq.com/rain/a/20261003A072V200) puts the Singles World Cup in Montpellier and the Doubles World Cup in Macau. Treat those venues as reported, not confirmed, and check [worldtabletennis.com](https://www.worldtabletennis.com) before booking travel.",
+          "**Why it matters:** the ITTF says the Doubles World Cup is a key part of preparing for the 2028 Los Angeles Olympics, where men's and women's doubles return to the programme.",
+        ],
+      },
+      {
+        heading: "The WTT season: Smash and Champions dates",
+        image: {
+          src: "/blog/swedish-open-doubles-2018.webp",
+          width: 1200,
+          height: 675,
+          alt: "Two doubles pairs in a match at a table tennis tournament, with players crouched ready to receive and serve",
+          caption: "A doubles match at the 2018 Swedish Open. Archive photo, not from 2027.",
+          credit: "Haxpett, CC BY 4.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:Swedish_Open_Championships,_2018_01.jpg",
+        },
+        blocks: [
+          "According to the QQ News listing, the biggest WTT dates are:",
+          {
+            list: [
+              "**WTT Singapore Smash:** 18-28 February.",
+              "**WTT US Smash:** 25 June-4 July, venue still to be announced.",
+              "**WTT Sweden Smash:** 5-15 August.",
+              "**WTT Astana Champions:** 24-29 August, the first WTT Champions event in Astana.",
+              "**WTT Beijing Smash:** 30 September-10 October.",
+            ],
+          },
+          "Smaller events fill the gaps, such as WTT Chongqing Champions (9-14 March), WTT Ljubljana Star Contender (8-13 June) and a WTT German Star Contender (9-14 November). The same report says the German Champions event is dropped.",
+        ],
+      },
+      {
+        heading: "How the year ends",
+        blocks: [
+          "The **Mixed Team World Cup** runs 28 November to 5 December, and the ITTF says teams compete there for places in the mixed team event at LA 2028. Chengdu is listed as the host, as it was for [this year's edition](/blog/mixed-team-world-cup-2026-final-china-beat-japan-8-1-fourth-straight-title). The **WTT Finals** are listed in Hong Kong on 7-12 December, and the World Youth Championships on 12-19 December (venue not stated).",
+          "This year's Finals start tomorrow. Read our [WTT Finals Hong Kong 2026 preview](/blog/wtt-finals-hong-kong-2026-preview-kai-tak-arena-draw-format-mixed-doubles-pairs) for the pairs and format.",
+        ],
+      },
+      {
+        heading: "Plan your 2027 on the table",
+        blocks: [
+          "With doubles in the spotlight, now is the time to find a partner. Log every session and match in [Ping Pong & Table Tennis Log](/), build a reliable short serve from the [serve library](/serves), learn to read [spin](/spins), run the [drills](/drills) and check your rules knowledge in the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "ITTF: 2027 calendar announcement", url: "https://www.ittf.com/2026/09/01/ittf-and-wtt-unveil-2027-table-tennis-calendar/" },
+      { label: "China News Service via GMW (Chinese): 2027 international calendar", url: "https://m.gmw.cn/2026-09/02/content_1304557644.htm" },
+      { label: "QQ News (Chinese): full 2027 calendar", url: "https://news.qq.com/rain/a/20261003A072V200" },
+    ],
+  },
+  {
     slug: "mixed-team-world-cup-2026-final-china-beat-japan-8-1-fourth-straight-title",
     title: "Mixed Team World Cup 2026 Final: China Beat Japan 8-1 for a Fourth Straight Title",
     seoTitle: "Mixed Team World Cup 2026: China 8-1 Japan, Korea Take Bronze",
