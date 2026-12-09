@@ -78,6 +78,84 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "wtt-finals-hong-kong-2026-draw-seeds-wang-manyu-hayata-harimoto-lin-yun-ju-matsushima-jorgic",
+    title: "WTT Finals Hong Kong 2026 Draw: Wang Manyu vs Hayata, Harimoto vs Lin Yun-ju",
+    seoTitle: "WTT Finals Hong Kong 2026 Draw: Seeds, Round of 16 and Day One",
+    description:
+      "WTT Finals Hong Kong opens today at Kai Tak Arena: Wang Manyu faces Hina Hayata, Harimoto meets Lin Yun-ju, Matsushima plays Jorgic. Seeds, schedule, ranking points.",
+    published: "2026-12-09",
+    readMinutes: 4,
+    keywords: [
+      "WTT Finals Hong Kong 2026 draw",
+      "WTT Finals seeds",
+      "Wang Manyu Hina Hayata",
+      "Harimoto Lin Yun-ju",
+      "Matsushima Jorgic",
+      "Kai Tak Arena table tennis",
+      "WTT Finals schedule",
+      "table tennis news",
+    ],
+    hero: {
+      ...hero,
+      caption: "A packed arena at the 2026 World Team Table Tennis Championships in London. Archive photo, not from Hong Kong.",
+    },
+    intro:
+      "The season-ending WTT Finals start today at Hong Kong's Kai Tak Arena, and the draw has already thrown up a heavyweight opener: defending women's champion Wang Manyu plays Japan's Hina Hayata in the round of 16. Five days, $1.3 million and the year's last big ranking points are on the line.",
+    takeaways: [
+      "**When:** 9-13 December 2026, Kai Tak Arena, Hong Kong. Singles start in the round of 16 on day one, with the finals on Sunday 13 December.",
+      "**Seeds:** men's Matsushima, Harimoto, Wang Chuqin, Lebrun; women's Wang Manyu, Sun Yingsha, Miwa Harimoto, Kuai Man (per Wikipedia).",
+      "**Defending champions:** Tomokazu Harimoto (men), Wang Manyu (women), Lim Jong-hoon/Shin Yu-bin (mixed doubles).",
+      "**Early ties reported:** Wang Manyu v Hayata, Harimoto v Lin Yun-ju, Matsushima v Jorgic, Lebrun v Möregårdh, Sun Yingsha v Chen Xingtong.",
+      "**Check the official draw:** third-party pages disagree on details such as the mixed doubles format.",
+    ],
+    sections: [
+      {
+        heading: "The ties everyone is talking about",
+        blocks: [
+          "According to [Olympics.com](https://www.olympics.com/en/news/wtt-finals-2026-how-to-watch-table-tennis-lebrun-matsushima-sun-yingsha-wang-manyu) coverage as summarised in search results, [Wang Manyu](https://en.wikipedia.org/wiki/Wang_Manyu) begins her quest for a third straight title against [Hina Hayata](https://en.wikipedia.org/wiki/Hina_Hayata). On the men's side, [Tomokazu Harimoto](https://en.wikipedia.org/wiki/Tomokazu_Harimoto), the defending champion and second seed, meets Chinese Taipei's Lin Yun-ju, while top seed Sora Matsushima opens his bid for a first year-end title against Slovenia's Darko Jorgić.",
+          "[Félix Lebrun](https://en.wikipedia.org/wiki/F%C3%A9lix_Lebrun) against Truls Möregårdh is another early men's tie, and Sun Yingsha sits at the other end of the women's draw against fellow Chinese player Chen Xingtong. **Why it matters:** with only 16 players per draw, every round of 16 match is already a top-20 clash.",
+        ],
+      },
+      {
+        heading: "Seeds and defending champions",
+        image: {
+          ...harimotoImage,
+          caption: "Tomokazu Harimoto, defending men's champion, in an archive photo from 2017. Not from Hong Kong.",
+        },
+        blocks: [
+          "[Wikipedia's event page](https://en.wikipedia.org/wiki/WTT_Finals_2026) lists the men's seeds as Matsushima, Harimoto, [Wang Chuqin](https://en.wikipedia.org/wiki/Wang_Chuqin) and Lebrun, and the women's as Wang Manyu, [Sun Yingsha](https://en.wikipedia.org/wiki/Sun_Yingsha), Miwa Harimoto and Kuai Man. Lim Jong-hoon/Shin Yu-bin of Korea are top seeds in mixed doubles, with Hong Kong's Wong Chun Ting/Doo Hoi Kem second.",
+          "The page's bracket text is fragmented, so treat individual pairings as provisional until you see the draw on [worldtabletennis.com](https://www.worldtabletennis.com).",
+        ],
+      },
+      {
+        heading: "Schedule, format and what is at stake",
+        image: {
+          ...wangManyuImage,
+          caption: "Wang Manyu, chasing a third straight Finals title. Archive photo from 2016, not from Hong Kong.",
+        },
+        blocks: [
+          "[PingSunday's guide](https://pingsunday.com/wtt-finals-hong-kong-2026/) puts the singles round of 16 on 9-11 December, quarterfinals and the mixed doubles final on Saturday 12 December, and semifinals plus both singles finals on Sunday 13 December. Sessions reportedly start at 12:00 and 18:00 Hong Kong time. The guide lists ranking points of 1,500 for the champion, 1,050 for the runner-up, 680 for semifinalists, 450 for quarterfinalists and 100 for round-of-16 losers.",
+          "**A caveat:** the Global Game Guide describes mixed doubles as two round-robin groups of four, while Wikipedia shows a knockout bracket. We could not confirm which is right. Check the official WTT draw before planning your viewing.",
+        ],
+      },
+      {
+        heading: "How to follow along",
+        blocks: [
+          "Results had not been published when this article went live, so we are not predicting any. Our [preview](/blog/wtt-finals-hong-kong-2026-preview-kai-tak-arena-draw-format-mixed-doubles-pairs) covers the venue move, and the [qualifier list](/blog/wtt-finals-hong-kong-2026-qualified-players-lebrun-harimoto-sun-yingsha) shows how the fields were set.",
+          "Watching best-of-seven matches between top players is a free lesson in serve and third-ball patterns. Log your own matches in [Ping Pong & Table Tennis Log](/), steal ideas from the [serve library](/serves), learn [spin](/spins), run the [drills](/drills) and try the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Wikipedia: WTT Finals 2026", url: "https://en.wikipedia.org/wiki/WTT_Finals_2026" },
+      { label: "Olympics.com: WTT Finals 2026, how to watch", url: "https://www.olympics.com/en/news/wtt-finals-2026-how-to-watch-table-tennis-lebrun-matsushima-sun-yingsha-wang-manyu" },
+      { label: "PingSunday: WTT Finals Hong Kong 2026 schedule and players (search snippet)", url: "https://pingsunday.com/wtt-finals-hong-kong-2026/" },
+      { label: "Global Game Guide: WTT Finals Hong Kong 2026 guide (third party)", url: "https://www.globalgameguide.com/article/wtt-finals-hong-kong-2026-guide" },
+      { label: "SCMP: WTT Finals Hong Kong, China No 1 (search snippet)", url: "https://scmp.com/sport/other-sport/article/3377177/wtt-finals-hong-kong-china-no-1-rivals-make-it-fun-time-table-tennis" },
+      { label: "World Table Tennis", url: "https://www.worldtabletennis.com" },
+    ],
+  },
+  {
     slug: "table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates",
     title: "Table Tennis 2027 Calendar: Doubles World Cup, Astana Worlds and Every Smash Date",
     seoTitle: "Table Tennis 2027 Calendar: Dates for Worlds, Smashes & Doubles World Cup",
