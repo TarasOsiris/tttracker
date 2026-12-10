@@ -78,6 +78,74 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "wtt-finals-hong-kong-2026-mixed-doubles-quarterfinals-calderano-takahashi-beat-lim-shin-wang-chuqin-sun-yingsha",
+    title: "WTT Finals Hong Kong 2026 Mixed Doubles: Calderano/Takahashi Stun Lim/Shin",
+    seoTitle: "WTT Finals 2026 Mixed Doubles: Defending Champions Lim/Shin Knocked Out",
+    description:
+      "WTT Finals Hong Kong mixed doubles quarterfinals: Calderano/Takahashi beat defending champions Lim/Shin 3-1, Wang Chuqin/Sun Yingsha and Lin/Cheng advance.",
+    published: "2026-12-10",
+    readMinutes: 4,
+    keywords: [
+      "WTT Finals Hong Kong 2026 mixed doubles",
+      "Calderano Takahashi Lim Shin",
+      "Wang Chuqin Sun Yingsha mixed doubles",
+      "Lin Yun-ju Cheng I-ching",
+      "WTT Finals results",
+      "Kai Tak Arena table tennis",
+      "table tennis news",
+    ],
+    hero: {
+      ...hero,
+      caption: "A packed arena at the 2026 World Team Table Tennis Championships in London. Archive photo, not from Hong Kong.",
+    },
+    intro:
+      "The top seeds are gone. Brazil's Hugo Calderano and Bruna Takahashi beat defending mixed doubles champions Lim Jong-hoon and Shin Yu-bin of Korea 3-1 in the WTT Finals quarterfinals in Hong Kong, while China's wildcard pair Wang Chuqin and Sun Yingsha kept rolling.",
+    takeaways: [
+      "**Upset:** Calderano/Takahashi (BRA) beat top seeds and defending champions Lim/Shin (KOR) 3-1: 11-9, 12-10, 8-11, 11-9.",
+      "**China through:** Wang Chuqin/Sun Yingsha, the host-wildcard pair, beat Dang Qiu/Sabine Winter (GER) 3-1.",
+      "**Chinese Taipei too:** Lin Yun-ju/Cheng I-ching beat Álvaro Robles/María Xiao (ESP) 3-1.",
+      "**Still to come:** semifinals and the mixed doubles final on Saturday 12 December; singles finals on Sunday 13 December.",
+      "**Caveat:** scores come from Wikipedia's event page, whose tables are hard to read, so check worldtabletennis.com.",
+    ],
+    sections: [
+      {
+        heading: "Brazil end the Korean reign",
+        blocks: [
+          "Lim Jong-hoon and Shin Yu-bin arrived as the top seeds and the 2025 champions. According to [Wikipedia's WTT Finals 2026 page](https://en.wikipedia.org/wiki/WTT_Finals_2026), they lost to [Hugo Calderano](https://en.wikipedia.org/wiki/Hugo_Calderano) and Bruna Takahashi 11-9, 12-10, 8-11, 11-9.",
+          "Two deuce-style games in the first two sets decided it. **Why it matters:** mixed doubles is a sprint, and a pair who win the tight ends of games usually beat the pair with better individual rankings.",
+        ],
+      },
+      {
+        heading: "Wang Chuqin and Sun Yingsha stay on course",
+        image: {
+          src: "/blog/mixed-doubles-yog-2018.webp",
+          width: 1000,
+          height: 666,
+          alt: "Wang Chuqin in a red China shirt stretching to reach a ball at the table during the mixed doubles final in Buenos Aires",
+          caption: "Wang Chuqin in a mixed doubles final at the 2018 Youth Olympics. Archive photo from Buenos Aires, not from Hong Kong.",
+          credit: "Marcus Cyron, CC BY-SA 3.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:Table_tennis_at_the_2018_Summer_Youth_Olympics_%E2%80%93_Mixed_Final_Doubles_114.jpg",
+        },
+        blocks: [
+          "[Wang Chuqin](https://en.wikipedia.org/wiki/Wang_Chuqin) and [Sun Yingsha](https://en.wikipedia.org/wiki/Sun_Yingsha) dropped the first game 8-11 to Germany's Dang Qiu and Sabine Winter, then took the next three 11-3, 11-5, 11-3 for a 3-1 win. That is a 22-point swing in three games.",
+          "Lin Yun-ju and Cheng I-ching of Chinese Taipei beat Spain's Álvaro Robles and María Xiao 11-8, 6-11, 11-4, 11-5 to complete the picture of the semifinal line-up, although the remaining quarterfinal pairing and the semifinal draw could not be read reliably from our source.",
+        ],
+      },
+      {
+        heading: "What to watch next",
+        blocks: [
+          "Singles are the bigger draw: Wang Manyu opens her bid for a third straight title and Harimoto defends his men's crown. See our [day-one draw guide](/blog/wtt-finals-hong-kong-2026-draw-seeds-wang-manyu-hayata-harimoto-lin-yun-ju-matsushima-jorgic) and the [event preview](/blog/wtt-finals-hong-kong-2026-preview-kai-tak-arena-draw-format-mixed-doubles-pairs). We could not confirm singles scores, so we are not reporting any.",
+          "Doubles rewards clean receives and quick positioning. Log your own doubles sessions in [Ping Pong & Table Tennis Log](/), borrow serves from the [serve library](/serves), study [spin](/spins), run the [drills](/drills) and test yourself with the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Wikipedia: WTT Finals 2026", url: "https://en.wikipedia.org/wiki/WTT_Finals_2026" },
+      { label: "World Table Tennis: WTT Finals Hong Kong", url: "https://www.worldtabletennis.com/hongkong" },
+      { label: "Olympics.com: WTT Finals 2026, how to watch", url: "https://www.olympics.com/en/news/wtt-finals-2026-how-to-watch-table-tennis-lebrun-matsushima-sun-yingsha-wang-manyu" },
+    ],
+  },
+  {
     slug: "wtt-finals-hong-kong-2026-draw-seeds-wang-manyu-hayata-harimoto-lin-yun-ju-matsushima-jorgic",
     title: "WTT Finals Hong Kong 2026 Draw: Wang Manyu vs Hayata, Harimoto vs Lin Yun-ju",
     seoTitle: "WTT Finals Hong Kong 2026 Draw: Seeds, Round of 16 and Day One",
