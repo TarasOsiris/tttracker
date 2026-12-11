@@ -78,6 +78,64 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "wtt-finals-hong-kong-2026-felix-lebrun-knocked-out-moregard-4-2-calderano-beats-zhou-qihao",
+    title: "WTT Finals Hong Kong 2026: Félix Lebrun Out First Round, Moregard Wins 4-2",
+    seoTitle: "WTT Finals 2026: Lebrun Stunned by Moregard 4-2 in Hong Kong",
+    description:
+      "Félix Lebrun lost 4-2 to Truls Moregard in his opening WTT Finals match in Hong Kong, while Hugo Calderano beat Zhou Qihao 4-2. Facts, context and what to watch.",
+    published: "2026-12-11",
+    readMinutes: 3,
+    keywords: [
+      "Félix Lebrun WTT Finals 2026",
+      "Truls Moregard Lebrun 4-2",
+      "Hugo Calderano Zhou Qihao",
+      "WTT Finals Hong Kong results",
+      "Kai Tak Arena table tennis",
+      "table tennis news",
+      "WTT Finals men's singles",
+    ],
+    hero: lebrunHero,
+    intro:
+      "France's Félix Lebrun came to Hong Kong as the top-ranked player on the French team and left after one match. French outlets report that Sweden's Truls Moregard beat him 4-2 in the opening round of the WTT Finals on 10 December, an early exit that CNews calls the end of his season.",
+    takeaways: [
+      "**Upset:** Truls Moregard beat Félix Lebrun 4-2 in the first round of the men's singles, per Ouest-France and CNews.",
+      "**Moregard moves on:** a Swedish report has him in the quarterfinals.",
+      "**Calderano wins too:** Hugo Calderano beat Zhou Qihao 4-2 (9-11, 7-11, 12-10, 11-5, 11-9, 11-9), coming back from 0-2 down.",
+      "**Schedule:** the event runs 9-13 December at Kai Tak Arena; singles finals are on Sunday 13 December.",
+      "**Caveat:** several sites blocked us, so the Lebrun match is sourced from headlines and search snippets and has no game scores here.",
+    ],
+    sections: [
+      {
+        heading: "Lebrun's season ends at the first hurdle",
+        blocks: [
+          "[Félix Lebrun](https://en.wikipedia.org/wiki/F%C3%A9lix_Lebrun) lost to [Truls Moregard](https://en.wikipedia.org/wiki/Truls_M%C3%B6reg%C3%A5rd) 4-2, according to [Ouest-France](https://www.ouest-france.fr/sport/tennis-de-table/felix-lebrun/direct-felix-lebrun-truls-moregardh-suivez-le-premier-match-du-francais-aux-wtt-finals-en-live-3b9545ba-7480-45db-bf5e-0fa04cd62c16) and [CNews](https://www.cnews.fr/sport/2026-12-10/tennis-de-table-la-terrible-desillusion-de-felix-lebrun-aux-wtt-finals-1969951), who both describe an exit from the start of the tournament. A Swedish report says Moregard is now in the quarterfinals.",
+          "**Why it matters:** the WTT Finals field is only the season's top players, so there is no easy first round. A 4-2 loss means Lebrun was in the match, but a best-of-seven punishes one bad stretch.",
+        ],
+      },
+      {
+        heading: "Calderano fights back from 0-2",
+        image: lebrunInline,
+        blocks: [
+          "[Hugo Calderano](https://en.wikipedia.org/wiki/Hugo_Calderano) of Brazil lost the first two games to Zhou Qihao (9-11, 7-11), then won four straight, 12-10, 11-5, 11-9 and 11-9, for a 4-2 win, per [Wikipedia's WTT Finals 2026 page](https://en.wikipedia.org/wiki/WTT_Finals_2026).",
+          "He also beat the mixed doubles top seeds with Bruna Takahashi a day earlier, see our [mixed doubles report](/blog/wtt-finals-hong-kong-2026-mixed-doubles-quarterfinals-calderano-takahashi-beat-lim-shin-wang-chuqin-sun-yingsha).",
+        ],
+      },
+      {
+        heading: "What to watch next",
+        blocks: [
+          "Semifinals and finals come over the weekend. Our [draw guide](/blog/wtt-finals-hong-kong-2026-draw-seeds-wang-manyu-hayata-harimoto-lin-yun-ju-matsushima-jorgic) has the bracket as it stood on day one. We did not confirm other singles scores, so we report none.",
+          "Coming back from 0-2 is a skill you can train. Track your own comebacks in [Ping Pong & Table Tennis Log](/), practise receive with the [serve library](/serves), learn [spin](/spins), run the [drills](/drills) and test yourself with the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "CNews: la terrible désillusion de Félix Lebrun aux WTT Finals", url: "https://www.cnews.fr/sport/2026-12-10/tennis-de-table-la-terrible-desillusion-de-felix-lebrun-aux-wtt-finals-1969951" },
+      { label: "Ouest-France: Lebrun éliminé d'entrée aux WTT Finals", url: "https://www.ouest-france.fr/sport/tennis-de-table/felix-lebrun/direct-felix-lebrun-truls-moregardh-suivez-le-premier-match-du-francais-aux-wtt-finals-en-live-3b9545ba-7480-45db-bf5e-0fa04cd62c16" },
+      { label: "Möregårdh reaches WTT Finals quarterfinal after beating Lebrun", url: "https://www.newsminimalist.com/articles/moregardh-reaches-wtt-finals-quarterfinal-in-hong-kong-after-beating-lebrun-7fca46b4" },
+      { label: "Wikipedia: WTT Finals 2026", url: "https://en.wikipedia.org/wiki/WTT_Finals_2026" },
+    ],
+  },
+  {
     slug: "wtt-finals-hong-kong-2026-mixed-doubles-quarterfinals-calderano-takahashi-beat-lim-shin-wang-chuqin-sun-yingsha",
     title: "WTT Finals Hong Kong 2026 Mixed Doubles: Calderano/Takahashi Stun Lim/Shin",
     seoTitle: "WTT Finals 2026 Mixed Doubles: Defending Champions Lim/Shin Knocked Out",
