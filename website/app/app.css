@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./more-apps.css";
 /* Self-hosted fonts, split by script with unicode-range like Google Fonts: a page downloads only the subsets its
    text uses, and scripts the fonts lack (Arabic, CJK, Cyrillic for Poppins) fall back to the system font. */
 @import "@fontsource/poppins/400.css";

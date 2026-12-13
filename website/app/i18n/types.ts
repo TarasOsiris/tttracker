@@ -164,7 +164,7 @@ export type Messages = {
     /** Link to the English-only changelog. */
     changelog: string;
     /** "More apps from us": the heading and a short descriptor per app (`moreApps` in content/site.ts). */
-    moreApps: { title: string; sibling: string; routines: string; captionsBro: string; screenshotBro: string; allApps: string };
+    moreApps: { title: string; sibling: string; routines: string; captionsBro: string; screenshotBro: string; menagerie: string; comingSoon: string; allApps: string };
   };
   blog: {
     title: string;

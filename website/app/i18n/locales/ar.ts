@@ -292,6 +292,8 @@ export const ar: Messages = {
       routines: "قوائم مهام قابلة لإعادة الاستخدام لروتينك",
       captionsBro: "محرر فيديو لـ iPhone مع ترجمة نصية بالذكاء الاصطناعي",
       screenshotBro: "صانع لقطات شاشة لـ App Store وGoogle Play",
+      menagerie: "سجل رعاية وتذكيرات لجميع الحيوانات الأليفة",
+      comingSoon: "قريبًا",
       allApps: "جميع تطبيقاتنا",
     },
   },

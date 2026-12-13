@@ -292,6 +292,8 @@ export const zhTw: Messages = {
       routines: "可重複使用的例行清單",
       captionsBro: "內建 AI 字幕的 iPhone 影片編輯器",
       screenshotBro: "App Store 與 Google Play 截圖製作工具",
+      menagerie: "各類寵物的照護紀錄與提醒",
+      comingSoon: "即將推出",
       allApps: "我們的所有 App",
     },
   },

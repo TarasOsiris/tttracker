@@ -296,6 +296,8 @@ export const tr: Messages = {
       routines: "Rutinler için tekrar kullanılabilir kontrol listeleri",
       captionsBro: "Yapay zekâ altyazılı iPhone video düzenleyici",
       screenshotBro: "App Store ve Google Play ekran görüntüsü oluşturucu",
+      menagerie: "Her evcil hayvan için bakım günlüğü ve hatırlatmalar",
+      comingSoon: "Yakında",
       allApps: "Tüm uygulamalarımız",
     },
   },

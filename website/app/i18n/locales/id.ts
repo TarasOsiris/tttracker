@@ -296,6 +296,8 @@ export const id: Messages = {
       routines: "Checklist yang bisa dipakai ulang untuk rutinitas",
       captionsBro: "Editor video iPhone dengan subtitle AI",
       screenshotBro: "Pembuat screenshot App Store dan Google Play",
+      menagerie: "Catatan dan pengingat perawatan semua hewan peliharaan",
+      comingSoon: "Segera hadir",
       allApps: "Semua aplikasi kami",
     },
   },

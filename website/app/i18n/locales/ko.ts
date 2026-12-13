@@ -292,6 +292,8 @@ export const ko: Messages = {
       routines: "루틴을 위한 재사용 체크리스트",
       captionsBro: "AI 자막 iPhone 동영상 편집기",
       screenshotBro: "App Store·Google Play 스크린샷 제작 도구",
+      menagerie: "모든 반려동물의 돌봄 기록과 알림",
+      comingSoon: "출시 예정",
       allApps: "모든 앱 보기",
     },
   },

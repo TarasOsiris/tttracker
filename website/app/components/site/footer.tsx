@@ -157,14 +157,27 @@ export function SiteFooter() {
       </div>
       <div className="border-t">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-          <h3 className="font-display text-sm font-semibold">{t.footer.moreApps.title}</h3>
-          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-5 text-sm sm:gap-x-10 md:grid-cols-3 lg:grid-cols-5">
+          <h3 className="font-display text-lg font-semibold">{t.footer.moreApps.title}</h3>
+          <ul className="more-apps">
             {moreApps.map((app) => (
-              <li key={app.url}>
+              <li key={app.slug}>
                 {/* Followed links to our own sites, so no noreferrer. */}
-                <a href={app.url} target="_blank" rel="noopener" className="group block">
-                  <span className="font-medium text-foreground underline-offset-2 group-hover:underline">{app.name}</span>{" "}
-                  <span className="mt-0.5 block text-muted-foreground">{t.footer.moreApps[app.key]}</span>
+                <a
+                  href={app.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="more-app"
+                  style={{ "--app": app.color } as React.CSSProperties}
+                >
+                  <img src={`/more-apps/${app.slug}.webp`} alt="" width={56} height={56} loading="lazy" decoding="async" className="more-app-icon" />
+                  <span className="more-app-text">
+                    <span className="more-app-name">
+                      {app.name}
+                      {app.comingSoon && <span className="more-app-soon">{t.footer.moreApps.comingSoon}</span>}
+                    </span>
+                    <span className="more-app-desc">{t.footer.moreApps[app.key]}</span>
+                    {app.platforms && <span className="more-app-platforms">{app.platforms}</span>}
+                  </span>
                 </a>
               </li>
             ))}

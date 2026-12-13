@@ -41,19 +41,30 @@ export const links = {
   checklistRoutines: "https://routines.smashyapps.com/",
   captionsBro: "https://captionsbro.app/",
   screenshotBro: "https://screenshotbro.app/",
+  menagerie: "https://pet.smashyapps.com/",
 };
 
 /**
  * Our other apps for the footer's "More apps from us", most relevant first, ending with the Smashy Apps catalog.
- * `key` picks the descriptor in `t.footer.moreApps`; app names stay untranslated.
+ * `key` picks the descriptor in `t.footer.moreApps`; app names stay untranslated. `slug` names the App Store icon in
+ * public/more-apps/ and `color` tints the card. Drop `comingSoon` when the app is in the stores.
  */
-export const moreApps = [
-  { key: "sibling", name: "Tennis Tracker", url: links.tennisTracker },
-  { key: "routines", name: "Checklist Routines", url: links.checklistRoutines },
-  { key: "captionsBro", name: "Captions Bro", url: links.captionsBro },
-  { key: "screenshotBro", name: "Screenshot Bro", url: links.screenshotBro },
-  { key: "allApps", name: "Smashy Apps", url: links.smashyApps },
-] as const;
+export const moreApps: {
+  slug: string;
+  key: "sibling" | "routines" | "menagerie" | "captionsBro" | "screenshotBro" | "allApps";
+  name: string;
+  url: string;
+  color: string;
+  platforms?: string;
+  comingSoon?: boolean;
+}[] = [
+  { slug: "tennis-tracker", key: "sibling", name: "Tennis Tracker", url: links.tennisTracker, color: "#a3b818", platforms: "iPhone · iPad · Android" },
+  { slug: "checklist-routines", key: "routines", name: "Checklist Routines", url: links.checklistRoutines, color: "#2f9e44", platforms: "iPhone · iPad · Android" },
+  { slug: "menagerie", key: "menagerie", name: "Menagerie", url: links.menagerie, color: "#d9733a", platforms: "iPhone · Android", comingSoon: true },
+  { slug: "captions-bro", key: "captionsBro", name: "Captions Bro", url: links.captionsBro, color: "#a855f7", platforms: "iPhone · iPad · Mac · Android" },
+  { slug: "screenshot-bro", key: "screenshotBro", name: "Screenshot Bro", url: links.screenshotBro, color: "#3b82f6", platforms: "iPhone · iPad · Mac" },
+  { slug: "smashy-apps", key: "allApps", name: "Smashy Apps", url: links.smashyApps, color: "#0b6be0" },
+];
 
 /** The developer's own profiles, shown as icons in the footer. */
 export const socials = {

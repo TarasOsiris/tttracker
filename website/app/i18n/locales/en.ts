@@ -292,6 +292,8 @@ export const en: Messages = {
       routines: "Reusable checklists for routines",
       captionsBro: "iPhone video editor with AI captions",
       screenshotBro: "App Store and Google Play screenshot maker",
+      menagerie: "Care log and reminders for every pet",
+      comingSoon: "Coming soon",
       allApps: "All our apps",
     },
   },

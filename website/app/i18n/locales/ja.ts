@@ -292,6 +292,8 @@ export const ja: Messages = {
       routines: "ルーティン用の繰り返し使えるチェックリスト",
       captionsBro: "AI字幕付きのiPhone動画編集アプリ",
       screenshotBro: "App Store・Google Play用スクリーンショット作成",
+      menagerie: "あらゆるペットのケア記録とリマインダー",
+      comingSoon: "近日公開",
       allApps: "すべてのアプリ",
     },
   },

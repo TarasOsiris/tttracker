@@ -292,6 +292,8 @@ export const it: Messages = {
       routines: "Checklist riutilizzabili per le tue routine",
       captionsBro: "Editor video per iPhone con sottotitoli IA",
       screenshotBro: "Creatore di screenshot per App Store e Google Play",
+      menagerie: "Diario delle cure e promemoria per ogni animale",
+      comingSoon: "In arrivo",
       allApps: "Tutte le nostre app",
     },
   },

@@ -292,6 +292,8 @@ export const uk: Messages = {
       routines: "Багаторазові чеклисти для рутин",
       captionsBro: "Відеоредактор для iPhone із ШІ-субтитрами",
       screenshotBro: "Скриншоти для App Store і Google Play",
+      menagerie: "Щоденник догляду й нагадування для кожного улюбленця",
+      comingSoon: "Незабаром",
       allApps: "Усі наші застосунки",
     },
   },

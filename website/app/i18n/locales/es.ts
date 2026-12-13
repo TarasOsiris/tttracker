@@ -294,6 +294,8 @@ export const es: Messages = {
       routines: "Listas reutilizables para tus rutinas",
       captionsBro: "Editor de vídeo para iPhone con subtítulos IA",
       screenshotBro: "Creador de capturas para App Store y Google Play",
+      menagerie: "Diario de cuidados y recordatorios para toda mascota",
+      comingSoon: "Próximamente",
       allApps: "Todas nuestras apps",
     },
   },

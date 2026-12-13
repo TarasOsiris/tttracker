@@ -1,0 +1,130 @@
+/* Footer "More apps from us": one card per app, tinted with the app's own color (--app, set on the card).
+   Our six app sites share this block; each site maps the --shelf-* tokens to its own theme. */
+.more-apps {
+  --shelf-card: var(--card);
+  --shelf-line: var(--border);
+  --shelf-fg: var(--foreground);
+  --shelf-muted: var(--muted-foreground);
+  --shelf-focus: var(--ring);
+  --shelf-radius: var(--radius-xl);
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .more-apps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .more-apps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.more-app {
+  --glow-x: 0%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 14px 16px 14px 14px;
+  border: 1px solid var(--shelf-line);
+  border-radius: var(--shelf-radius);
+  background:
+    radial-gradient(130% 170% at var(--glow-x) 0%, color-mix(in oklab, var(--app) 16%, transparent), transparent 62%),
+    var(--shelf-card);
+  color: var(--shelf-fg);
+  text-align: start;
+  text-decoration: none;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s,
+    box-shadow 0.3s;
+}
+[dir="rtl"] .more-app {
+  --glow-x: 100%;
+  padding: 14px 14px 14px 16px;
+}
+
+.more-app-icon {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 6px 14px -4px color-mix(in oklab, var(--app) 55%, transparent);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.more-app-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.more-app-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.more-app-soon {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--app) 18%, transparent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.more-app-desc,
+.more-app-platforms {
+  display: block;
+  color: var(--shelf-muted);
+}
+.more-app-desc {
+  margin-top: 2px;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+.more-app-platforms {
+  margin-top: 4px;
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.more-app:focus-visible {
+  outline: 2px solid var(--shelf-focus);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .more-app:hover {
+    border-color: color-mix(in oklab, var(--app) 55%, var(--shelf-line));
+    box-shadow: 0 14px 30px -18px color-mix(in oklab, var(--app) 80%, transparent);
+    transform: translateY(-3px);
+  }
+  .more-app:hover .more-app-icon {
+    transform: scale(1.08) rotate(-4deg);
+  }
+}
+.more-app:active {
+  transform: scale(0.985);
+}
+@media (prefers-reduced-motion: reduce) {
+  .more-app,
+  .more-app-icon {
+    transition: none;
+  }
+  .more-app:hover,
+  .more-app:active,
+  .more-app:hover .more-app-icon {
+    transform: none;
+  }
+}

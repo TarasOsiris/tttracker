@@ -293,6 +293,8 @@ export const pt: Messages = {
       routines: "Checklists reutilizáveis para suas rotinas",
       captionsBro: "Editor de vídeo para iPhone com legendas por IA",
       screenshotBro: "Criador de capturas para App Store e Google Play",
+      menagerie: "Diário de cuidados e lembretes para todo tipo de pet",
+      comingSoon: "Em breve",
       allApps: "Todos os nossos apps",
     },
   },

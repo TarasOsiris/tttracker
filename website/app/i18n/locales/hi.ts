@@ -294,6 +294,8 @@ export const hi: Messages = {
       routines: "रूटीन के लिए दोबारा इस्तेमाल होने वाली चेकलिस्ट",
       captionsBro: "AI कैप्शन वाला iPhone वीडियो एडिटर",
       screenshotBro: "App Store और Google Play स्क्रीनशॉट मेकर",
+      menagerie: "हर पालतू जानवर की देखभाल का लॉग और रिमाइंडर",
+      comingSoon: "जल्द आ रहा है",
       allApps: "हमारे सभी ऐप",
     },
   },
