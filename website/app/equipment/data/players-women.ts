@@ -1,4 +1,4 @@
-// Top 25 women's singles (ITTF/WTT world ranking, December 2026 (week 49), published 2026-12-01) and their equipment setups.
+// Top 25 women's singles (ITTF/WTT world ranking, December 2026 ranking, mirror updated 2026-12-07) and their equipment setups.
 // Every slot cites a source and an "as of" date. The ranking was read from the data feed behind the official
 // worldtabletennis.com rankings page. Hand and grip come from each player's WTT profile (Qin Yuxuan: Chinese Wikipedia;
 // Joo Cheonhui has none, so null). Sponsor pages list a player's rubbers without saying which side each is on; where a
@@ -11,13 +11,13 @@ import type { Player, Source } from "../models";
 
 const ACCESSED = "2026-10-03";
 const VERIFIED = "2026-10-03";
-const RANKING_DATE = "2026-12-01";
+const RANKING_DATE = "2026-12-07";
 
 const ranking: Source = {
   url: "https://tabletennis-reference.com/player/world_ranking/women",
-  label: "ITTF/WTT Women's Singles World Ranking, December 2026 (week 49) (published 2026-12-01; read via tabletennis-reference.com mirror, 'updated on 2026/12/1', which shows rank changes from the previous week and no day)",
+  label: "ITTF/WTT Women's Singles World Ranking, December 2026 (as shown on the tabletennis-reference.com mirror, 'updated on 2026/12/7'; it gives the update date, not the official publication day, and shows rank changes from the previous week)",
   kind: "ittf",
-  accessed: "2026-12-07",
+  accessed: "2026-12-14",
 };
 
 const rank = (position: number) => ({ position, date: RANKING_DATE, source: ranking });
