@@ -78,6 +78,89 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "wtt-finals-hong-kong-2026-calderano-first-non-asian-champion-sun-yingsha-record-fourth-title",
+    title: "WTT Finals 2026: Calderano Makes History, Sun Yingsha Wins Record 4th Title",
+    seoTitle: "WTT Finals 2026 Results: Calderano and Sun Yingsha Win in Hong Kong",
+    description:
+      "Hugo Calderano beat Togami 4-3 to become the first WTT Finals men's champion from outside Asia or Europe; Sun Yingsha edged Wang Yidi 4-3. Scores and recap.",
+    published: "2026-12-14",
+    readMinutes: 4,
+    keywords: [
+      "WTT Finals 2026 results",
+      "Hugo Calderano WTT Finals champion",
+      "Sun Yingsha WTT Finals fourth title",
+      "Calderano Togami final",
+      "Wang Chuqin Calderano semifinal",
+      "WTT Finals Hong Kong winners",
+      "table tennis news",
+    ],
+    hero: {
+      ...hero,
+      caption: "A packed arena at the 2026 World Team Table Tennis Championships in London. Archive photo, not from Hong Kong.",
+    },
+    intro:
+      "Hugo Calderano trailed twice, won the decider 11-2. On Sunday 13 December the Brazilian beat Japan's Shunsuke Togami 4-3 in Hong Kong to win his first WTT Finals title, and reports call him the first men's champion from outside Asia or Europe. Hours earlier, Sun Yingsha edged compatriot Wang Yidi 4-3 for a record fourth women's title.",
+    takeaways: [
+      "**Men's final:** Hugo Calderano d. Shunsuke Togami 4-3 (9-11, 11-8, 7-11, 11-9, 11-5, 9-11, 11-2).",
+      "**Women's final:** Sun Yingsha d. Wang Yidi 4-3, winning the seventh game from 9-9; it is her record fourth WTT Finals singles title.",
+      "**Semifinal drama:** Calderano beat world champion Wang Chuqin 4-3, coming back after Wang saved four match points in game seven only to lose it 11-9.",
+      "**Mixed doubles:** Wang Chuqin/Sun Yingsha took the title, after beating Calderano/Takahashi 3-2 in the semifinal; Calderano and Bruna Takahashi won bronze.",
+      "**Caveat:** SCMP and WTT blocked us, so we use Xinhua/People's Daily, Gazeta Esportiva and search snippets; the women's game scores differ by source, so we give only the match score.",
+    ],
+    sections: [
+      {
+        heading: "Calderano wins his first WTT Finals title",
+        blocks: [
+          "[Hugo Calderano](https://en.wikipedia.org/wiki/Hugo_Calderano) took the title at Kai Tak Arena by beating [Shunsuke Togami](https://en.wikipedia.org/wiki/Shunsuke_Togami) 4-3: 9-11, 11-8, 7-11, 11-9, 11-5, 9-11, 11-2. Togami won two of the first three games, then Calderano took control and finished with a 11-2 seventh game. Gazeta Esportiva calls him the first athlete from outside Asia to win the event; other reports say first from outside Asia or Europe.",
+          "His week: Zhou Qihao 4-2 after trailing 0-2, a 4-0 quarterfinal against [Sora Matsushima](https://en.wikipedia.org/wiki/Sora_Matsushima), then the biggest win of the lot over [Wang Chuqin](https://en.wikipedia.org/wiki/Wang_Chuqin). Togami, ranked 12th, had beaten [Tomokazu Harimoto](https://en.wikipedia.org/wiki/Tomokazu_Harimoto) 4-3 in the quarterfinals and Truls Moregard 4-1 in the semifinals, per Wikipedia's tournament page.",
+          "**Why it matters:** table tennis is dominated by China, Japan, Korea and Europe. A Brazilian lifting the year-end trophy is a real shift in the picture.",
+        ],
+      },
+      {
+        heading: "Calderano vs Wang Chuqin: four match points saved, still lost",
+        image: {
+          src: "/blog/wang-chuqin-2016.webp",
+          width: 1200,
+          height: 675,
+          alt: "Teenage Wang Chuqin in a blue and orange shirt clenching his fist and shouting after winning a point",
+          caption: "Wang Chuqin celebrating a point as a teenager in 2016. Archive photo, not from Hong Kong.",
+          credit: "XIAOYU TANG, CC BY-SA 2.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:Wang_Chuqin_ACTTC2016_1.jpeg",
+        },
+        blocks: [
+          "Calderano won games one and two (11-2, 13-11), Wang took the third 12-10, and Calderano led 3-1. Wang then won games five and six (11-9, 11-8) and saved four match points in the seventh, but Calderano took it 11-9, per Xinhua via People's Daily.",
+          "**Why it matters:** this is a comeback story from both sides. Leading 3-1 and nearly losing is exactly where club players tighten up too.",
+        ],
+      },
+      {
+        heading: "Sun Yingsha edges Wang Yidi for a record fourth title",
+        blocks: [
+          "[Sun Yingsha](https://en.wikipedia.org/wiki/Sun_Yingsha) beat [Wang Yidi](https://en.wikipedia.org/wiki/Wang_Yidi) 4-3 in an all-Chinese final. Wang took games three, five and six, forcing a decider, and Sun won it from 9-9. She beat Kuai Man 4-1 in the semifinals; Wang beat Miwa Harimoto.",
+          "Sun said: \"I kept faith in winning, even through hard times, and finally I did it.\" The win is a record fourth WTT Finals women's singles title, reports say.",
+        ],
+      },
+      {
+        heading: "Mixed doubles: China on top, Brazil on the podium",
+        blocks: [
+          "Wang Chuqin/Sun Yingsha beat Calderano/Takahashi 3-2 in the semifinal (5-11, 11-9, 11-9, 8-11, 11-6 by Wikipedia's reconstruction, unconfirmed elsewhere), and a People's Daily headline says they won the title. We could not confirm the final's opponent or score. Earlier rounds are in our [mixed doubles report](/blog/wtt-finals-hong-kong-2026-mixed-doubles-quarterfinals-calderano-takahashi-beat-lim-shin-wang-chuqin-sun-yingsha).",
+        ],
+      },
+      {
+        heading: "What to try at your own table",
+        blocks: [
+          "Calderano lost two games he could have won and still won the match. Log your own deciding-game results in [Ping Pong & Table Tennis Log](/), study the [serve library](/serves), learn [spin](/spins), run the [drills](/drills) and test yourself with the [quiz](/quiz). Next up: our [2027 calendar](/blog/table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "People's Daily: Sun wins record fourth WTT Finals title, Calderano claims maiden men's crown", url: "http://en.people.cn/n3/2026/1214/c90000-20528873.html" },
+      { label: "Gazeta Esportiva: Calderano conquista WTT Finals pela primeira vez", url: "https://www.gazetaesportiva.com/mais-esportes/calderano-conquista-titulo-inedito-wtt-finals/" },
+      { label: "ECNS: Sun Yingsha beats Wang Yidi to win WTT Finals women's singles title", url: "http://www.ecns.cn/cns-wire/2026-12-14/detail-ihfnvnhe3786817.shtml" },
+      { label: "SCMP: Sun Yingsha claims historic title, Hugo Calderano edges to crown (snippet only)", url: "https://www.scmp.com/sport/other-sport/article/3377908/wtt-finals-hong-kong-sun-yingsha-claims-historic-title-hugo-calderano-edges-crown" },
+      { label: "Wikipedia: WTT Finals 2026", url: "https://en.wikipedia.org/wiki/WTT_Finals_2026" },
+    ],
+  },
+  {
     slug: "wtt-finals-hong-kong-2026-felix-lebrun-knocked-out-moregard-4-2-calderano-beats-zhou-qihao",
     title: "WTT Finals Hong Kong 2026: Félix Lebrun Out First Round, Moregard Wins 4-2",
     seoTitle: "WTT Finals 2026: Lebrun Stunned by Moregard 4-2 in Hong Kong",
