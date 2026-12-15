@@ -78,6 +78,91 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "wtt-champions-shanghai-2027-first-event-january-32-player-draw-lille-contender",
+    title: "WTT Champions Shanghai 2027: Dates, 32-Player Draw and Lille Contender",
+    seoTitle: "WTT Champions Shanghai 2027: Dates, Draw Format & 2027 Season Opener",
+    description:
+      "WTT Champions Shanghai opens the 2027 season on 19-24 January: 32 players per singles draw, no qualifying, 1,000 points. Plus Lille's Contender on 2-7 February.",
+    published: "2026-12-15",
+    readMinutes: 4,
+    keywords: [
+      "WTT Champions Shanghai 2027",
+      "table tennis 2027 season",
+      "WTT Contender Lille 2027",
+      "WTT Champions 2027 dates",
+      "table tennis ranking points",
+      "Wang Chuqin",
+      "Sun Yingsha",
+      "table tennis news",
+    ],
+    hero: {
+      src: "/blog/wang-chuqin-2016.webp",
+      width: 1200,
+      height: 675,
+      alt: "Teenage Wang Chuqin in a blue and orange shirt clenching his fist and shouting after winning a point",
+      caption: "Wang Chuqin celebrating a point as a teenager in 2016. Archive photo, not from Shanghai.",
+      credit: "XIAOYU TANG, CC BY-SA 2.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Wang_Chuqin_ACTTC2016_1.jpeg",
+    },
+    intro:
+      "The Hong Kong confetti has barely been swept up, and the next big date is already on the calendar. World Table Tennis will open the 2027 season in Shanghai from 19 to 24 January, with the first WTT event the city has ever hosted. Expect a small, brutal draw: 32 players, no qualifying and 1,000 ranking points for the winner.",
+    takeaways: [
+      "**WTT Champions Shanghai runs 19-24 January 2027** at the Shanghai Pudong Development Bank Oriental Sports Center, the first WTT event in Shanghai.",
+      "**32 men and 32 women** start in a knockout draw with no qualifying round, so one bad first-round day ends your event.",
+      "**1,000 world ranking points** go to each singles champion, the same Champions tier we saw in Montpellier and Frankfurt.",
+      "**Lille is reported as a Contender, 2-7 February,** upgraded from last year's Feeder, with 400 points for the winner.",
+      "Details come from WTT's announcement as reported by Chinese media and third-party schedules; official sites blocked our access, so check worldtabletennis.com.",
+    ],
+    sections: [
+      {
+        heading: "Shanghai gets its first WTT event",
+        blocks: [
+          "WTT announced on 19 November that the 2027 Shanghai Champions will be played on 19-24 January at the Shanghai Pudong Development Bank Oriental Sports Center, according to a [Sina Finance report](https://finance.sina.cn/2026-11-19/detail-inizhvyc0836175.d.html?vt=4) that cites the Shanghai Municipal Sports Bureau. It is the first of six WTT Champions events in the 2027 season and the first WTT event ever held in the city.",
+          "The format is the one fans know from this autumn's [Montpellier](/blog/jang-woojin-wins-wtt-champions-montpellier-2026-sun-yingsha-kuai-man-final) and [Frankfurt](/blog/wtt-champions-frankfurt-2026-harimoto-hayata-win-franziska-final) events: 32 top men and 32 top women, no qualifying, and the champion collects 1,000 ranking points. The report quotes ITTF president Petra Sörling and Chinese Table Tennis Association secretary-general He Xiao.",
+          "**Why it matters:** with no qualifying and so few spots, entry itself is a ranking story. Players enter by world ranking, host wildcards and WTT nominations, according to a [third-party 2027 schedule guide](https://www.globalgameguide.com/article/2027-wtt-ittf-table-tennis-schedule).",
+        ],
+      },
+      {
+        heading: "Who will arrive as the player to beat",
+        image: {
+          src: "/blog/wang-manyu.webp",
+          width: 1000,
+          height: 666,
+          alt: "Wang Manyu in a yellow and green shirt returning the ball at the table",
+          caption: "Wang Manyu in action, in an archive photo from 2016.",
+          credit: "XIAOYU TANG, CC BY-SA 2.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:Wang_Manyu_ACTTC2016_10.jpeg",
+        },
+        blocks: [
+          "Nobody has been drawn yet, but the Hong Kong results set the mood. [Sun Yingsha](https://en.wikipedia.org/wiki/Sun_Yingsha) won the WTT Finals women's title, and the [South China Morning Post](https://www.scmp.com/sport/other-sport/article/3377908/wtt-finals-hong-kong-sun-yingsha-claims-historic-title-hugo-calderano-edges-crown) reports she is expected to take back the world No 1 spot from [Wang Manyu](https://en.wikipedia.org/wiki/Wang_Manyu) when the next rankings list appears. [Wang Chuqin](https://en.wikipedia.org/wiki/Wang_Chuqin) and Sun also won the mixed doubles in Hong Kong, [CGTN reports](https://news.cgtn.com/news/2026-12-13/China-s-Wang-Chuqin-Sun-Yingsha-win-mixed-doubles-title-at-WTT-Finals-1SPRDPVZVzq/p.html). Our [Finals recap](/blog/wtt-finals-hong-kong-2026-calderano-first-non-asian-champion-sun-yingsha-record-fourth-title) has the full story.",
+          "A January opener also means short preparation. Players get roughly five weeks after Hong Kong, and that includes the winter break. Whoever returns sharpest in the first round has a real edge in a 32-player draw.",
+        ],
+      },
+      {
+        heading: "Then to Lille: a Feeder grows into a Contender",
+        blocks: [
+          "Two weeks after Shanghai, the circuit moves to France. The French federation's Lille event is listed for 2-7 February as a WTT Contender, with 400 points for the singles winner, per [PingSunday](https://pingsunday.com/wtt-contender-lille-2027-tickets-dates/) and the third-party schedule above. Last January, Lille was a Feeder. We could not open the federation or WTT pages, so treat the Contender grade and the venue as reported, not confirmed.",
+          "For fans in Europe it is a rare chance to see world-class table tennis in a mid-sized hall. Ticket details are still being finalised, so watch the federation's channels.",
+          "The rest of the early-2027 run, as listed in the same schedule: Singapore Smash on 18-28 February (reported at 2,000 points for the champion), Taiyuan Contender on 2-7 March and Chongqing Champions on 9-14 March. See our [2027 calendar guide](/blog/table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates) for the Worlds and World Cup dates.",
+        ],
+      },
+      {
+        heading: "Start your 2027 preparation now",
+        blocks: [
+          "Five weeks is enough to change a habit. Log each session and match in [Ping Pong & Table Tennis Log](/) so you can see what actually improves, learn a new short serve from the [serve library](/serves), study [spin](/spins), run the [drills](/drills) and test your rules knowledge in the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Sina Finance (Chinese): WTT Shanghai Champions 2027 announcement", url: "https://finance.sina.cn/2026-11-19/detail-inizhvyc0836175.d.html?vt=4" },
+      { label: "Global Game Guide: 2027 WTT & ITTF schedule (provisional)", url: "https://www.globalgameguide.com/article/2027-wtt-ittf-table-tennis-schedule" },
+      { label: "PingSunday: WTT Contender Lille 2027", url: "https://pingsunday.com/wtt-contender-lille-2027-tickets-dates/" },
+      { label: "SCMP: WTT Finals Hong Kong, Sun Yingsha claims historic title", url: "https://www.scmp.com/sport/other-sport/article/3377908/wtt-finals-hong-kong-sun-yingsha-claims-historic-title-hugo-calderano-edges-crown" },
+      { label: "CGTN: Wang Chuqin and Sun Yingsha win mixed doubles at WTT Finals", url: "https://news.cgtn.com/news/2026-12-13/China-s-Wang-Chuqin-Sun-Yingsha-win-mixed-doubles-title-at-WTT-Finals-1SPRDPVZVzq/p.html" },
+      { label: "ITTF: 2027 calendar announcement", url: "https://www.ittf.com/2026/09/01/ittf-and-wtt-unveil-2027-table-tennis-calendar/" },
+    ],
+  },
+  {
     slug: "wtt-finals-hong-kong-2026-calderano-first-non-asian-champion-sun-yingsha-record-fourth-title",
     title: "WTT Finals 2026: Calderano Makes History, Sun Yingsha Wins Record 4th Title",
     seoTitle: "WTT Finals 2026 Results: Calderano and Sun Yingsha Win in Hong Kong",
