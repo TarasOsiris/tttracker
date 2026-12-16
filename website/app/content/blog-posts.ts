@@ -78,6 +78,92 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "fan-zhendong-borussia-dusseldorf-bundesliga-2026-27-unbeaten-start-first-loss-ionescu",
+    title: "Fan Zhendong at Düsseldorf: Bundesliga Start, 8 Straight Wins, First Loss",
+    seoTitle: "Fan Zhendong Bundesliga 2026-27: Düsseldorf Wins, First Loss to Ionescu",
+    description:
+      "Fan Zhendong won his first eight Bundesliga matches for Borussia Düsseldorf before losing to Saarbrücken's Ionescu. Debut, stats, rivals and the Zhang Jike Cup.",
+    published: "2026-12-16",
+    readMinutes: 4,
+    keywords: [
+      "Fan Zhendong Bundesliga",
+      "Fan Zhendong Düsseldorf",
+      "TTBL 2026-27",
+      "Borussia Düsseldorf table tennis",
+      "Fan Zhendong Ionescu",
+      "table tennis Bundesliga results",
+      "Zhang Jike Cup 2027",
+      "table tennis news",
+    ],
+    hero: {
+      ...hero,
+      alt: "Packed arena with several blue table tennis courts in play at a World Team Table Tennis Championships",
+      caption: "A packed arena at the 2026 World Team Table Tennis Championships in London. Archive photo, not from a Bundesliga match.",
+    },
+    intro:
+      "The Hong Kong lights are off, but one of the sport's biggest names is still playing most weekends, and he has just lost. Olympic champion Fan Zhendong moved to Borussia Düsseldorf this summer and won his first eight Bundesliga matches before Saarbrücken's Ionescu stopped him. Here is how his first season in Düsseldorf colours has gone.",
+    takeaways: [
+      "**Fan joined Düsseldorf on a one-year deal for 2026/27** after winning the German title with Saarbrücken, per the [ETTU](https://www.ettu.org/borussia-dusseldorf-sign-olympic-champion-fan-zhendong/).",
+      "**His Düsseldorf debut on 22 August was a 3-1 home win** over Bad Königshofen, with Fan winning both of his singles in front of 3,500+ fans.",
+      "**A Chinese report from late November has him 9-1,** with eight straight wins ended by Saarbrücken's Romanian player Ionescu. We could not find the score.",
+      "**He is second in the net-games table (+8)** behind Bad Homburg's Csaba András, per the same report.",
+      "**Next up: the 2027 Zhang Jike Cup** opens in Nantong on 1-3 January, per Chinese media.",
+    ],
+    sections: [
+      {
+        heading: "From champion to rival: the move to Düsseldorf",
+        blocks: [
+          "Fan [Zhendong](https://en.wikipedia.org/wiki/Fan_Zhendong) ended last season in the best possible way. At the Final4 in Frankfurt he won all four of his singles and clinched the title in the last match: 3-2 over [Kanak Jha](https://en.wikipedia.org/wiki/Kanak_Jha) (6-11, 11-6, 11-8, 9-11, 11-6), after beating Dang Qiu 3-1 earlier in the final. Saarbrücken beat Düsseldorf 3-1 in front of about 5,600 fans, according to the [ETTU report](https://www.ettu.org/triple-dream-completed-1-fc-saarbrucken-tt-become-german-champions/).",
+          "Weeks later he was wearing the losing finalist's colours. Düsseldorf signed him for 2026/27, and Jha and Dang Qiu, the two players he beat in that final, are now his teammates. The club says the move makes sense because Düsseldorf is \"where the heart of table tennis beats\".",
+        ],
+      },
+      {
+        heading: "Debut and a perfect start",
+        blocks: [
+          "Fan's first match came on 22 August at home. Düsseldorf beat TSV Bad Königshofen 3-1, and Fan won both of his singles: 3-1 over Andre Bertelsmeier (9-11, 11-5, 11-8, 11-9) and 3-1 over Filip Zeljko (11-4, 11-3, 9-11, 13-11), as the [TTBL match report](https://www.ttbl.de/news/post/6a8a24a0b1e7660001561b32) shows. More than 3,500 fans were in the hall.",
+          "On 5 September he beat Romain Ruiz 3-0 and Benedikt Duda 3-0 (11-8, 11-8, 11-8) as Düsseldorf beat Bergneustadt 3-1 for a fourth win in four league games, per the [TTBL](https://www.ttbl.de/news/post/6a9c2ef4f9611d0001ecea0c). The same day's headline noted Düsseldorf had been knocked out of the cup.",
+        ],
+      },
+      {
+        heading: "The first loss, and the table",
+        image: {
+          src: "/blog/ovtcharov-frankfurt.webp",
+          width: 1200,
+          height: 675,
+          alt: "Germany's Dimitrij Ovtcharov in a black, red and gold shirt clenching his fist after winning a point",
+          caption: "Dimitrij Ovtcharov, who plays for Fulda-Maberzell. Archive photo from the 2022 European Championships in Munich, not from a Bundesliga match.",
+          credit: "Sandro Halank, CC BY-SA 4.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:Dimitrij_Ovtcharov_(GER)_2022.jpg",
+        },
+        blocks: [
+          "A [Sina report](https://cj.sina.com.cn/articles/view/7857201856/1d45362c001908w66f) from 27 November says Fan won eight matches in a row, then lost to Saarbrücken's Romanian player Ionescu in an upset. He stood at 9-1 with a net-games figure of +8. The report gives no score or date for the loss, so we are not guessing either.",
+          "The table it printed had Bad Homburg's Csaba András first at 12-4 (+8), Fan second on the tiebreak, then Aleksandr Ochalov at 8-3 (+5). Hugo (Saarbrücken) was 5-0 and Dang Qiu 4-0. András is the man to watch: in Bad Homburg's 3-2 win at Fulda-Maberzell in August he beat Jonathan Groth 3-2 and then [Dimitrij Ovtcharov](https://en.wikipedia.org/wiki/Dimitrij_Ovtcharov) 3-1 (11-8, 5-11, 6-11, 4-11 from Ovtcharov's side), per the [TTBL](https://www.ttbl.de/news/post/6a8a24a0b1e7660001561b32).",
+          "**Why it matters:** a single loss is normal in a league where every club fields several strong players, but it shows even a champion has to solve each new opponent's serve and receive.",
+        ],
+      },
+      {
+        heading: "What's next",
+        blocks: [
+          "Zhang Jike announced the 2027 Zhang Jike Cup for Nantong on 1-3 January, with a 400,000-yuan prize pool, per the same Sina report. Then comes [WTT Champions Shanghai](/blog/wtt-champions-shanghai-2027-first-event-january-32-player-draw-lille-contender) on 19-24 January. Our [2027 calendar guide](/blog/table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates) has the other big dates.",
+          "For the last big international event, read our [Hong Kong Finals recap](/blog/wtt-finals-hong-kong-2026-calderano-first-non-asian-champion-sun-yingsha-record-fourth-title).",
+        ],
+      },
+      {
+        heading: "Learn from a league loss",
+        blocks: [
+          "Even a streak of eight wins ends. The useful habit is to note what beat you. Log your matches in [Ping Pong & Table Tennis Log](/), compare serves in the [serve library](/serves), review [spin](/spins) types, practise the [drills](/drills) and test your rules in the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "TTBL: Fan scores twice on Borussia debut (22 Aug 2026)", url: "https://www.ttbl.de/news/post/6a8a24a0b1e7660001561b32" },
+      { label: "TTBL: Düsseldorf remain unbeaten in the league (5 Sep 2026)", url: "https://www.ttbl.de/news/post/6a9c2ef4f9611d0001ecea0c" },
+      { label: "ETTU: Saarbrücken become German champions (1 Jun 2026)", url: "https://www.ettu.org/triple-dream-completed-1-fc-saarbrucken-tt-become-german-champions/" },
+      { label: "ETTU: Borussia Düsseldorf sign Olympic champion Fan Zhendong", url: "https://www.ettu.org/borussia-dusseldorf-sign-olympic-champion-fan-zhendong/" },
+      { label: "Sina (Chinese): table tennis hotspots, 27 Nov 2026", url: "https://cj.sina.com.cn/articles/view/7857201856/1d45362c001908w66f" },
+    ],
+  },
+  {
     slug: "wtt-champions-shanghai-2027-first-event-january-32-player-draw-lille-contender",
     title: "WTT Champions Shanghai 2027: Dates, 32-Player Draw and Lille Contender",
     seoTitle: "WTT Champions Shanghai 2027: Dates, Draw Format & 2027 Season Opener",
