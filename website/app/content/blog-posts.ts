@@ -78,6 +78,98 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "ittf-singles-world-cup-montpellier-2027-galbot-robots-youth-series-news",
+    title: "ITTF Singles World Cup 2027 in Montpellier: Galbot Robots and Youth Series News",
+    seoTitle: "ITTF Singles World Cup Montpellier 2027: Dates, Galbot Robots, Youth Series",
+    description:
+      "The ITTF Singles World Cup hits Montpellier on 29 March-4 April 2027, with Galbot's robots set to debut there. Plus the new ITTF | WTT Youth Series and key dates.",
+    published: "2026-12-17",
+    readMinutes: 4,
+    keywords: [
+      "ITTF Singles World Cup 2027",
+      "Singles World Cup Montpellier",
+      "Galbot ITTF",
+      "table tennis robots",
+      "ITTF WTT Youth Series",
+      "Sud de France Arena table tennis",
+      "table tennis 2027 calendar",
+      "table tennis news",
+    ],
+    hero: {
+      src: "/blog/sud-de-france-arena-montpellier-hero.webp",
+      width: 1200,
+      height: 675,
+      alt: "Angular glass and metal facade of the Arena in Montpellier, France, under a clear blue sky",
+      caption: "The Arena in Montpellier, venue of the 2027 Singles World Cup. Archive photo from 2017.",
+      credit: "Marianne Casamance, CC BY-SA 4.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Arena_de_Montpellier_(FRA).jpg",
+    },
+    intro:
+      "With the 2026 season over, the next big headline is already on the calendar: the ITTF Singles World Cup lands in Montpellier on 29 March 2027, and a humanoid-robot company has said it will bring its first international showcase there. Here is what we know, what we do not, and the other ITTF news from the quiet weeks after Hong Kong.",
+    takeaways: [
+      "**The Singles World Cup runs 29 March-4 April 2027** at the Sud de France Arena near Montpellier, per the [French federation (FFTT)](https://fftt.com/coupe-du-monde-individuelle-ittf-2027).",
+      "**It is the first time the men's and women's singles World Cups are held together in France,** says the FFTT. Format and field are not published yet.",
+      "**Galbot, an embodied-AI company, is now an official partner of the ITTF World Cup,** with a first international showcase planned for Montpellier, per press coverage of the joint release.",
+      "**The ITTF takes the lead on the Youth Series from 2027,** now called the ITTF | WTT Youth Series, under a new Member Associations Department from 1 January.",
+      "**Next on the calendar:** the Doubles World Cup in Macao on 19-25 April 2027, and a 2028 World Cup in Paris.",
+    ],
+    sections: [
+      {
+        heading: "Singles World Cup 2027: Montpellier, 29 March-4 April",
+        image: {
+          src: "/blog/sud-de-france-arena-montpellier-entrance.webp",
+          width: 1000,
+          height: 666,
+          alt: "Entrance of the Arena in Montpellier with a sloping facade and a sign reading Parc des Expositions de Montpellier",
+          caption: "The Arena's entrance at the Parc des Expositions. Archive photo from 2017, not from a table tennis event.",
+          credit: "Marianne Casamance, CC BY-SA 4.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:Arena_de_Montpellier_1.jpg",
+        },
+        blocks: [
+          "The FFTT lists the [ITTF Singles World Cup Montpellier 2027](https://fftt.com/coupe-du-monde-individuelle-ittf-2027) for 29 March to 4 April 2027 at the Sud de France Arena. Regional tourism listings place the arena in Pérols, in the Montpellier area, and say the French federation organises the event with World Table Tennis Management Group.",
+          "Fans may remember the building: it hosted this autumn's [WTT Champions Montpellier](/blog/jang-woojin-wins-wtt-champions-montpellier-2026-sun-yingsha-kuai-man-final). A 2028 edition is also planned for Paris, an Olympic year, but dates and venue have not been announced.",
+          "**Why it matters:** a World Cup is a one-week, top-players-only event, so it is among the best chances in spring to see the stars in a single venue. We could not find the draw size, qualification rules or ticket details, so we are not guessing them.",
+        ],
+      },
+      {
+        heading: "Galbot: robots join the World Cup",
+        blocks: [
+          "On 3 December the [ITTF announced Galbot](https://www.ittf.com/2026/12/03/ittf-welcomes-its-first-embodied-ai-partner-galbot-joins-to-build-a-new-ecosystem-for-table-tennis/) as an Official Partner of the ITTF World Cup, the first embodied-AI company to partner with the federation. We could not open the ITTF page ourselves, so the details below come from [press coverage of the joint release](https://technode.global/prnasia/galbot-and-ittf-announce-strategic-partnership-in-embodied-ai-as-federation-marks-its-centenary/). That coverage ties the news to the federation's 100th year, and quotes Galbot founder He Wang and ITTF President [Petra Sörling](https://en.wikipedia.org/wiki/Petra_S%C3%B6rling).",
+          "The partners list four planned areas: venue and athlete services, youth training, live entertainment, and matches between humans and robots. Their joint work is due to make its international debut at the Montpellier World Cup.",
+          "Galbot's tennis robots completed autonomous rallies at the World Humanoid Robot Games in August, but nobody has shown a robot at a table tennis table at this level yet. **Why it matters:** expect a show, not a threat to the players, and expect training tools to be the practical part.",
+        ],
+      },
+      {
+        heading: "A new Youth Series from 2027",
+        blocks: [
+          "After the youth summit in Istanbul, the [ITTF said](https://www.ittf.com/2026/11/27/ittf-summit-in-istanbul-sets-course-for-the-future-of-youth-development/) a new Member Associations Department will start on 1 January 2027 and oversee the newly named ITTF | WTT Youth Series. According to a [forum repost](https://www.tabletennisdaily.com/forum/posts/596744/), the ITTF will take the lead on the series, with WTT alongside, and the department aims to be closer to its 227 members.",
+          "No 2027 event list was in the sources we could read. Our coverage of the [World Youth Championships](/blog/world-youth-championships-2026-istanbul-china-three-team-titles-japan-u15-boys-usa-bronze) shows why the pipeline matters.",
+        ],
+      },
+      {
+        heading: "Rankings fix and what comes next",
+        blocks: [
+          "The ITTF also said an administrative error had wrongly removed points from some players, and that they were reinstated in the latest World Rankings. The full lists are on the [official rankings page](https://www.worldtabletennis.com/rankings).",
+          "In January, [WTT Champions Shanghai](/blog/wtt-champions-shanghai-2027-first-event-january-32-player-draw-lille-contender) opens the season. Our [2027 calendar guide](/blog/table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates) lists the rest, and the [Hong Kong Finals recap](/blog/wtt-finals-hong-kong-2026-calderano-first-non-asian-champion-sun-yingsha-record-fourth-title) covers the season finale.",
+        ],
+      },
+      {
+        heading: "Train for the spring",
+        blocks: [
+          "Four months is enough to improve one thing. Log your matches in [Ping Pong & Table Tennis Log](/) to see which opponents beat you, learn new serves in the [serve library](/serves), study [spin](/spins), run the [drills](/drills) and test your rules knowledge in the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "FFTT: ITTF Singles World Cup 2027 (French)", url: "https://fftt.com/coupe-du-monde-individuelle-ittf-2027" },
+      { label: "Hérault Tourisme: Singles World Cup 2027 listing (French)", url: "https://www.herault-tourisme.com/fr/fiche/fetes-et-manifestations/coupe-du-monde-individuelle-ittf-de-tennis-de-table-2027-perols_TFOFMALAR034V52V9US/" },
+      { label: "ITTF: Galbot joins as first embodied AI partner (3 Dec 2026), headline only", url: "https://www.ittf.com/2026/12/03/ittf-welcomes-its-first-embodied-ai-partner-galbot-joins-to-build-a-new-ecosystem-for-table-tennis/" },
+      { label: "TechNode: Galbot and ITTF strategic partnership press release", url: "https://technode.global/prnasia/galbot-and-ittf-announce-strategic-partnership-in-embodied-ai-as-federation-marks-its-centenary/" },
+      { label: "ITTF: Youth Development Summit in Istanbul (27 Nov 2026), headline only", url: "https://www.ittf.com/2026/11/27/ittf-summit-in-istanbul-sets-course-for-the-future-of-youth-development/" },
+      { label: "Table Tennis Daily: ITTF to lead next chapter of Youth Series", url: "https://www.tabletennisdaily.com/forum/posts/596744/" },
+    ],
+  },
+  {
     slug: "fan-zhendong-borussia-dusseldorf-bundesliga-2026-27-unbeaten-start-first-loss-ionescu",
     title: "Fan Zhendong at Düsseldorf: Bundesliga Start, 8 Straight Wins, First Loss",
     seoTitle: "Fan Zhendong Bundesliga 2026-27: Düsseldorf Wins, First Loss to Ionescu",
