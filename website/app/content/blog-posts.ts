@@ -78,6 +78,78 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "chinese-national-table-tennis-championships-2026-fuzhou-us-open-las-vegas-wtt-tam-welfare",
+    title: "Chinese National Championships 2026 in Fuzhou, US Open and WTT News",
+    seoTitle: "Chinese National Table Tennis Championships 2026 Fuzhou + US Open Las Vegas",
+    description:
+      "While the pros rest, 350 players fight at the Chinese National Championships in Fuzhou and the US Open runs in Las Vegas. Plus WTT chief Chris Tam on welfare.",
+    published: "2026-12-21",
+    readMinutes: 4,
+    keywords: [
+      "Chinese National Table Tennis Championships 2026",
+      "全锦赛 Fuzhou",
+      "US Open table tennis 2026",
+      "US Open table tennis Las Vegas",
+      "Chris Tam WTT",
+      "WTT player welfare",
+      "table tennis news",
+      "table tennis this week",
+    ],
+    hero: {
+      src: "/blog/asian-games-2026-arena.webp",
+      width: 1200,
+      height: 675,
+      alt: "Packed arena with several blue table tennis courts in play at a World Team Table Tennis Championships",
+      caption: "A packed arena at the 2026 World Team Table Tennis Championships in London. Archive photo, not from Fuzhou or Las Vegas.",
+      credit: "Bearas, CC BY-SA 4.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:2026_World_Team_Table_Tennis_Championships_20260503_135123.jpg",
+    },
+    intro:
+      "The WTT tour is on holiday, but table tennis is not. This week about 350 players are battling at the Chinese National Championships in Fuzhou, and the US Open is wrapping up in Las Vegas. Here is what we could confirm, and what we could not.",
+    takeaways: [
+      "**The Chinese National Championships (team and singles) opened on 16 December in Fuzhou,** with about 350 players from 27 provinces, regions and municipalities, per [Guangming Online](https://m.gmw.cn/2026-12/17/content_39158311.htm).",
+      "**Opening-day group results included** Shaanxi 3-0 Hainan, Henan 3-0 Anhui and Hunan Henggang 3-0 Hebei Second Team. Titles were not decided in the sources we could read.",
+      "**The 2026 US Open runs 16-21 December at Mandalay Bay in Las Vegas,** with five major titles and three doubles finals on the final day, per [USATT](https://www.usatt.org/2026-us-open-table-tennis-championships).",
+      "**WTT's new managing director Chris Tam says player welfare, not profit, is the priority** and ruled out widening the calendar, according to [SCMP](https://www.scmp.com/sport/other-sport/article/3378195/player-welfare-not-profits-remain-world-table-tennis-top-priority-new-head-says) (search snippet only).",
+    ],
+    sections: [
+      {
+        heading: "Chinese National Championships: 350 players in Fuzhou",
+        blocks: [
+          "The national championships are where China's next stars are made and where the provincial teams settle scores. The [team and singles events opened on 16 December in Fuzhou](https://m.gmw.cn/2026-12/17/content_39158311.htm), with group matches first. The singles finals are listed for 23 December.",
+          "The opening day brought a batch of straightforward wins: Shaanxi beat Hainan 3-0 (Ding Mengbo beat Ma Qiancheng 3-1 in the opening rubber), Henan beat Anhui 3-0 (Niu Guankai beat Ni Shunyu 3-0), Hunan Henggang beat Hebei Second Team 3-0 (Xie Congfan beat Yuan Jianbo 3-0) and Liaoning Second Team beat Shanxi 3-1, with Wang Zining edging Han Qiyao 3-2.",
+          "**Why it matters:** this is the domestic pipeline behind the stars you see at [WTT events](https://www.worldtabletennis.com). We could not find team champions or singles results yet, so we are not guessing them.",
+        ],
+      },
+      {
+        heading: "US Open in Las Vegas",
+        blocks: [
+          "The [2026 U.S. Open](https://www.usatt.org/2026-us-open-table-tennis-championships) runs 16-21 December at the Mandalay Bay Resort and Convention Center. USATT said four players were still alive in the men's and women's singles, with men's, women's and mixed doubles finals also on the schedule, and the latest singles result we found was France's Alexandre Robinot in the men's quarterfinals on 19 December.",
+          "Final results will be posted on the [USATT results page](https://www.usatt.org/news/2026-us-open). We have not seen them, so check there for the champions.",
+        ],
+      },
+      {
+        heading: "WTT's new boss on welfare and the calendar",
+        blocks: [
+          "In an interview reported by SCMP, [Chris Tam](/blog/chris-tam-wtt-managing-director-africa-championships-tangier-2026), who took over as WTT managing director after Steve Dainton left, said player welfare and the sport's development have always been, and will remain, WTT's top priorities. He also ruled out expanding the calendar beyond its current tiers. SCMP blocks automated readers, so this comes from the search snippet only.",
+          "**Why it matters:** players have complained about packed schedules for years. WTT already dropped mandatory participation at Grand Smashes in early 2025, and a fixed calendar is good news if it holds. Our [2027 calendar guide](/blog/table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates) lists what is coming, and [WTT Champions Shanghai](/blog/wtt-champions-shanghai-2027-first-event-january-32-player-draw-lille-contender) opens the season in January.",
+        ],
+      },
+      {
+        heading: "Use the break",
+        blocks: [
+          "The off-season is when you improve. Log your matches in [Ping Pong & Table Tennis Log](/), learn a new serve in the [serve library](/serves), study [spin](/spins), work through the [drills](/drills) and test the rules in the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Guangming Online: National Championships team and singles open (Chinese)", url: "https://m.gmw.cn/2026-12/17/content_39158311.htm" },
+      { label: "USATT: 2026 U.S. Open Table Tennis Championships", url: "https://www.usatt.org/2026-us-open-table-tennis-championships" },
+      { label: "USATT: 2026 US Open news", url: "https://www.usatt.org/news/2026-us-open" },
+      { label: "SCMP: Player welfare, not profits, to remain WTT's top priority (snippet only)", url: "https://www.scmp.com/sport/other-sport/article/3378195/player-welfare-not-profits-remain-world-table-tennis-top-priority-new-head-says" },
+    ],
+  },
+  {
     slug: "ittf-singles-world-cup-montpellier-2027-galbot-robots-youth-series-news",
     title: "ITTF Singles World Cup 2027 in Montpellier: Galbot Robots and Youth Series News",
     seoTitle: "ITTF Singles World Cup Montpellier 2027: Dates, Galbot Robots, Youth Series",
