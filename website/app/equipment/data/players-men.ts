@@ -1,4 +1,4 @@
-// Top 25 men's singles (ITTF/WTT world ranking, December 2026 ranking, mirror updated 2026-12-07) and their equipment setups.
+// Top 25 men's singles (ITTF/WTT world ranking, December 2026 ranking, mirror updated 2026-12-14) and their equipment setups.
 // Every slot cites a source and an "as of" date. Butterfly's sponsor pages list a player's blade and rubbers but not
 // which rubber is on which side; where they list two different rubbers, sides come from the source named in the label
 // and the slot is "reported", not "confirmed". Undated pages use the date they were read and are at most "reported".
@@ -6,13 +6,13 @@ import type { Player, Source } from "../models";
 
 const ACCESSED = "2026-10-03";
 const VERIFIED = "2026-10-03";
-const RANKING_DATE = "2026-12-07";
+const RANKING_DATE = "2026-12-14";
 
 const ranking: Source = {
   url: "https://tabletennis-reference.com/player/world_ranking/men",
-  label: "ITTF/WTT Men's Singles World Ranking, December 2026 (as shown on the tabletennis-reference.com mirror, 'updated on 2026/12/7'; it gives the update date, not the official publication day, and shows rank changes from the previous week)",
+  label: "ITTF/WTT Men's Singles World Ranking, December 2026 (as shown on the tabletennis-reference.com mirror, 'updated on 2026/12/14'; it gives the update date, not the official publication day, and shows rank changes from the previous week)",
   kind: "ittf",
-  accessed: "2026-12-14",
+  accessed: "2026-12-21",
 };
 
 const rank = (position: number) => ({ position, date: RANKING_DATE, source: ranking });
@@ -197,7 +197,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "left",
     grip: "shakehand",
-    ranking: rank(3),
+    ranking: rank(2),
     setup: {
       blade: {
         itemId: "dhs-hurricane-king",
@@ -261,7 +261,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "right",
     grip: "penhold",
-    ranking: rank(4),
+    ranking: rank(3),
     setup: {
       blade: {
         itemId: "tibhar-felix-lebrun-hyper-carbon",
@@ -368,7 +368,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(2),
+    ranking: rank(4),
     setup: {
       blade: {
         itemId: "butterfly-harimoto-innerforce-super-alc",
@@ -480,7 +480,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(6),
+    ranking: rank(7),
     setup: {
       blade: {
         itemId: "stiga-cybershape-carbon-cwt",
@@ -533,7 +533,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "left",
     grip: "shakehand",
-    ranking: rank(5),
+    ranking: rank(6),
     setup: {
       blade: {
         itemId: "butterfly-viscaria-super-alc",
@@ -598,7 +598,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(7),
+    ranking: rank(5),
     setup: {
       blade: {
         itemId: "joola-hugo-calderano-ary-c",
@@ -683,7 +683,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(9),
+    ranking: rank(11),
     setup: {
       blade: {
         itemId: "butterfly-viscaria",
@@ -767,7 +767,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "right",
     grip: "penhold",
-    ranking: rank(16),
+    ranking: rank(15),
     setup: {
       blade: {
         itemId: "butterfly-viscaria",
@@ -863,7 +863,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(15),
+    ranking: rank(16),
     setup: {
       blade: {
         itemId: "tibhar-shang-kun-hybrid-ac",
@@ -904,7 +904,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(12),
+    ranking: rank(9),
     setup: {
       blade: {
         itemId: "butterfly-fan-zhendong-alc",
@@ -998,7 +998,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(14),
+    ranking: rank(13),
     setup: {
       blade: {
         itemId: null,
@@ -1040,7 +1040,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(13),
+    ranking: rank(14),
     setup: {
       blade: {
         itemId: null,
@@ -1499,7 +1499,7 @@ export const menPlayers: Player[] = [
     gender: "men",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(11),
+    ranking: rank(12),
     setup: {
       blade: {
         itemId: "butterfly-franziska-innerforce-zlc",

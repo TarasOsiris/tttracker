@@ -1,4 +1,4 @@
-// Top 25 women's singles (ITTF/WTT world ranking, December 2026 ranking, mirror updated 2026-12-07) and their equipment setups.
+// Top 25 women's singles (ITTF/WTT world ranking, December 2026 ranking, mirror updated 2026-12-14) and their equipment setups.
 // Every slot cites a source and an "as of" date. The ranking was read from the data feed behind the official
 // worldtabletennis.com rankings page. Hand and grip come from each player's WTT profile (Qin Yuxuan: Chinese Wikipedia;
 // Joo Cheonhui has none, so null). Sponsor pages list a player's rubbers without saying which side each is on; where a
@@ -11,13 +11,13 @@ import type { Player, Source } from "../models";
 
 const ACCESSED = "2026-10-03";
 const VERIFIED = "2026-10-03";
-const RANKING_DATE = "2026-12-07";
+const RANKING_DATE = "2026-12-14";
 
 const ranking: Source = {
   url: "https://tabletennis-reference.com/player/world_ranking/women",
-  label: "ITTF/WTT Women's Singles World Ranking, December 2026 (as shown on the tabletennis-reference.com mirror, 'updated on 2026/12/7'; it gives the update date, not the official publication day, and shows rank changes from the previous week)",
+  label: "ITTF/WTT Women's Singles World Ranking, December 2026 (as shown on the tabletennis-reference.com mirror, 'updated on 2026/12/14'; it gives the update date, not the official publication day, and shows rank changes from the previous week)",
   kind: "ittf",
-  accessed: "2026-12-14",
+  accessed: "2026-12-21",
 };
 
 const rank = (position: number) => ({ position, date: RANKING_DATE, source: ranking });
@@ -136,7 +136,7 @@ export const womenPlayers: Player[] = [
     gender: "women",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(1),
+    ranking: rank(2),
     setup: {
       blade: {
         itemId: "butterfly-fan-zhendong-alc",
@@ -202,7 +202,7 @@ export const womenPlayers: Player[] = [
     gender: "women",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(2),
+    ranking: rank(1),
     setup: {
       blade: {
         itemId: null,
@@ -368,7 +368,7 @@ export const womenPlayers: Player[] = [
     gender: "women",
     hand: "left",
     grip: "shakehand",
-    ranking: rank(4),
+    ranking: rank(5),
     setup: {
       blade: {
         itemId: "butterfly-viscaria",
@@ -411,7 +411,7 @@ export const womenPlayers: Player[] = [
     gender: "women",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(5),
+    ranking: rank(4),
     setup: {
       blade: {
         itemId: "dhs-w968-hurricane-long-5",
@@ -538,7 +538,7 @@ export const womenPlayers: Player[] = [
     gender: "women",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(12),
+    ranking: rank(13),
     setup: {
       blade: {
         itemId: null,
@@ -592,7 +592,7 @@ export const womenPlayers: Player[] = [
     gender: "women",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(11),
+    ranking: rank(12),
     setup: {
       blade: {
         itemId: "andro-novacell-off-s",
@@ -816,7 +816,7 @@ export const womenPlayers: Player[] = [
     gender: "women",
     hand: null,
     grip: null,
-    ranking: rank(18),
+    ranking: rank(19),
     setup: {
       blade: {
         itemId: null,
@@ -857,7 +857,7 @@ export const womenPlayers: Player[] = [
     gender: "women",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(13),
+    ranking: rank(11),
     setup: {
       blade: {
         itemId: "nittaku-goriki-super-cut",
@@ -1201,7 +1201,7 @@ export const womenPlayers: Player[] = [
     gender: "women",
     hand: "right",
     grip: "shakehand",
-    ranking: rank(19),
+    ranking: rank(18),
     setup: {
       blade: {
         itemId: "tibhar-szocs-signature",
