@@ -8,7 +8,7 @@ export const womenProfiles: PlayerProfile[] = [
     styleTags: ["Two-wing attack", "Depth", "Counterattack"],
     bio: [
       "Wang Manyu is a Chinese right-handed shakehand player and the 2021 women’s singles world champion. Her career includes Olympic team gold at Tokyo and Paris, Asian Games singles titles in 2018 and 2026, and the 2025 WTT Finals Hong Kong singles trophy.",
-      "She returned to world No. 1 after winning the 2026 China Smash. Her game is a useful reference for sustained quality: covering both wings, maintaining depth in fast exchanges and turning a neutral rally into pressure without needing a winner on every contact. For a learner, the recovery between strokes is as instructive as the final attack.",
+      "She returned to world No. 1 after winning the 2026 China Smash in October, and sits second in the December 2026 ranking behind Sun Yingsha. Her game is a useful reference for sustained quality: covering both wings, maintaining depth in fast exchanges and turning a neutral rally into pressure without needing a winner on every contact. For a learner, the recovery between strokes is as instructive as the final attack.",
     ],
     milestones: [
       { year: "2021", title: "Singles world champion", detail: "Won the women’s singles title in Houston and Olympic team gold in Tokyo.", source: 0 },
