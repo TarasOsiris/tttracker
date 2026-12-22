@@ -78,6 +78,78 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "us-open-table-tennis-2026-zhang-jianhao-kotomi-omoda-win-singles-las-vegas",
+    title: "US Open Table Tennis 2026: Zhang Jianhao and Kotomi Omoda Win in Las Vegas",
+    seoTitle: "US Open Table Tennis 2026 Results: Zhang Jianhao, Kotomi Omoda Win Singles",
+    description:
+      "Results from the 2026 US Open table tennis in Las Vegas: 20-year-old Zhang Jianhao sweeps Robinot 4-0, Kotomi Omoda wins women's singles, Ma Jinbao takes two doubles titles.",
+    published: "2026-12-22",
+    readMinutes: 4,
+    keywords: [
+      "US Open table tennis 2026 results",
+      "Zhang Jianhao",
+      "Kotomi Omoda",
+      "US Open table tennis Las Vegas",
+      "Ma Jinbao",
+      "Alexandre Robinot",
+      "USATT US Open",
+      "table tennis news",
+    ],
+    hero: {
+      src: "/blog/asian-games-2026-arena.webp",
+      width: 1200,
+      height: 675,
+      alt: "Packed arena with several blue table tennis courts in play at a World Team Table Tennis Championships",
+      caption: "A packed arena at the 2026 World Team Table Tennis Championships in London. Archive photo, not from Las Vegas.",
+      credit: "Bearas, CC BY-SA 4.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:2026_World_Team_Table_Tennis_Championships_20260503_135123.jpg",
+    },
+    intro:
+      "A 20-year-old from China knocked out the top seed and then did not drop a single game in the final. The 2026 US Open at Mandalay Bay in Las Vegas ended on Sunday with Zhang Jianhao and Kotomi Omoda as singles champions, and Ma Jinbao leaving with two doubles titles.",
+    takeaways: [
+      "**Zhang Jianhao (China) won the men's singles 4-0** over France's Alexandre Robinot (11-6, 11-8, 11-9, 11-3).",
+      "**Zhang beat top seed An Jaehyun 4-1 in the quarterfinals** and two-time former champion Kou Lei 3-1 in the round of 16.",
+      "**Kotomi Omoda (Japan, third seed) won the women's singles 4-2** over compatriot Honoka Kawakita.",
+      "**Ma Jinbao won two doubles titles:** men's with Nikhil Kumar and mixed with Omoda.",
+      "More than 1,200 players took part over six days, per [USATT](https://www.usatt.org/news/2026/december/16/2026-us-open-table-tennis-championships-underway-in-las-vegas).",
+    ],
+    sections: [
+      {
+        heading: "Men's singles: Zhang Jianhao stays perfect in the final",
+        blocks: [
+          "Zhang's route was the story. He beat two-time former champion Kou Lei 3-1 in the round of 16, upset top seed An Jaehyun of South Korea 4-1 in the quarterfinals and beat Australia's Aditya Sareen 4-0 in the semifinals. In the final he faced Alexandre Robinot of France and won 4-0, with scores of 11-6, 11-8, 11-9 and 11-3. [USATT's report](https://www.usatt.org/news/2026/december/21/omoda-and-zhang-capture-singles-championships-at-2026-us-open) gives his age as 20.",
+          "Robinot reached the final by beating Sri Lanka's Senura Silva in the semifinals. His résumé includes the 2018 French national singles and doubles titles and a team silver at the 2018 Mediterranean Games.",
+          "**Why it matters:** the US Open draws a mix of pros and rising talent, and a 20-year-old taking out the top seed and a former champion on the way is a name to watch in 2027.",
+        ],
+      },
+      {
+        heading: "Women's singles: Omoda wins an all-Japan final",
+        blocks: [
+          "Third seed Kotomi Omoda beat compatriot Honoka Kawakita 4-2 (11-7, 11-7, 9-11, 11-6, 8-11, 11-5). Kawakita had beaten American Irene Yeoh in the semifinals. Omoda added a second title in mixed doubles, so she left Las Vegas with two.",
+        ],
+      },
+      {
+        heading: "Doubles: Ma Jinbao's double",
+        blocks: [
+          "Ma Jinbao and Nikhil Kumar won the men's doubles 3-1 (11-8, 11-8, 11-13, 11-6) over Jung Seong-won and Zhang Jianhao. Ma then paired with Omoda to win mixed doubles 3-2 (6-11, 11-8, 11-9, 10-12, 11-6) against Yiran Wu and Eunjung Ban. In women's doubles, I Chi Wu and Yurina Okamoto won 3-0 (11-8, 11-6, 11-6) over Jessica Reyes-Lai and Tiffany Ke. See USATT's [doubles report](https://www.usatt.org/news/2026/december/21/ma-jinbao-claims-two-doubles-titles-as-2026-us-open-crowns-champions).",
+          "Zhang lost the doubles final one day before winning the singles title, which is a good reminder that finals are won one match at a time.",
+        ],
+      },
+      {
+        heading: "What next",
+        blocks: [
+          "The pro tour is on break until [WTT Champions Shanghai](/blog/wtt-champions-shanghai-2027-first-event-january-32-player-draw-lille-contender) in January, and our [2027 calendar guide](/blog/table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates) has the dates. For the Chinese Nationals in Fuzhou, see our [previous roundup](/blog/chinese-national-table-tennis-championships-2026-fuzhou-us-open-las-vegas-wtt-tam-welfare); we have not seen final results from there yet.",
+          "Want to play like a champion? Log your own matches in [Ping Pong & Table Tennis Log](/), learn a new serve in the [serve library](/serves), study [spin](/spins), run the [drills](/drills) and try the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "USATT: Omoda and Zhang Capture Singles Championships at 2026 U.S. Open", url: "https://www.usatt.org/news/2026/december/21/omoda-and-zhang-capture-singles-championships-at-2026-us-open" },
+      { label: "USATT: Ma Jinbao Claims Two Doubles Titles", url: "https://www.usatt.org/news/2026/december/21/ma-jinbao-claims-two-doubles-titles-as-2026-us-open-crowns-champions" },
+      { label: "USATT: 2026 U.S. Open underway in Las Vegas", url: "https://www.usatt.org/news/2026/december/16/2026-us-open-table-tennis-championships-underway-in-las-vegas" },
+    ],
+  },
+  {
     slug: "chinese-national-table-tennis-championships-2026-fuzhou-us-open-las-vegas-wtt-tam-welfare",
     title: "Chinese National Championships 2026 in Fuzhou, US Open and WTT News",
     seoTitle: "Chinese National Table Tennis Championships 2026 Fuzhou + US Open Las Vegas",
