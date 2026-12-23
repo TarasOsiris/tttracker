@@ -78,6 +78,81 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "lebrun-tshow-adidas-arena-paris-table-tennis-show-calderano-gauzy-pavade",
+    title: "Lebrun Tshow in Paris: Table Tennis Show at Adidas Arena With Calderano",
+    seoTitle: "Lebrun Tshow Paris: Table Tennis Show With Calderano, Gauzy, Pavade",
+    description:
+      "Alexis and Félix Lebrun closed their Tshow tour at Paris's Adidas Arena on 22 December with Calderano, Gauzy, Takahashi and Pavade. Format, lineup and what it means.",
+    published: "2026-12-23",
+    readMinutes: 4,
+    keywords: [
+      "Lebrun Tshow",
+      "Félix Lebrun",
+      "Alexis Lebrun",
+      "Adidas Arena table tennis",
+      "table tennis exhibition Paris",
+      "Hugo Calderano",
+      "Prithika Pavade",
+      "table tennis news",
+    ],
+    hero: {
+      src: "/blog/felix-lebrun.webp",
+      width: 1200,
+      height: 675,
+      alt: "Felix Lebrun leaning over the table to play a forehand with the ball just leaving his paddle",
+      caption: "Félix Lebrun in action. Archive photo from the 2022 European Championships in Munich, not from the Tshow.",
+      credit: "Granada, CC BY-SA 4.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:20220818_European_Championships_Munich_2022_Felix_Lebrun_850_9499.jpg",
+    },
+    intro:
+      "Table tennis in an 8,000-seat arena, with a DJ, bonus cards and penalty cards? That was the idea behind the Tshow. The Lebrun brothers finished their first French exhibition tour on Tuesday 22 December at the Adidas Arena in Paris, with two shows on the same day.",
+    takeaways: [
+      "**The Tshow** is a live table tennis show by Alexis and Félix Lebrun, six shows in four French cities from 19 to 22 December 2026.",
+      "**Paris finale:** Tuesday 22 December at the Adidas Arena, a 4 p.m. and an 8:45 p.m. session.",
+      "**Lineup:** the Lebruns, Hugo Calderano, Bruna Takahashi, Simon Gauzy and Prithika Pavade.",
+      "**Format:** skill challenges, a DJ set and interviews, then singles and doubles played to 7 points, with sudden death at 6-6; bonus and penalty cards can swing a match.",
+      "**Caveat:** we found no match report from the shows, so this post covers the announced format and lineup, not results.",
+    ],
+    sections: [
+      {
+        heading: "What the Tshow is",
+        blocks: [
+          "The [Paris city listing](https://www.paris.fr/evenements/tshow-a-l-adidas-arena-123890) describes a live, immersive show rather than a standard tournament: high-level matches, a DJ, a speaker and crowd activities, pitched at families, friends and casual fans as well as players. Matches are singles, doubles and mixed doubles, with skill and reflex challenges, and bonus and penalty cards that can change the outcome.",
+          "According to [L'Essentiel de l'Éco](https://lessentieldeleco.fr/7316-tennis-de-table-les-freres-lebrun-lancent-une-tournee-spectacle-en-france/), the tour had six shows in four cities (Reims, Amiens, Amnéville and Paris), and the show runs in three parts: technical challenges for speed, precision and consistency, then a DJ set with player interviews, then the short-format tournament to 7 points. The shows were to be broadcast on L'Équipe's channel.",
+        ],
+      },
+      {
+        heading: "The lineup: Lebruns plus Calderano",
+        image: {
+          src: "/blog/alexis-lebrun-return.webp",
+          width: 1000,
+          height: 666,
+          alt: "Alexis Lebrun in a red France shirt crouching to receive a serve, with the ball just above the table",
+          caption: "Alexis Lebrun receiving serve. Archive photo from the 2022 European Championships in Munich, not from the Tshow.",
+          credit: "Granada, CC BY-SA 4.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:20220818_European_Championships_Munich_2022_Alexis_Lebrun_850_9641.jpg",
+        },
+        blocks: [
+          "[Félix Lebrun](https://en.wikipedia.org/wiki/F%C3%A9lix_Lebrun) and [Alexis Lebrun](https://en.wikipedia.org/wiki/Alexis_Lebrun) headline. With them: Brazil's [Hugo Calderano](https://en.wikipedia.org/wiki/Hugo_Calderano) and Bruna Takahashi, France's team captain Simon Gauzy and Prithika Pavade, the top-ranked French woman in the announcement.",
+          "Calderano is the neat link to the pro tour. A week and a half earlier he won the [WTT Finals in Hong Kong](/blog/wtt-finals-hong-kong-2026-calderano-first-non-asian-champion-sun-yingsha-record-fourth-title), beating Togami 4-3 in the final.",
+          "**Why it matters:** an arena show for table tennis in France is a sign of how far the Lebruns' Paris 2024 bronze medals have pushed the sport's profile there. Short formats and cards are also a very different way to watch a game that can look hard to follow on TV.",
+        ],
+      },
+      {
+        heading: "What next",
+        blocks: [
+          "The pro tour is on a short break. The next big date is [WTT Champions Shanghai](/blog/wtt-champions-shanghai-2027-first-event-january-32-player-draw-lille-contender) in January, and our [2027 calendar guide](/blog/table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates) lists every event.",
+          "Fancy a first-to-7 game at home? Sudden death at 6-6 is a great drill for nerves. Log the results in [Ping Pong & Table Tennis Log](/), learn a new serve in the [serve library](/serves), study [spin](/spins), run the [drills](/drills) and test yourself with the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Paris.fr: Tshow à l'Adidas Arena", url: "https://www.paris.fr/evenements/tshow-a-l-adidas-arena-123890" },
+      { label: "L'Essentiel de l'Éco: les frères Lebrun lancent une tournée spectacle en France", url: "https://lessentieldeleco.fr/7316-tennis-de-table-les-freres-lebrun-lancent-une-tournee-spectacle-en-france/" },
+      { label: "TV Tokyo: Calderano wins WTT Finals Hong Kong", url: "https://www.tv-tokyo.co.jp/sports/articles/2026/12/044571.html" },
+    ],
+  },
+  {
     slug: "us-open-table-tennis-2026-zhang-jianhao-kotomi-omoda-win-singles-las-vegas",
     title: "US Open Table Tennis 2026: Zhang Jianhao and Kotomi Omoda Win in Las Vegas",
     seoTitle: "US Open Table Tennis 2026 Results: Zhang Jianhao, Kotomi Omoda Win Singles",
