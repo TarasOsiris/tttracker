@@ -78,6 +78,83 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "table-tennis-brisbane-2032-olympics-recommended-eu-sanctions-russian-athletes-ettu-ittf",
+    title: "Table Tennis at Brisbane 2032: Olympic Spot Looks Safe, EU Sanctions Add Doubt",
+    seoTitle: "Table Tennis Brisbane 2032 Olympics + EU Sanctions on Russian Athletes",
+    description:
+      "Table tennis is among the sports recommended for Brisbane 2032, with a final vote in April 2027. Meanwhile new EU sanctions clash with ITTF and ETTU rules on Russian players.",
+    published: "2026-12-24",
+    readMinutes: 4,
+    keywords: [
+      "table tennis Brisbane 2032",
+      "table tennis Olympics 2032",
+      "EU sanctions Russian athletes",
+      "ITTF Russian players",
+      "ETTU statement",
+      "IOC Session April 2027",
+      "table tennis news",
+    ],
+    hero: {
+      src: "/blog/asian-games-2026-arena.webp",
+      width: 1200,
+      height: 675,
+      alt: "Packed arena with several blue table tennis courts in play at a World Team Table Tennis Championships",
+      caption: "A packed arena at the 2026 World Team Table Tennis Championships in London. Archive photo, not from the stories below.",
+      credit: "Bearas, CC BY-SA 4.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:2026_World_Team_Table_Tennis_Championships_20260503_135123.jpg",
+    },
+    intro:
+      "No matches this week, but two off-court stories could shape the sport's next few years. Table tennis looks set to stay on the Olympic programme for Brisbane 2032, and new EU sanctions on Russian athletes now collide with the rules the ITTF and ETTU adopted in July.",
+    takeaways: [
+      "**Brisbane 2032:** one report on the IOC Executive Board's decision lists table tennis among the 38 sports accepted automatically.",
+      "**Final vote:** the full programme is settled at the 147th IOC Session in Punta Cana in April 2027.",
+      "**EU sanctions:** a 22nd package, reported as formally approved on 17 December, says Russian athletes may compete in the EU only as neutrals, without flag or anthem.",
+      "**The clash:** the ITTF and ETTU let Russian and Belarusian passport holders compete from 28 July 2026 under normal conditions, and they apply the same rules as for everyone else.",
+      "**Caveat:** I did not find a source on how the sanctions apply to table tennis events, so that part is open.",
+    ],
+    sections: [
+      {
+        heading: "Brisbane 2032: table tennis on the safe list",
+        blocks: [
+          "The IOC Executive Board has confirmed which sports it recommends for [Brisbane 2032](https://en.wikipedia.org/wiki/2032_Summer_Olympics). A [Flashscore report](https://www.flashscore.com/news/2032-olympic-games-programme-takes-shape-38-sports-settled-nine-to-be-added/bToNNFtA/) puts table tennis in the list of sports to be automatically accepted, one of 38 settled. Nine current sports and nine candidates still face a comparison, according to the same report.",
+          "Nothing is final yet. The [IOC says](https://www.olympics.com/ioc/news/brisbane-2032-sports-programme-to-be-finalised-at-147th-ioc-session-in-april-2027) the programme will be finalised at the 147th IOC Session in Punta Cana, Dominican Republic, in April 2027. The Games run 23 July to 8 August 2032.",
+          "**Why it matters:** the Olympics are the biggest stage and funding source for national federations. Table tennis already has a [mixed team event at LA 2028](https://ittf.com/2025/04/09/ittf-celebrates-historic-inclusion-of-mixed-team-event-at-los-angeles-2028-olympic-games), so a spot in Brisbane keeps the long-term plan intact.",
+        ],
+      },
+      {
+        heading: "EU sanctions meet the ITTF's open door",
+        image: {
+          src: "/blog/sud-de-france-arena-montpellier-hero.webp",
+          width: 1200,
+          height: 675,
+          alt: "Angular glass and metal facade of the Arena in Montpellier, France, under a clear blue sky",
+          caption: "The Arena in Montpellier, host of a 2027 ITTF event in the EU. Archive photo from 2017.",
+          credit: "Marianne Casamance, CC BY-SA 4.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:Arena_de_Montpellier_(FRA).jpg",
+        },
+        blocks: [
+          "On 14 December EU countries agreed the 22nd sanctions package against Russia, [per Reuters via The Star](https://www.thestar.com.my/sport/others/2026/12/14/olympics-eu-sanctions-on-russian-athletes-deepens-crisis-in-international-sport). Russian athletes may compete in the EU only as neutrals, without flag or anthem. Russian officials cannot attend in an official capacity, and Russian nationals are barred from governing posts and voting rights in sports federations based in the bloc. [Ukrainian outlet NV](https://english.nv.ua/nation/russian-teams-barred-from-competing-in-eu-under-22nd-sanctions-package-50669004.html) reports the package was formally approved on 17 December.",
+          "Table tennis took the opposite course in July. The [ETTU statement](https://www.ettu.org/ettu-statement-on-the-participation-of-athletes-holding-russian-or-belarusian-passports/) says athletes with Russian or Belarusian passports may take part in individual and team events \"without restrictions and under the same conditions as all other athletes\" from 28 July 2026, following ITTF decisions on 17 June (Belarus) and 10 July (Russia) and an IOC decision on 7 July. The ETTU also says it keeps supporting Ukrainian athletes, and that its decision does not override applicable law or host-country requirements.",
+          "That last clause is the interesting one. Europe hosts many events, including the [2027 Singles World Cup in Montpellier](/blog/ittf-singles-world-cup-montpellier-2027-galbot-robots-youth-series-news). I found no statement from the ITTF or ETTU on how the new sanctions apply to table tennis, so treat any specific impact as unconfirmed. One federation official told Reuters some federations are looking at moving events planned for Europe.",
+        ],
+      },
+      {
+        heading: "What to watch",
+        blocks: [
+          "Watch for ITTF and ETTU statements, and for April 2027's IOC vote. The competition itself returns at [WTT Champions Shanghai](/blog/wtt-champions-shanghai-2027-first-event-january-32-player-draw-lille-contender) in January; our [2027 calendar guide](/blog/table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates) has every date.",
+          "In the meantime, keep your own game moving: log sessions in [Ping Pong & Table Tennis Log](/), learn a new serve in the [serve library](/serves), study [spin](/spins), run the [drills](/drills) and try the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Flashscore: 2032 Olympic programme takes shape", url: "https://www.flashscore.com/news/2032-olympic-games-programme-takes-shape-38-sports-settled-nine-to-be-added/bToNNFtA/" },
+      { label: "IOC: Brisbane 2032 sports programme to be finalised in April 2027", url: "https://www.olympics.com/ioc/news/brisbane-2032-sports-programme-to-be-finalised-at-147th-ioc-session-in-april-2027" },
+      { label: "The Star (Reuters): EU sanctions on Russian athletes deepen crisis", url: "https://www.thestar.com.my/sport/others/2026/12/14/olympics-eu-sanctions-on-russian-athletes-deepens-crisis-in-international-sport" },
+      { label: "NV: Russian teams barred from competing in EU", url: "https://english.nv.ua/nation/russian-teams-barred-from-competing-in-eu-under-22nd-sanctions-package-50669004.html" },
+      { label: "ETTU: statement on Russian and Belarusian passport holders", url: "https://www.ettu.org/ettu-statement-on-the-participation-of-athletes-holding-russian-or-belarusian-passports/" },
+    ],
+  },
+  {
     slug: "lebrun-tshow-adidas-arena-paris-table-tennis-show-calderano-gauzy-pavade",
     title: "Lebrun Tshow in Paris: Table Tennis Show at Adidas Arena With Calderano",
     seoTitle: "Lebrun Tshow Paris: Table Tennis Show With Calderano, Gauzy, Pavade",
