@@ -1,6 +1,7 @@
 import { Link, Outlet, useLocation } from "react-router";
 import { CtaSection } from "~/components/site/cta-section";
 import type { PageHandle } from "~/i18n/config";
+import { useSelectedInView } from "~/lib/use-selected-in-view";
 import { cn } from "~/lib/utils";
 
 export const handle: PageHandle = { locales: ["en"] };
@@ -18,12 +19,13 @@ const tabs = [
 
 export default function EquipmentLayout() {
   const path = useLocation().pathname.replace(/\/$/, "");
+  const tabRow = useSelectedInView<HTMLElement>(path);
   return (
     <div lang="en">
       <div className="relative">
         <div className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-80" />
         <div className="relative mx-auto max-w-6xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28">
-          <nav aria-label="Equipment encyclopedia" className="no-print no-scrollbar -mx-4 mb-8 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          <nav ref={tabRow} aria-label="Equipment encyclopedia" className="no-print no-scrollbar -mx-4 mb-8 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
             {tabs.map((tab) => {
               const active = tab.exact ? path === tab.to : path === tab.to || path.startsWith(`${tab.to}/`);
               return (

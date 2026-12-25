@@ -13,6 +13,7 @@ import { useI18n } from "~/i18n/use-i18n";
 import { rootT } from "~/lib/root-data";
 import { seo } from "~/lib/seo";
 import { useFilterParams } from "~/lib/use-filter-params";
+import { useSelectedInView } from "~/lib/use-selected-in-view";
 import { cn } from "~/lib/utils";
 import { breadcrumbList } from "~/serves/utils/seo";
 
@@ -91,15 +92,7 @@ export default function Blog({ loaderData }: Route.ComponentProps) {
     nextFocus.current = null;
   }, [expanded]);
 
-  // On a phone the topic buttons scroll sideways, and a link can select one that is off the screen.
-  // `scrollIntoView` could also move the page, so only the row scrolls.
-  const topicRow = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const row = topicRow.current?.getBoundingClientRect();
-    const button = topicRow.current?.querySelector("[aria-pressed=true]")?.getBoundingClientRect();
-    if (!row || !button || (button.left >= row.left && button.right <= row.right)) return;
-    topicRow.current!.scrollLeft += (button.left + button.right - row.left - row.right) / 2;
-  }, [topic]);
+  const topicRow = useSelectedInView<HTMLDivElement>(topic);
 
   return (
     <section className="px-4 pt-24 pb-20 sm:px-6 sm:pt-32">

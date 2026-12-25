@@ -60,7 +60,7 @@ export default function Glossary({ loaderData }: Route.ComponentProps) {
       </div>
       <nav aria-label="Letters" className={needle ? "hidden" : "flex flex-wrap gap-1.5"}>
         {letters.map((l) => (
-          <a key={l} href={`#letter-${l}`} className="flex size-8 items-center justify-center rounded-full border bg-card text-sm font-semibold hover:border-primary/40">
+          <a key={l} href={`#letter-${l}`} className="flex size-11 items-center justify-center rounded-full border bg-card text-sm font-semibold hover:border-primary/40">
             {l}
           </a>
         ))}

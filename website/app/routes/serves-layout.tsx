@@ -3,6 +3,7 @@ import type { Route } from "./+types/serves-layout";
 import { CtaSection } from "~/components/site/cta-section";
 import { localeFromPath, stripLocale } from "~/i18n/config";
 import { useI18n } from "~/i18n/use-i18n";
+import { useSelectedInView } from "~/lib/use-selected-in-view";
 import { cn } from "~/lib/utils";
 import { ServesProvider } from "~/serves/context";
 import { Link } from "~/serves/navigation";
@@ -23,12 +24,14 @@ const tabs = [
 
 export default function ServesLayout({ loaderData }: Route.ComponentProps) {
   const neutral = stripLocale(useLocation().pathname);
+  const tabRow = useSelectedInView<HTMLElement>(neutral);
   return (
     <ServesProvider payload={loaderData}>
       <div className="relative">
         <div className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-80" />
         <div className="relative mx-auto max-w-6xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28">
           <nav
+            ref={tabRow}
             aria-label={loaderData.dict["layout.title"]}
             className="no-print no-scrollbar -mx-4 mb-8 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:px-0"
           >
