@@ -2,7 +2,7 @@
 // so a blade page doesn't ship the whole catalog.
 import { blades, brands, comparisons, glossary, guides, players, rubbers } from "./data";
 import { type HardnessBand, hardnessBands } from "./hardness";
-import { setupLabel } from "./components/SetupCell";
+import { isKnown, setupLabel } from "./components/SetupCell";
 import { bladeSpecLine, construction, rubberSpecLine } from "./labels";
 import type { Blade, Brand, CardPhoto, Image, Player, Rubber, RubberType, SetupSlot } from "./models";
 import { smallImage } from "../lib/small-image";
@@ -284,7 +284,7 @@ function proCard(p: Player): ProCard {
     id: p.id, name: p.name, country: p.country, rank: p.ranking?.position ?? null, photo: cardPhoto(p.photo),
     items: slotOrder.map((slot) => {
       const visual = itemVisual(slot, setup[slot].itemId);
-      return { slot, label: setupLabel(setup[slot]), image: visual && (thumb(visual.photo) ?? visual.illustration), unverified: setup[slot].confidence === "unverified" };
+      return { slot, label: setupLabel(setup[slot]), image: visual && (thumb(visual.photo) ?? visual.illustration), unverified: isKnown(setup[slot]) && setup[slot].confidence === "unverified" };
     }),
   };
 }

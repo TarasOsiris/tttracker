@@ -6,7 +6,7 @@ import { players } from "../equipment/data/players";
 import { profileIds } from "../players/rankings";
 import { defaultLocale, type Locale, locales, localizePath } from "../i18n/config";
 import { smallImage } from "../lib/small-image";
-import type { BlogImage, BlogPost, PostLink, PostSummary } from "./blog";
+import type { BlogImage, BlogPost, IndexPost, PostLink, PostSummary } from "./blog";
 import type { LegalBlock } from "./legal";
 import { blogPostsByLocale } from "./blog-posts";
 
@@ -81,12 +81,30 @@ const summarize = (p: BlogPost): PostSummary => ({
  * The blog index for a language: its own posts, then (for a translated index) the English posts that have no
  * translation yet, which link to the English page.
  */
-export function blogIndex(locale: Locale): { posts: PostSummary[]; english: PostSummary[] } {
+export function blogIndex(locale: Locale) {
   const own = postsIn(locale);
-  return {
-    posts: own.map(summarize),
-    english: locale === defaultLocale ? [] : english.filter((p) => !own.some((o) => o.slug === p.slug)).map(summarize),
-  };
+  const posts = own.map(indexPost);
+  const others = locale === defaultLocale ? [] : english.filter((p) => !own.some((o) => o.slug === p.slug)).map(indexPost);
+  const counts = countIds([...posts, ...others].flatMap((p) => p.players));
+  // A player with one post is not worth a filter: the post is as easy to find in the list.
+  const count = (id: string) => counts.get(id) ?? 0;
+  const filterPlayers = players
+    .filter((p) => count(p.id) > 1)
+    .sort((a, b) => count(b.id) - count(a.id) || a.name.localeCompare(b.name))
+    .map(({ id, name }) => ({ id, name }));
+  return { posts, english: others, filterPlayers };
+}
+
+function countIds(ids: string[]) {
+  const counts = new Map<string, number>();
+  for (const id of ids) counts.set(id, (counts.get(id) ?? 0) + 1);
+  return counts;
+}
+
+/** Names are matched in the English original, because translated headlines can use another script. */
+function indexPost(p: BlogPost): IndexPost {
+  const original = english.find((e) => e.slug === p.slug) ?? p;
+  return { ...summarize(p), topic: p.topic, players: mentions(headline(original)).map((m) => m.id) };
 }
 
 /** Where a link in a post should go from a page in `locale`: the localized page when one exists. */
@@ -152,8 +170,7 @@ export function playersInPost(slug: string, limit = 4): string[] {
 
 /** Tracked players named most often in the headlines of the newest posts. */
 export function playersInNews(limit: number, posts = 15) {
-  const counts = new Map<string, number>();
-  for (const post of english.slice(0, posts)) for (const { id } of mentions(headline(post))) counts.set(id, (counts.get(id) ?? 0) + 1);
+  const counts = countIds(english.slice(0, posts).flatMap((post) => mentions(headline(post)).map((m) => m.id)));
   return [...counts].sort((a, b) => b[1] - a[1]).slice(0, limit)
     .map(([id]) => {
       const { name, country, photo } = players.find((p) => p.id === id)!;

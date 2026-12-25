@@ -1,4 +1,5 @@
 import type { Drill, SessionType } from "~/content/drills";
+import type { BlogTopic } from "~/content/blog";
 
 export type FeatureIcon = "sessions" | "matches" | "analytics" | "calendar" | "widgets" | "simple";
 type QA = { q: string; a: string };
@@ -115,6 +116,8 @@ export type Messages = {
     backhand: string;
     /** Mark on a blade or rubber that was seen only in photos or video. Keep it short: it sits next to the slot name. */
     unverified: string;
+    /** Explains that mark in a sentence under the cards. */
+    unverifiedNote: string;
     news: string;
     allNews: string;
     blades: string;
@@ -202,6 +205,19 @@ export type Messages = {
     /** Heading over the setup cards of the players a post mentions. */
     playersInStory: string;
     playersInNews: string;
+    /** The filters on the blog index. "All posts" is `discover.allNews`. */
+    filters: {
+      /** Accessible name of the topic buttons. */
+      topic: string;
+      topics: Record<BlogTopic, string>;
+      player: string;
+      allPlayers: string;
+      /** Has {n}; a "noun: number" form, so that it needs no plurals. */
+      postCount: string;
+      noPosts: string;
+      clear: string;
+      showMore: string;
+    };
     /** Link under those cards. */
     viewProfile: string;
   };

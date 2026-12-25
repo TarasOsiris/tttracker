@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import type { PostLink } from "~/content/blog";
-import { ProCard } from "~/equipment/components/ProCard";
+import { ProCard, UnverifiedNote } from "~/equipment/components/ProCard";
 import type { ProCard as ProCardData } from "~/equipment/store.server";
 import { useI18n } from "~/i18n/use-i18n";
 import { PostCard } from "./post-card";
@@ -49,6 +49,7 @@ export function Discover({ pros, posts }: { pros: ProCardData[]; posts: PostLink
               </li>
             ))}
           </ul>
+          <UnverifiedNote pros={pros} labels={d} />
           <ul className="mt-5 flex flex-wrap gap-2">
             {more.map(([to, label]) => (
               <li key={to}>

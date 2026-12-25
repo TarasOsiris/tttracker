@@ -6,8 +6,21 @@ import { PlayerAvatar } from "./Media";
 import { ConfidencePill } from "./SetupCell";
 import { cn } from "~/lib/utils";
 
-type Labels = Record<SetupSlot | "unverified", string>;
-const englishLabels: Labels = { blade: "Blade", forehand: "Forehand", backhand: "Backhand", unverified: confidenceLabels.unverified.label };
+type Labels = Record<SetupSlot | "unverified" | "unverifiedNote", string>;
+const englishLabels: Labels = {
+  blade: "Blade", forehand: "Forehand", backhand: "Backhand",
+  unverified: confidenceLabels.unverified.label, unverifiedNote: confidenceLabels.unverified.description,
+};
+
+/** Explains the "Unverified" mark under a list of cards, when a card in the list has one. */
+export function UnverifiedNote({ pros, labels = englishLabels }: { pros: ProCardData[]; labels?: Labels }) {
+  if (!pros.some((p) => p.items.some((i) => i.unverified))) return null;
+  return (
+    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+      <ConfidencePill confidence="unverified">{labels.unverified}</ConfidencePill> {labels.unverifiedNote}
+    </p>
+  );
+}
 
 /** A player with their blade and rubbers, linked as one card to the setup page. */
 export function ProCard({

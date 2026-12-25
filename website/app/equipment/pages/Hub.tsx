@@ -3,8 +3,8 @@ import { Link } from "react-router";
 import type { Route } from "./+types/Hub";
 import { BrandLogo, PlayerAvatar, ProductThumb } from "../components/Media";
 import { PageHeader } from "../components/Parts";
-import { ProCard } from "../components/ProCard";
-import { ConfidencePill } from "../components/SetupCell";
+import { ProCard, UnverifiedNote } from "../components/ProCard";
+import { ConfidenceKey, ConfidencePill } from "../components/SetupCell";
 import { SiteSearch } from "../components/SiteSearch";
 import { approxDateAttr, formatApproxDate } from "../labels";
 import { hubPayload } from "../store.server";
@@ -81,6 +81,7 @@ export default function Hub({ loaderData }: Route.ComponentProps) {
             </li>
           ))}
         </ul>
+        <UnverifiedNote pros={pros} />
       </section>
 
       <section aria-label="Browse and compare" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -121,6 +122,7 @@ export default function Hub({ loaderData }: Route.ComponentProps) {
             </li>
           ))}
         </ul>
+        <ConfidenceKey levels={switches.map((s) => s.confidence)} className="mt-3 text-xs leading-relaxed text-muted-foreground" />
       </section>
 
       {(topBlades.length > 0 || topRubbers.length > 0) && (

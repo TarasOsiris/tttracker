@@ -79,6 +79,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   en: [
   {
     slug: "ittf-world-rankings-december-2026-sun-yingsha-no-1-matsushima-calderano-top-5",
+    topic: "news",
     title: "ITTF World Rankings December 2026: Sun Yingsha Back at No. 1, Calderano Hits Top 5",
     seoTitle: "ITTF World Rankings Dec 2026: Sun Yingsha No. 1, Matsushima, Calderano",
     description:
@@ -165,6 +166,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "table-tennis-brisbane-2032-olympics-recommended-eu-sanctions-russian-athletes-ettu-ittf",
+    topic: "news",
     title: "Table Tennis at Brisbane 2032: Olympic Spot Looks Safe, EU Sanctions Add Doubt",
     seoTitle: "Table Tennis Brisbane 2032 Olympics + EU Sanctions on Russian Athletes",
     description:
@@ -242,6 +244,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "lebrun-tshow-adidas-arena-paris-table-tennis-show-calderano-gauzy-pavade",
+    topic: "news",
     title: "Lebrun Tshow in Paris: Table Tennis Show at Adidas Arena With Calderano",
     seoTitle: "Lebrun Tshow Paris: Table Tennis Show With Calderano, Gauzy, Pavade",
     description:
@@ -317,6 +320,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "us-open-table-tennis-2026-zhang-jianhao-kotomi-omoda-win-singles-las-vegas",
+    topic: "results",
     title: "US Open Table Tennis 2026: Zhang Jianhao and Kotomi Omoda Win in Las Vegas",
     seoTitle: "US Open Table Tennis 2026 Results: Zhang Jianhao, Kotomi Omoda Win Singles",
     description:
@@ -389,6 +393,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "chinese-national-table-tennis-championships-2026-fuzhou-us-open-las-vegas-wtt-tam-welfare",
+    topic: "news",
     title: "Chinese National Championships 2026 in Fuzhou, US Open and WTT News",
     seoTitle: "Chinese National Table Tennis Championships 2026 Fuzhou + US Open Las Vegas",
     description:
@@ -461,6 +466,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "ittf-singles-world-cup-montpellier-2027-galbot-robots-youth-series-news",
+    topic: "news",
     title: "ITTF Singles World Cup 2027 in Montpellier: Galbot Robots and Youth Series News",
     seoTitle: "ITTF Singles World Cup Montpellier 2027: Dates, Galbot Robots, Youth Series",
     description:
@@ -553,6 +559,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "fan-zhendong-borussia-dusseldorf-bundesliga-2026-27-unbeaten-start-first-loss-ionescu",
+    topic: "news",
     title: "Fan Zhendong at Düsseldorf: Bundesliga Start, 8 Straight Wins, First Loss",
     seoTitle: "Fan Zhendong Bundesliga 2026-27: Düsseldorf Wins, First Loss to Ionescu",
     description:
@@ -643,6 +650,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-champions-shanghai-2027-first-event-january-32-player-draw-lille-contender",
+    topic: "previews",
     title: "WTT Champions Shanghai 2027: Dates, 32-Player Draw and Lille Contender",
     seoTitle: "WTT Champions Shanghai 2027: Dates, Draw Format & 2027 Season Opener",
     description:
@@ -728,6 +736,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-finals-hong-kong-2026-calderano-first-non-asian-champion-sun-yingsha-record-fourth-title",
+    topic: "results",
     title: "WTT Finals 2026: Calderano Makes History, Sun Yingsha Wins Record 4th Title",
     seoTitle: "WTT Finals 2026 Results: Calderano and Sun Yingsha Win in Hong Kong",
     description:
@@ -816,6 +825,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-finals-hong-kong-2026-felix-lebrun-knocked-out-moregard-4-2-calderano-beats-zhou-qihao",
+    topic: "results",
     title: "WTT Finals Hong Kong 2026: Félix Lebrun Out First Round, Moregard Wins 4-2",
     seoTitle: "WTT Finals 2026: Lebrun Stunned by Moregard 4-2 in Hong Kong",
     description:
@@ -882,6 +892,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-finals-hong-kong-2026-mixed-doubles-quarterfinals-calderano-takahashi-beat-lim-shin-wang-chuqin-sun-yingsha",
+    topic: "results",
     title: "WTT Finals Hong Kong 2026 Mixed Doubles: Calderano/Takahashi Stun Lim/Shin",
     seoTitle: "WTT Finals 2026 Mixed Doubles: Defending Champions Lim/Shin Knocked Out",
     description:
@@ -955,6 +966,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-finals-hong-kong-2026-draw-seeds-wang-manyu-hayata-harimoto-lin-yun-ju-matsushima-jorgic",
+    topic: "previews",
     title: "WTT Finals Hong Kong 2026 Draw: Wang Manyu vs Hayata, Harimoto vs Lin Yun-ju",
     seoTitle: "WTT Finals Hong Kong 2026 Draw: Seeds, Round of 16 and Day One",
     description:
@@ -1038,6 +1050,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates",
+    topic: "previews",
     title: "Table Tennis 2027 Calendar: Doubles World Cup, Astana Worlds and Every Smash Date",
     seoTitle: "Table Tennis 2027 Calendar: Dates for Worlds, Smashes & Doubles World Cup",
     description:
@@ -1128,6 +1141,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "mixed-team-world-cup-2026-final-china-beat-japan-8-1-fourth-straight-title",
+    topic: "results",
     title: "Mixed Team World Cup 2026 Final: China Beat Japan 8-1 for a Fourth Straight Title",
     seoTitle: "Mixed Team World Cup 2026: China 8-1 Japan, Korea Take Bronze",
     description:
@@ -1212,6 +1226,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "mixed-team-world-cup-2026-chengdu-semifinal-line-up-china-9-0-japan-germany-russia",
+    topic: "results",
     title: "Mixed Team World Cup 2026 Semifinals: China 9-0, Russia Edge Romania 8-7",
     seoTitle: "Mixed Team World Cup 2026 Chengdu: Semifinal Line-Up, China 8-0 Sweden, Russia 8-7 Romania",
     description:
@@ -1299,6 +1314,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "mixed-team-world-cup-2026-chengdu-group-stage-china-japan-unbeaten-france-sweden-8-7",
+    topic: "results",
     title: "Mixed Team World Cup 2026: China and Japan Unbeaten, France Edge Sweden 8-7",
     seoTitle: "Mixed Team World Cup 2026 Chengdu Group Stage: China, Japan, France 8-7 Sweden",
     description:
@@ -1385,6 +1401,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-finals-hong-kong-2026-preview-kai-tak-arena-draw-format-mixed-doubles-pairs",
+    topic: "previews",
     title: "WTT Finals Hong Kong 2026 Preview: Format, Field and Mixed Doubles Pairs",
     seoTitle: "WTT Finals Hong Kong 2026 Preview: Kai Tak Arena, Format, Players",
     description:
@@ -1473,6 +1490,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "world-youth-championships-2026-wen-ruibo-hana-goda-win-mixed-team-world-cup-chengdu-opens",
+    topic: "results",
     title: "World Youth Championships 2026: Wen Ruibo, Hana Goda Win; Mixed Team World Cup Starts",
     seoTitle: "World Youth Championships 2026 Results: Wen Ruibo, Hana Goda; Mixed Team World Cup",
     description:
@@ -1553,6 +1571,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "world-youth-championships-2026-istanbul-china-three-team-titles-japan-u15-boys-usa-bronze",
+    topic: "results",
     title: "World Youth Championships 2026: China Win 3 Team Titles, Japan Take U15 Boys",
     seoTitle: "ITTF World Youth Championships 2026 Istanbul: Team Results, China, Japan, USA",
     description:
@@ -1643,6 +1662,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "mixed-team-world-cup-2026-chengdu-what-happened-2025-china-japan-8-1-20-teams",
+    topic: "previews",
     title: "Mixed Team World Cup 2026: What Happened in 2025 and What Changes in Chengdu",
     seoTitle: "Mixed Team World Cup 2026 Chengdu: 2025 Recap, 20 Teams, Format Changes",
     description:
@@ -1734,6 +1754,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-star-contender-muscat-2026-results-korea-win-doubles-thakkar-shah-runners-up-sun-yang-jorgic",
+    topic: "results",
     title: "WTT Star Contender Muscat 2026 Results: Korea Win Doubles, Sun Yang Stuns Jorgic",
     seoTitle: "WTT Star Contender Muscat 2026 Results: Lim/Oh Beat Thakkar/Shah, Jorgic Upset",
     description:
@@ -1814,6 +1835,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "mixed-team-world-cup-chengdu-2026-great-britain-squad-preview-china-japan",
+    topic: "previews",
     title: "Mixed Team World Cup 2026 Chengdu: GB Squad, Format and Teams to Watch",
     seoTitle: "Mixed Team World Cup 2026 Chengdu: Dates, Format, GB Squad, China and Japan",
     description:
@@ -1890,6 +1912,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "ittf-world-youth-championships-2026-istanbul-preview-moved-from-bahrain",
+    topic: "previews",
     title: "ITTF World Youth Championships 2026: Istanbul Preview After the Move From Bahrain",
     seoTitle: "ITTF World Youth Championships 2026 Istanbul: Dates, Venue, What to Watch",
     description:
@@ -1960,6 +1983,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-star-contender-muscat-2026-day-one-thakkar-sreeja-batra-bhattacharjee-match-points",
+    topic: "results",
     title: "WTT Star Contender Muscat 2026: Thakkar, Sreeja Win; Bhattacharjee Loses From 10-6",
     seoTitle: "WTT Star Contender Muscat 2026 Day 1: India Results, Thakkar, Sreeja, Batra",
     description:
@@ -2034,6 +2058,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "world-para-table-tennis-championships-pattaya-2026-results-thailand-korea-china",
+    topic: "results",
     title: "World Para Table Tennis Championships 2026: Pattaya Results, Thai Gold, Didier Ends Devos Run",
     seoTitle: "World Para Table Tennis Championships 2026 Pattaya: Results and Winners",
     description:
@@ -2120,6 +2145,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "fang-bo-wins-wtt-contender-istanbul-2026-kazakhstan-comeback-hashimoto",
+    topic: "results",
     title: "Fang Bo Wins WTT Contender Istanbul 2026 for Kazakhstan After Five-Year Retirement",
     seoTitle: "Fang Bo Wins WTT Contender Istanbul 2026: Kazakhstan Comeback at 34",
     description:
@@ -2206,6 +2232,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-contender-istanbul-2026-jarvis-upset-artemenko-hursey-faces-hashimoto",
+    topic: "results",
     title: "WTT Contender Istanbul 2026: Jarvis Upset by Artemenko, Hursey Meets Hashimoto",
     seoTitle: "WTT Contender Istanbul 2026 Results: Jarvis Out, Hursey vs Hashimoto Next",
     description:
@@ -2273,6 +2300,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-contender-istanbul-2026-jarvis-hursey-main-draw-qualifying-results",
+    topic: "results",
     title: "WTT Contender Istanbul 2026: Jarvis and Hursey Open Main Draw, Qualifying Results",
     seoTitle: "WTT Contender Istanbul 2026: Main Draw Starts, Jarvis, Hursey, Qualifying Results",
     description:
@@ -2350,6 +2378,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-finals-hong-kong-2026-qualified-players-lebrun-harimoto-sun-yingsha",
+    topic: "previews",
     title: "WTT Finals Hong Kong 2026: Who Has Qualified So Far (Dec 9-13)",
     seoTitle: "WTT Finals Hong Kong 2026 Qualified Players: Lebrun, Harimoto, Sun Yingsha",
     description:
@@ -2441,6 +2470,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-champions-frankfurt-2026-harimoto-hayata-win-franziska-final",
+    topic: "results",
     title: "WTT Champions Frankfurt 2026: Harimoto, Hayata Win, Franziska Falls",
     seoTitle: "WTT Champions Frankfurt 2026 Results: Harimoto and Hayata Win Titles",
     description:
@@ -2528,6 +2558,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-champions-frankfurt-2026-wang-yidi-out-kallberg-upset-ovtcharov-wins",
+    topic: "results",
     title: "WTT Champions Frankfurt 2026: Wang Yidi Out, Kallberg Upset, Ovtcharov Wins",
     seoTitle: "WTT Champions Frankfurt 2026 Results: Wang Yidi, Kallberg Out",
     description:
@@ -2607,6 +2638,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-champions-frankfurt-2026-draw-wang-chuqin-matsushima-harimoto-ovtcharov",
+    topic: "previews",
     title: "WTT Champions Frankfurt 2026 Draw: Wang Chuqin, Matsushima, Harimoto and Germany's Stars",
     seoTitle: "WTT Champions Frankfurt 2026 Draw, Seeds and Matches to Watch",
     description:
@@ -2693,6 +2725,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "jang-woojin-wins-wtt-champions-montpellier-2026-sun-yingsha-kuai-man-final",
+    topic: "results",
     title: "Jang Woojin Wins WTT Champions Montpellier 2026, Sun Yingsha Beats Kuai Man",
     seoTitle: "WTT Champions Montpellier 2026 Results: Jang Woojin and Sun Yingsha Win Titles",
     description:
@@ -2763,6 +2796,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "alexis-lebrun-loses-franziska-four-match-points-wtt-champions-montpellier-2026",
+    topic: "results",
     title: "Alexis Lebrun Loses to Franziska From 2-0 Up at WTT Champions Montpellier",
     seoTitle: "Alexis Lebrun Out of WTT Champions Montpellier 2026: 3-2 Loss to Franziska",
     description:
@@ -2843,6 +2877,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "simon-gauzy-beats-tomokazu-harimoto-wtt-champions-montpellier-2026",
+    topic: "results",
     title: "Simon Gauzy Beats Tomokazu Harimoto at WTT Champions Montpellier 2026",
     seoTitle: "Gauzy Beats Harimoto 3-0 at WTT Champions Montpellier 2026",
     description:
@@ -2915,6 +2950,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "asian-table-tennis-championships-2026-singles-chen-yi-tomokazu-harimoto-montpellier-day-one",
+    topic: "results",
     title: "Asian Championships 2026: Chen Yi and Tomokazu Harimoto Win Singles Gold",
     seoTitle: "Asian Championships 2026 Singles: Chen Yi, Tomokazu Harimoto Win Gold",
     description:
@@ -2986,6 +3022,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-champions-montpellier-2026-draw-lebrun-brothers-wang-chuqin-out",
+    topic: "previews",
     title: "WTT Champions Montpellier 2026 Draw: Lebrun Brothers on Collision Course, Wang Chuqin Out",
     seoTitle: "WTT Champions Montpellier 2026 Draw: Lebrun Brothers, Wang Chuqin Out",
     description:
@@ -3065,6 +3102,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "asian-table-tennis-championships-2026-tashkent-results-japan-women-china-men-korea",
+    topic: "results",
     title: "Asian Table Tennis Championships 2026: Japan Stun China, Korea's B-Team Shocks Harimoto",
     seoTitle: "Asian Table Tennis Championships 2026 Results: Japan Beat China, Korea Silver",
     description:
@@ -3158,6 +3196,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "chris-tam-wtt-managing-director-africa-championships-tangier-2026",
+    topic: "news",
     title: "Chris Tam Named WTT Managing Director + Africa Championships 2026 Tangier",
     seoTitle: "Chris Tam WTT Managing Director, Africa Championships Tangier 2026",
     description:
@@ -3243,6 +3282,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "wtt-champions-montpellier-2026-preview-lebrun-wang-manyu-rankings",
+    topic: "previews",
     title: "WTT Champions Montpellier 2026 Preview: Lebrun Brothers, No. 1 Rankings, Schedule",
     seoTitle: "WTT Champions Montpellier 2026 Preview: Dates, Lebruns, Rankings",
     description:
@@ -3319,6 +3359,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "felix-lebrun-european-champion-2026-abraamian-qualifier-gold-ljubljana",
+    topic: "results",
     title: "Félix Lebrun Wins European Gold 2026: Abraamian, a Qualifier, Wins Women's Title",
     seoTitle: "Félix Lebrun European Champion 2026: Abraamian Wins Women's Gold",
     description:
@@ -3398,6 +3439,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "european-table-tennis-championships-2026-round-of-16-haug-freitas-lebrun-moregard",
+    topic: "results",
     title: "Europeans 2026 Round of 16: Haug Stuns Freitas, Lebruns and Moregard Advance",
     seoTitle: "Europeans 2026 Round of 16: Haug Beats Freitas, Lebrun, Moregard",
     description:
@@ -3481,6 +3523,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "european-table-tennis-championships-2026-ljubljana-results-lebrun-jorgic",
+    topic: "results",
     title: "European Table Tennis Championships 2026: Ljubljana Results, Lebrun, Jorgic",
     seoTitle: "European Table Tennis Championships 2026: Ljubljana Results",
     description:
@@ -3573,6 +3616,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "ettu-congress-ljubljana-2026-youth-best-of-five-games-won-team-format",
+    topic: "news",
     title: "European Table Tennis Rule Changes 2026: Youth Best-of-Five, New Team Format",
     seoTitle: "European Table Tennis Rules 2026: Youth & Team Formats",
     description:
@@ -3659,6 +3703,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "table-tennis-world-rankings-wang-manyu-no-1-asian-championships-montpellier-preview",
+    topic: "news",
     title: "Table Tennis Rankings: Wang Manyu Back at No. 1, Asian Championships and Montpellier Next",
     seoTitle: "Table Tennis Rankings: Wang Manyu No. 1 & Next Tournaments",
     description:
@@ -3740,6 +3785,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
     slug: "china-smash-2026-results-matsushima-wang-manyu-champions",
+    topic: "results",
     title: "China Smash 2026 Results: Matsushima Wins in Seven, Wang Manyu Sweeps Sato",
     seoTitle: "China Smash 2026 Champions: Matsushima & Wang Manyu",
     description:
@@ -3828,6 +3874,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   },
   {
   slug: "how-to-practise-table-tennis-serves-alone",
+  topic: "tips",
   title: "How to Practise Table Tennis Serves Alone: A 30-Minute Routine",
   description:
     "A 30-minute serve practice routine for club players: a legal toss, short backspin, different spins from one motion, placement targets and serve plus third ball.",
@@ -3903,6 +3950,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
 },
   {
   slug: "china-smash-2026-upsets-zhu-sibing-zhou-qihao-quarterfinals",
+  topic: "results",
   title: "China Smash 2026: Zhu Sibing and Zhou Qihao Stun Seeds, Quarterfinals Set",
     seoTitle: "China Smash 2026: Zhu Sibing, Zhou Qihao & Quarterfinals",
   description:
@@ -3978,6 +4026,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
 },
   {
     slug: "china-smash-2026-day-results-wang-manyu-batra-lebrun-scare",
+    topic: "results",
   title: "China Smash 2026 Results: Wang Manyu Survives Batra, Lebrun Escapes a French Scare",
     seoTitle: "China Smash 2026: Wang Manyu Beats Batra, Lebrun Survives",
   description:
@@ -4053,6 +4102,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
 },
   {
   slug: "china-smash-2026-beijing-table-tennis-preview",
+  topic: "previews",
   title: "China Smash 2026: Lebrun Leads Beijing Draw as Wang Chuqin and Lin Shidong Withdraw",
     seoTitle: "China Smash 2026 Draw: Lebrun Leads, Wang & Lin Withdraw",
   description:
@@ -4147,6 +4197,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
 },
   {
   slug: "asian-games-2026-table-tennis-recap",
+  topic: "results",
   title: "Table Tennis News: Japan Stuns China, Lin Shidong Wins Three Golds at the 2026 Asian Games",
     seoTitle: "Asian Games 2026 Table Tennis: Japan Upset & Lin’s Three Golds",
   description:
@@ -4242,6 +4293,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   es: [
     {
       slug: "asian-games-2026-table-tennis-recap",
+      topic: "results",
       title: "Noticias de Tenis de Mesa: Japón sorprende a China y Lin Shidong gana tres oros en los Juegos Asiáticos 2026",
     seoTitle: "Tenis de Mesa: Japón y Lin Shidong en los Juegos Asiáticos 2026",
       description:
@@ -4337,6 +4389,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   de: [
     {
       slug: "asian-games-2026-table-tennis-recap",
+      topic: "results",
       title: "Tischtennis-News: Japan schlägt China sensationell, Lin Shidong holt dreimal Gold bei den Asienspielen 2026",
     seoTitle: "Tischtennis: Japan und Lin Shidong bei den Asienspielen 2026",
       description:
@@ -4432,6 +4485,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   fr: [
     {
       slug: "asian-games-2026-table-tennis-recap",
+      topic: "results",
       title: "Actualités Tennis de Table : Le Japon surprend la Chine, Lin Shidong s'offre trois médailles d'or aux Jeux asiatiques 2026",
     seoTitle: "Tennis de table : Japon et Lin Shidong aux Jeux asiatiques 2026",
       description:
@@ -4527,6 +4581,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   it: [
     {
       slug: "asian-games-2026-table-tennis-recap",
+      topic: "results",
       title: "Notizie Tennis Tavolo: Il Giappone batte la Cina, Lin Shidong vince tre ori ai Giochi Asiatici 2026",
     seoTitle: "Tennis Tavolo: Giappone e Lin Shidong ai Giochi Asiatici 2026",
       description:
@@ -4622,6 +4677,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   pt: [
     {
       slug: "asian-games-2026-table-tennis-recap",
+      topic: "results",
       title: "Notícias de Tênis de Mesa: Japão surpreende a China e Lin Shidong conquista três ouros nos Jogos Asiáticos 2026",
     seoTitle: "Tênis de Mesa: Japão e Lin Shidong nos Jogos Asiáticos 2026",
       description:
@@ -4717,6 +4773,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   ja: [
     {
       slug: "asian-games-2026-table-tennis-recap",
+      topic: "results",
       title: "卓球ニュース：日本男子が中国を破る歴史的快挙、林詩棟が2026アジア大会で3冠達成",
       description:
         "2026年愛知・名古屋アジア大会卓球総括：日本男子が中国の連覇を阻み団体金メダル獲得、林詩棟と王曼昱がシングルス制覇、10月の注目WTT大会スケジュール。",
@@ -4811,6 +4868,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   zh: [
     {
       slug: "asian-games-2026-table-tennis-recap",
+      topic: "results",
       title: "乒乓球要闻：日本男团力克中国爆冷夺金，林诗栋2026亚运会独揽三冠",
       description:
         "2026爱知·名古屋亚运会乒乓球综述：日本男团终结中国连冠夺金，林诗栋与王曼昱分获男女单打冠军，附10月WTT赛程指南。",
@@ -4905,6 +4963,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   ko: [
     {
       slug: "asian-games-2026-table-tennis-recap",
+      topic: "results",
       title: "탁구 뉴스: 일본 남자 대표팀 중국 꺾고 대이변, 린스둥 2026 아시안게임 3관왕 달성",
       description:
         "2026 아이치·나고야 아시안게임 탁구 총결산: 일본 남자팀의 중국 격파 금메달, 린스둥과 왕만위의 남녀 단식 우승, 그리고 10월 WTT 대회 일정 안내.",
@@ -4999,6 +5058,7 @@ export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: Blog
   uk: [
     {
       slug: "asian-games-2026-table-tennis-recap",
+      topic: "results",
       title: "Новини настільного тенісу: Японія шокує Китай, Лінь Шидун виграє три золота на Азійських іграх 2026",
     seoTitle: "Азійські ігри 2026: Японія та три золота Лінь Шидуна",
       description:

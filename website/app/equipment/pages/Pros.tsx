@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import type { Route } from "./+types/Pros";
 import { BrandLogo, PlayerAvatar, ProductThumb } from "../components/Media";
 import { PageHeader } from "../components/Parts";
-import { ConfidencePill, SetupCell, setupLabel } from "../components/SetupCell";
+import { ConfidenceKey, SetupCell, setupLabel } from "../components/SetupCell";
 import { confidenceLabels, flag, formatDate } from "../labels";
 import type { Confidence } from "../models";
 import { type PlayerRow, prosPayload } from "../store.server";
@@ -16,6 +16,7 @@ import { useFilterParams } from "~/lib/use-filter-params";
 export function loader() {
   return prosPayload();
 }
+export const shouldRevalidate = () => false;
 
 export const meta: Route.MetaFunction = ({ loaderData }) =>
   equipmentMeta({
@@ -236,13 +237,7 @@ export default function Pros({ loaderData }: Route.ComponentProps) {
           What “confirmed”, “reported” and “unverified” mean
           <ChevronDown aria-hidden="true" className="size-4 shrink-0 transition-transform group-open:rotate-180" />
         </summary>
-        <ul className="mt-3 space-y-1.5">
-          {(Object.keys(confidenceLabels) as Confidence[]).map((c) => (
-            <li key={c} className="flex flex-wrap items-center gap-x-2">
-              <ConfidencePill confidence={c} /> {confidenceLabels[c].description}
-            </li>
-          ))}
-        </ul>
+        <ConfidenceKey levels={Object.keys(confidenceLabels) as Confidence[]} className="mt-3" />
         <p className="mt-3">
           Top players often use versions you can't buy: national-team or "provincial" rubbers, custom-made or relabelled
           blades. These are marked under the item name, and the link goes to the closest retail product, which may play

@@ -8,7 +8,7 @@ export function PlayerCard({ player }: { player: ProfileSummary }) {
   return (
     <li className="group overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary/60">
       <Link to={`/players/${player.id}`} className="block focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary">
-        <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
+        <div className="relative aspect-square overflow-hidden bg-secondary sm:aspect-[4/5]">
           {player.photo && (
             <img src={player.photo.src} width={player.photo.width} height={player.photo.height} alt={player.name}
               loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
@@ -17,14 +17,14 @@ export function PlayerCard({ player }: { player: ProfileSummary }) {
             World #{player.rank}
           </span>
         </div>
-        <div className="space-y-2 p-4">
+        <div className="space-y-1.5 p-3 sm:space-y-2 sm:p-4">
           <p className="text-sm text-muted-foreground"><span aria-hidden="true">{flag(player.country)} </span>{player.countryName}</p>
           <h3 className="font-display text-lg leading-tight font-bold tracking-tight group-hover:text-primary">{player.name}</h3>
           <p className="text-sm text-muted-foreground">{player.specialty}</p>
-          <p className="text-sm font-medium text-primary">Explore profile</p>
+          <p className="hidden text-sm font-medium text-primary sm:block">Explore profile</p>
         </div>
       </Link>
-      {player.photo && <p className="px-4 pb-4 text-xs text-muted-foreground">Photo: <Credit image={player.photo} /></p>}
+      {player.photo && <p className="px-3 pb-3 text-xs sm:px-4 sm:pb-4 text-muted-foreground">Photo: <Credit image={player.photo} /></p>}
     </li>
   );
 }

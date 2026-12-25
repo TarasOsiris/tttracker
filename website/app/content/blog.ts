@@ -19,8 +19,13 @@ export type BlogImage = {
   creditUrl: string;
 };
 
+/** What a post is about, for the filter on the blog index. `results` also covers reports during an event. */
+export const blogTopics = ["results", "previews", "news", "tips"] as const;
+export type BlogTopic = (typeof blogTopics)[number];
+
 export type BlogPost = {
   slug: string;
+  topic: BlogTopic;
   title: string;
   /** Concise search/share title when the article headline needs more detail. */
   seoTitle?: string;
@@ -47,6 +52,9 @@ export type PostSummary = Pick<BlogPost, "slug" | "title" | "description" | "pub
     small?: string;
   };
 };
+
+/** A post on the blog index, with what the filters need: `players` are the ids of the tracked players in its headline. */
+export type IndexPost = PostSummary & { topic: BlogTopic; players: string[] };
 
 /** A link to another post: in the page's language when translated, otherwise the English original. */
 export type PostLink = PostSummary & { href: string; lang: Locale };

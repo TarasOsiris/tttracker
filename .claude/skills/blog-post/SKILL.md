@@ -3,10 +3,10 @@ name: blog-post
 description: Write and publish a table tennis news blog post on the website (research, images, links, ASO) and push it to master. Used by the scheduled blog routine.
 ---
 
-Run from `website/`. Posts live in `app/content/blog.ts` (newest first); the page templates are `app/routes/blog.tsx` and `app/routes/blog-post.tsx`. Prerender list and `sitemap.xml` pick up new posts automatically.
+Run from `website/`. Posts live in `app/content/blog-posts.ts` (newest first); the page templates are `app/routes/blog.tsx` and `app/routes/blog-post.tsx`. Prerender list and `sitemap.xml` pick up new posts automatically.
 
 ## 1. Research
-- WebSearch the latest table tennis news (WTT, ITTF, major events, upsets, rankings, equipment, rule changes). Use today's date, and do not repeat a story already in `blog.ts`.
+- WebSearch the latest table tennis news (WTT, ITTF, major events, upsets, rankings, equipment, rule changes). Use today's date, and do not repeat a story already in `blog-posts.ts`.
 - WebFetch the best sources for exact scores and names. Some sites (ittf.com, scmp.com) return 403; use search snippets only for facts and say so in the final report. Never state a score, date or name you did not see in a source.
 - Pick one main story plus 2-3 smaller ones. Prefer stories fans want to read: finals, upsets, records, upcoming events.
 
@@ -28,7 +28,7 @@ Run from `website/`. Posts live in `app/content/blog.ts` (newest first); the pag
 - If no suitable image can be found, publish without one for that slot rather than using a doubtful one, and mention it in the report.
 
 ## 4. ASO / SEO
-- Title: main keyword first, about 60-70 characters when possible, with the names people search for. `description`: 140-160 characters with the key facts. 5-8 `keywords`. `slug`: lowercase, keyword-rich, no date needed.
+- Title: main keyword first, about 60-70 characters when possible, with the names people search for. `description`: 140-160 characters with the key facts. 5-8 `keywords`. `slug`: lowercase, keyword-rich, no date needed. `topic` for the filter on the blog index: `results` (event reports), `previews` (draws, schedules, qualification), `news` (rankings, rules, organisations) or `tips`.
 - Keep `published` as today's ISO date. Check the page has one H1, canonical, Open Graph image (the hero) and `BlogPosting` JSON-LD (the template handles these).
 
 ## 5. Verify and publish

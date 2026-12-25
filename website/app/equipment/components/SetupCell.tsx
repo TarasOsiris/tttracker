@@ -21,10 +21,26 @@ export function ConfidencePill({ confidence, children }: { confidence: Confidenc
   );
 }
 
+/** What the marks mean, in text: a tooltip does not show on a touch screen. */
+export function ConfidenceKey({ levels, className }: { levels: Confidence[]; className?: string }) {
+  return (
+    <ul className={cn("space-y-1.5", className)}>
+      {(Object.keys(confidenceLabels) as Confidence[]).filter((c) => levels.includes(c)).map((c) => (
+        <li key={c}>
+          <ConfidencePill confidence={c} /> {confidenceLabels[c].description}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** "Brand Name", without doubling a brand the reported name already starts with (in any casing). */
 export function setupLabel(item: Pick<ResolvedSetupItem, "brandName" | "name">): string {
   return item.brandName && !item.name.toLowerCase().startsWith(item.brandName.toLowerCase()) ? `${item.brandName} ${item.name}` : item.name;
 }
+
+/** False for a slot whose equipment no source names. A confidence mark would then say something untrue about it. */
+export const isKnown = (item: Pick<ResolvedSetupItem, "name">) => !item.name.startsWith("Not publicly");
 
 export function SetupCell({ item, slot, detailed }: { item: ResolvedSetupItem; slot: SetupSlot; detailed?: boolean }) {
   const href = item.itemId ? `/equipment/${slot === "blade" ? "blades" : "rubbers"}/${item.itemId}` : null;
@@ -44,7 +60,7 @@ export function SetupCell({ item, slot, detailed }: { item: ResolvedSetupItem; s
       </span>
       {variant && <p className="text-xs text-muted-foreground">{variant}</p>}
       <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
-        <ConfidencePill confidence={item.confidence} />
+        {isKnown(item) && <ConfidencePill confidence={item.confidence} />}
         {detailed ? (
           <>
             as of {formatDate(item.asOf)} ·{" "}

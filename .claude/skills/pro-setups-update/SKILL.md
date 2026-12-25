@@ -42,6 +42,8 @@ reputable equipment coverage. Match photos alone are not enough to change a slot
   - `confirmed`: the player, their sponsor/federation, or an official WTT/ITTF source states it.
   - `reported`: a reputable equipment site, interview or news outlet reports it.
   - `unverified`: only seen in photos/footage. Use sparingly.
+  - If no source names the item, start `name` with "Not publicly" (for example "Not publicly confirmed"). The website
+    then shows no confidence mark for that slot.
 - Non-retail gear (national/provincial rubbers, custom or relabelled blades, special editions not on sale) goes in
   `variant`, with `itemId` pointing at the closest retail catalog item only if the source names that product; else `itemId: null`.
 - Re-checking a slot with no change: update `lastVerified` on the player only. Don't bump `asOf` unless a new source confirms it.

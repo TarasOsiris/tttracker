@@ -2,8 +2,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { data, Link } from "react-router";
 import type { Route } from "./+types/PlayerDetail";
 import { Credit, ProductThumb } from "../components/Media";
-import { ProCard } from "../components/ProCard";
-import { ConfidencePill, SetupCell, setupLabel } from "../components/SetupCell";
+import { ProCard, UnverifiedNote } from "../components/ProCard";
+import { ConfidenceKey, ConfidencePill, isKnown, SetupCell, setupLabel } from "../components/SetupCell";
 import { approxDateAttr, flag, formatApproxDate, formatDate } from "../labels";
 import type { SetupSlot } from "../models";
 import { type ItemVisual, type ResolvedSetupChange, playerPayload } from "../store.server";
@@ -33,7 +33,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
   return equipmentMeta({
     title: `${player.name} Equipment ${player.lastVerified.slice(0, 4)}: Blade and Rubbers`,
     description: `${player.name}'s table tennis setup: ${slots
-      .filter(({ slot }) => !setup[slot].name.startsWith("Not publicly"))
+      .filter(({ slot }) => isKnown(setup[slot]))
       .map(({ slot, label }) => `${setupLabel(setup[slot])} (${label.toLowerCase()})`)
       .join(", ") || "what is publicly known"}, with sources and dates.`,
     path,
@@ -124,7 +124,7 @@ type Data = Route.ComponentProps["loaderData"];
 
 /** The setup in one sentence. Slots nobody has confirmed are left out, and the verb follows the weakest confidence label. */
 function setupSentence(name: string, setup: Data["setup"]): string | null {
-  const known = slots.filter(({ slot }) => !setup[slot].name.startsWith("Not publicly"));
+  const known = slots.filter(({ slot }) => isKnown(setup[slot]));
   if (!known.length) return null;
   const bladeLabel = setupLabel(setup.blade);
   // Some custom blades already have the word in their name.
@@ -239,6 +239,10 @@ export default function PlayerDetail({ loaderData }: Route.ComponentProps) {
             );
           })}
         </div>
+        <ConfidenceKey
+          levels={[...Object.values(setup).filter(isKnown), ...history].map((i) => i.confidence)}
+          className="mt-4 text-xs leading-relaxed text-muted-foreground"
+        />
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
           Professionals often use special versions and change equipment between events. If we know the version, the card shows it.
           The specs belong to the linked shop product. Last checked {formatDate(player.lastVerified)}.
@@ -256,6 +260,7 @@ export default function PlayerDetail({ loaderData }: Route.ComponentProps) {
               </li>
             ))}
           </ul>
+          <UnverifiedNote pros={similar.map((s) => s.player)} />
         </section>
       )}
 

@@ -9,7 +9,7 @@ import { StoreButtons } from "~/components/site/store-buttons";
 import { PostCard } from "~/components/site/post-card";
 import { type BlogImage, formatDate } from "~/content/blog";
 import { blogPost, playersInPost } from "~/content/blog.server";
-import { ProCard } from "~/equipment/components/ProCard";
+import { ProCard, UnverifiedNote } from "~/equipment/components/ProCard";
 import { proCardsFor } from "~/equipment/store.server";
 import { profileIds } from "~/players/rankings";
 import { appNames, SITE_URL } from "~/content/site";
@@ -163,6 +163,7 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
                 </li>
               ))}
             </ul>
+            <UnverifiedNote pros={pros} labels={t.discover} />
           </section>
         )}
         <section className="mt-12 border-t pt-8">

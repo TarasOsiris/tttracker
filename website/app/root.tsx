@@ -66,9 +66,9 @@ export function loader({ request }: Route.LoaderArgs) {
 }
 
 // The root route has no URL params, so by default its strings would stay in the old language after a
-// client-side switch from /es/... to /de/....
-export function shouldRevalidate({ currentUrl, nextUrl, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) {
-  return localeFromPath(currentUrl.pathname) !== localeFromPath(nextUrl.pathname) || defaultShouldRevalidate;
+// client-side switch from /es/... to /de/.... Nothing else changes them, so a filter in the URL loads no data.
+export function shouldRevalidate({ currentUrl, nextUrl }: ShouldRevalidateFunctionArgs) {
+  return localeFromPath(currentUrl.pathname) !== localeFromPath(nextUrl.pathname);
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
