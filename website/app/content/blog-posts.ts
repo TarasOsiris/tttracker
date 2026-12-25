@@ -78,6 +78,92 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "ittf-world-rankings-december-2026-sun-yingsha-no-1-matsushima-calderano-top-5",
+    title: "ITTF World Rankings December 2026: Sun Yingsha Back at No. 1, Calderano Hits Top 5",
+    seoTitle: "ITTF World Rankings Dec 2026: Sun Yingsha No. 1, Matsushima, Calderano",
+    description:
+      "The 14 December ITTF rankings: Sun Yingsha retakes women's No. 1, Sora Matsushima stays top of the men's list, Calderano climbs to 5th and Togami to 9th.",
+    published: "2026-12-25",
+    readMinutes: 4,
+    keywords: [
+      "ITTF world rankings December 2026",
+      "Sun Yingsha world number 1",
+      "Sora Matsushima world number 1",
+      "Hugo Calderano world ranking",
+      "table tennis world ranking",
+      "WTT Finals ranking points",
+      "table tennis news",
+    ],
+    hero: {
+      src: "/blog/wang-chuqin-2016.webp",
+      width: 1200,
+      height: 675,
+      alt: "Teenage Wang Chuqin in a blue and orange shirt clenching his fist and shouting after winning a point",
+      caption: "Wang Chuqin celebrating a point as a teenager in 2016. Archive photo, not from the rankings events.",
+      credit: "XIAOYU TANG, CC BY-SA 2.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Wang_Chuqin_ACTTC2016_1.jpeg",
+    },
+    intro:
+      "A single title in Hong Kong was worth 1,500 ranking points, and the new ITTF lists show what that does. Sun Yingsha is world No. 1 again, Hugo Calderano jumped from 7th to 5th, and Shunsuke Togami climbed from 12th to 9th after reaching the final.",
+    takeaways: [
+      "**Women:** Sun Yingsha is back at No. 1 and Wang Manyu drops to 2nd, per the list released on 14 December.",
+      "**Men:** Sora Matsushima keeps No. 1, Wang Chuqin moves from 3rd to 2nd and Felix Lebrun from 4th to 3rd.",
+      "**Calderano:** the Finals champion rises from 7th to 5th, his place in a top 10 that is otherwise Asian and European.",
+      "**Togami:** the runner-up climbs three places to 9th, so Japan has three men in the top 10.",
+      "**Caveat:** I saw the top 10 lists but not the point totals, so no gaps are quoted here.",
+    ],
+    sections: [
+      {
+        heading: "Women: Sun Yingsha regains No. 1",
+        image: {
+          src: "/blog/wang-manyu.webp",
+          width: 1000,
+          height: 666,
+          alt: "Wang Manyu in a yellow and green shirt returning the ball at the table",
+          caption: "Wang Manyu in action, in an archive photo from 2016. Not from the Hong Kong event.",
+          credit: "XIAOYU TANG, CC BY-SA 2.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:Wang_Manyu_ACTTC2016_10.jpeg",
+        },
+        blocks: [
+          "[Sun Yingsha](https://en.wikipedia.org/wiki/Sun_Yingsha) won the WTT Finals singles title, worth 1,500 points, and the women's ranking released on 14 December reflects it. According to [TV Tokyo's table](https://www.tv-tokyo.co.jp/sports/articles/2026/12/044589.html), the top 10 reads: 1 Sun Yingsha, 2 [Wang Manyu](https://en.wikipedia.org/wiki/Wang_Manyu), 3 Miwa Harimoto, 4 Wang Yidi, 5 Kuai Man, 6 [Hina Hayata](https://en.wikipedia.org/wiki/Hina_Hayata), 7 Chen Xingtong, 8 Chen Yi, 9 Hitomi Sato and 10 Satsuki Ofuji.",
+          "Sun and Wang Manyu swapped places, and Wang Yidi, the Finals runner-up, moved from 5th to 4th, swapping with Kuai Man. Japan holds four of the top 10 places, and Honoka Hashimoto rose from 13th to 11th. Read our [Finals recap](/blog/wtt-finals-hong-kong-2026-calderano-first-non-asian-champion-sun-yingsha-record-fourth-title) for the scores.",
+          "**Why it matters:** the order decides seeding in the [WTT Champions Shanghai draw](/blog/wtt-champions-shanghai-2027-first-event-january-32-player-draw-lille-contender) and every event after it.",
+        ],
+      },
+      {
+        heading: "Men: Matsushima holds, Calderano and Togami climb",
+        image: {
+          src: "/blog/harimoto-tomokazu.webp",
+          width: 1000,
+          height: 666,
+          alt: "Young Tomokazu Harimoto crouching over the table about to serve during a practice session",
+          caption: "Tomokazu Harimoto serving, in an archive photo from 2017. Not from Hong Kong.",
+          credit: "Peter Porai-Koshits, CC BY-SA 4.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:ITTF_World_Tour_2017_German_Open_Harimoto_Tomokazu_02.jpg",
+        },
+        blocks: [
+          "The men's top 10 from the [same 14 December list](https://www.tv-tokyo.co.jp/sports/articles/2026/12/044590.html): 1 [Sora Matsushima](https://en.wikipedia.org/wiki/Sora_Matsushima), 2 [Wang Chuqin](https://en.wikipedia.org/wiki/Wang_Chuqin), 3 [Felix Lebrun](https://en.wikipedia.org/wiki/Felix_Lebrun), 4 [Tomokazu Harimoto](https://en.wikipedia.org/wiki/Tomokazu_Harimoto), 5 [Hugo Calderano](https://en.wikipedia.org/wiki/Hugo_Calderano), 6 Lin Yun-ju, 7 Truls Moregard, 8 Jang Woo-jin, 9 Shunsuke Togami and 10 Alexis Lebrun.",
+          "Harimoto fell from 2nd to 4th after an early exit in Hong Kong, while Calderano beat Wang Chuqin in the semifinal and Togami in the final to rise from 7th to 5th. Lin Yun-ju and Moregard each slipped one place.",
+          "Japanese outlet [Spread Sports](https://spread-sports.jp/archives/405349) reports Matsushima has now been world No. 1 for 12 straight weeks, and that the week 52 list left the top spots unchanged.",
+          "**Why it matters:** three Japanese men in the top 10 is a strong base for the 2027 season, and Calderano shows a non-Asian, non-European player can reach the same level.",
+        ],
+      },
+      {
+        heading: "What to watch",
+        blocks: [
+          "The next points arrive in January at Shanghai; our [2027 calendar guide](/blog/table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates) lists every date.",
+          "Rankings reward consistency. Track your own results in [Ping Pong & Table Tennis Log](/), learn a new serve from the [serve library](/serves), study [spin](/spins), run the [drills](/drills) and test yourself with the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "TV Tokyo: women's singles world ranking (14 Dec 2026)", url: "https://www.tv-tokyo.co.jp/sports/articles/2026/12/044589.html" },
+      { label: "TV Tokyo: men's singles world ranking top 50", url: "https://www.tv-tokyo.co.jp/sports/articles/2026/12/044590.html" },
+      { label: "TV Tokyo: Calderano wins WTT Finals Hong Kong", url: "https://www.tv-tokyo.co.jp/sports/articles/2026/12/044571.html" },
+      { label: "Spread Sports: men's world ranking week 52", url: "https://spread-sports.jp/archives/405349" },
+    ],
+  },
+  {
     slug: "table-tennis-brisbane-2032-olympics-recommended-eu-sanctions-russian-athletes-ettu-ittf",
     title: "Table Tennis at Brisbane 2032: Olympic Spot Looks Safe, EU Sanctions Add Doubt",
     seoTitle: "Table Tennis Brisbane 2032 Olympics + EU Sanctions on Russian Athletes",
