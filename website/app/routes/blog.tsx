@@ -91,15 +91,25 @@ export default function Blog({ loaderData }: Route.ComponentProps) {
     nextFocus.current = null;
   }, [expanded]);
 
+  // On a phone the topic buttons scroll sideways, and a link can select one that is off the screen.
+  // `scrollIntoView` could also move the page, so only the row scrolls.
+  const topicRow = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = topicRow.current?.getBoundingClientRect();
+    const button = topicRow.current?.querySelector("[aria-pressed=true]")?.getBoundingClientRect();
+    if (!row || !button || (button.left >= row.left && button.right <= row.right)) return;
+    topicRow.current!.scrollLeft += (button.left + button.right - row.left - row.right) / 2;
+  }, [topic]);
+
   return (
-    <section className="px-4 pt-28 pb-20 sm:px-6 sm:pt-32">
+    <section className="px-4 pt-24 pb-20 sm:px-6 sm:pt-32">
       <JsonLd data={breadcrumbList(locale, appNames[locale].brand, [{ name: t.blog.breadcrumb, path: "/blog" }])} />
       <div className="mx-auto max-w-6xl">
-        <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">{t.blog.title}</h1>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">{t.blog.description}</p>
+        <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight text-balance sm:text-5xl">{t.blog.title}</h1>
+        <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">{t.blog.description}</p>
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <div role="group" aria-label={f.topic} className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        <div className="mt-4 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div ref={topicRow} role="group" aria-label={f.topic} className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
             {[undefined, ...topics].map((x) => (
               <button
                 key={x ?? "all"}

@@ -116,7 +116,7 @@ export default function ProMatch({ loaderData: { pros } }: Route.ComponentProps)
   };
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 sm:space-y-10">
       <PageHeader eyebrow="Pro match" title="Which pro has a setup like yours?">
         <p>Tell us what you play with. We compare it with the documented setups of {pros.length} professionals.</p>
       </PageHeader>

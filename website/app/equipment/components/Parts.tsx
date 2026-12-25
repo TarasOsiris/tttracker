@@ -12,8 +12,8 @@ export function PageHeader({ eyebrow, title, children }: { eyebrow: string; titl
   return (
     <header className="max-w-3xl">
       <p className="text-sm font-semibold tracking-wide text-primary uppercase">{eyebrow}</p>
-      <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">{title}</h1>
-      {children && <div className="mt-4 text-lg leading-relaxed text-muted-foreground">{children}</div>}
+      <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-balance sm:mt-3 sm:text-5xl">{title}</h1>
+      {children && <div className="mt-2 leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">{children}</div>}
     </header>
   );
 }
