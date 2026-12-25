@@ -151,6 +151,8 @@ export default function RubberDetail({ loaderData }: Route.ComponentProps) {
         }
       />
 
+      <UsedBy players={usedBy} />
+
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="space-y-6">
           <SpecTable title="Specifications" rows={rows} />
@@ -161,7 +163,6 @@ export default function RubberDetail({ loaderData }: Route.ComponentProps) {
             </div>
           </section>
           <Facts facts={rubber.facts} sources={rubber.sources} />
-          <UsedBy players={usedBy} />
         </div>
         <div className="space-y-6">
           {rubber.hardness && <HardnessGauge hardness={rubber.hardness} brandName={brand.name} />}

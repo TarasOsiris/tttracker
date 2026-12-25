@@ -36,7 +36,8 @@ export type ProfileSummary = {
 
 export const countryNames: Record<string, string> = {
   CHN: "China", JPN: "Japan", FRA: "France", TPE: "Chinese Taipei",
-  SWE: "Sweden", BRA: "Brazil", KOR: "South Korea",
+  SWE: "Sweden", BRA: "Brazil", KOR: "South Korea", GER: "Germany", DEN: "Denmark",
+  SLO: "Slovenia", ROU: "Romania", RUS: "Russia", EGY: "Egypt", MAC: "Macao", PUR: "Puerto Rico", USA: "United States",
 };
 
 export function searchText(text: string) {

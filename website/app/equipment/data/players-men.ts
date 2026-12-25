@@ -476,6 +476,7 @@ export const menPlayers: Player[] = [
   {
     id: "truls-moregardh",
     name: "Truls Möregårdh",
+    aliases: ["Truls Moregard"],
     country: "SWE",
     gender: "men",
     hand: "right",

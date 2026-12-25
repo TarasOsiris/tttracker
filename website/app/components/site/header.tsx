@@ -17,12 +17,12 @@ import { AppLogo } from "./app-logo";
 import { StoreButtons } from "./store-buttons";
 import { ThemeToggle } from "./theme-toggle";
 
-export function Logo() {
+export function Logo({ nameClassName }: { nameClassName?: string }) {
   const { href, locale } = useI18n();
   return (
     <Link to={href("/")} className="flex min-w-0 items-center gap-2.5 font-display text-[17px] font-bold tracking-tight">
       <AppLogo className="size-8 shrink-0" />
-      <span className="line-clamp-2 text-[15px] leading-tight sm:line-clamp-1 sm:text-[17px]">{appNames[locale].brand}</span>
+      <span className={cn("line-clamp-2 text-[15px] leading-tight sm:text-[17px] lg:max-xl:text-[15px]", nameClassName)}>{appNames[locale].brand}</span>
     </Link>
   );
 }
@@ -109,6 +109,8 @@ function useActiveHref() {
 
 type NavLink = (typeof navLinks)[number];
 
+const libraryLinks = navLinks.filter((l) => l.group === "library");
+
 const navIcons: Record<NavLink["key"], LucideIcon> = {
   features: Sparkles,
   howItWorks: Workflow,
@@ -137,7 +139,7 @@ function NavMenu({ group, active }: { group: (typeof navGroups)[number]; active:
       <DropdownMenuTrigger asChild>
         <button
           className={cn(
-            "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-[state=open]:bg-secondary data-[state=open]:text-foreground",
+            "inline-flex items-center gap-1 rounded-full px-2.5 py-2 xl:px-3.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-[state=open]:bg-secondary data-[state=open]:text-foreground",
             current && "bg-secondary text-foreground",
           )}
         >
@@ -171,6 +173,8 @@ export function SiteHeader() {
   const { t, href, locale } = useI18n();
   // A long store name needs the room on small phones; the menu still has the store buttons.
   const longBrand = appNames[locale].brand.length > 16;
+  // Between 1024 and 1280 px the store name does not fit beside long menu labels; show only the logo there.
+  const menuText = [appNames[locale].brand, t.nav.app, t.nav.learn, ...libraryLinks.map((l) => t.nav[l.key]), t.nav.getApp].join("");
   const [scrolled, setScrolled] = useState(false);
   const active = useActiveHref();
   const linkTo = useLinkTo();
@@ -190,10 +194,23 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
-        <Logo />
+        <Logo nameClassName={menuText.length > 78 ? "lg:max-xl:sr-only" : undefined} />
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {navGroups.map((group) => (
             <NavMenu key={group} group={group} active={active} />
+          ))}
+          {libraryLinks.map((l) => (
+            <Link
+              key={l.href}
+              to={linkTo(l)}
+              aria-current={active === l.href ? "page" : undefined}
+              className={cn(
+                "rounded-full px-2.5 py-2 text-sm xl:px-3.5 font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50",
+                active === l.href && "bg-secondary text-foreground",
+              )}
+            >
+              {t.nav[l.key]}
+            </Link>
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-1">
@@ -224,9 +241,9 @@ export function SiteHeader() {
                 <Logo />
               </div>
               <nav className="mt-6 flex flex-col gap-5" aria-label="Mobile">
-                {navGroups.map((group) => (
+                {(["library", "learn", "app"] as const).map((group) => (
                   <div key={group}>
-                    <p className="px-4 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t.nav[group]}</p>
+                    {group !== "library" && <p className="px-4 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t.nav[group]}</p>}
                     <div className="mt-1 flex flex-col">
                       {navLinks
                         .filter((l) => l.group === group)

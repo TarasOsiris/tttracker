@@ -14,7 +14,9 @@ import {
 import { Link } from "react-router";
 import type { Route } from "./+types/home";
 import { CtaSection } from "~/components/site/cta-section";
+import { cn } from "~/lib/utils";
 import { AppStoreReviews } from "~/components/site/app-store-reviews";
+import { Discover } from "~/components/site/discover";
 import { DrillCard } from "~/components/site/drill-card";
 import { Faq, faqJsonLd, JsonLd } from "~/components/site/faq";
 import { Squiggle } from "~/components/site/icons";
@@ -23,6 +25,8 @@ import { ScreenshotGallery } from "~/components/site/screenshot-gallery";
 import { SectionHeading } from "~/components/site/section-heading";
 import { StoreButtons } from "~/components/site/store-buttons";
 import { APP_NAME, appNames, links, SITE_URL } from "~/content/site";
+import { latestPosts } from "~/content/blog.server";
+import { topProCards } from "~/equipment/store.server";
 import { type Locale, localeFromPath, localeInfo, localizePath } from "~/i18n/config";
 import { drillSummaries } from "~/i18n/messages.server";
 import { appStoreRating, type AppRating } from "~/content/ratings.server";
@@ -35,7 +39,7 @@ import { ogImageUrl, seo } from "~/lib/seo";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const locale = localeFromPath(new URL(request.url).pathname);
-  return { drills: drillSummaries(locale), serves: featuredServes(locale), rating: await appStoreRating() };
+  return { drills: drillSummaries(locale), serves: featuredServes(locale), rating: await appStoreRating(), pros: topProCards(2), posts: latestPosts(locale, 3) };
 }
 
 export const meta: Route.MetaFunction = ({ matches, location }) => {
@@ -97,6 +101,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <JsonLd data={siteJsonLd(locale, `${SITE_URL}${localizePath(locale, "/")}`)} />
       <JsonLd data={faqJsonLd(t.faq.items)} />
       <Hero />
+      <Discover pros={loaderData.pros} posts={loaderData.posts} />
       <Features />
       <HowItWorks />
       <section className="py-20 sm:py-24">
@@ -157,7 +162,8 @@ function Hero() {
           </span>
           <h1 className="mt-6 animate-fade-up text-[2.6rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl lg:text-[3.3rem] xl:text-[3.7rem]">
             {t.hero.titleLead}{" "}
-            <span className="relative text-primary sm:whitespace-nowrap">
+            {/* Beside the phone, a long line wraps; a short one stays whole. */}
+            <span className={cn("relative text-primary sm:max-lg:whitespace-nowrap", t.hero.titleHighlight.length <= 22 && "xl:whitespace-nowrap")}>
               {t.hero.titleHighlight}
               <Squiggle className="absolute -bottom-2 left-0 h-3 w-full text-technique" />
             </span>
@@ -313,7 +319,7 @@ function Pricing() {
     <section id="pricing" className="bg-surface-low px-4 py-20 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-5xl">
         <SectionHeading eyebrow={p.eyebrow} title={p.title} subtitle={p.subtitle} />
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
+        <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
           <article className="flex flex-col rounded-3xl border bg-card p-7">
             <h3 className="text-2xl font-bold tracking-tight">{p.freeTitle}</h3>
             <p className="mt-2 text-muted-foreground">{p.freeTagline}</p>

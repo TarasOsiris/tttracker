@@ -223,7 +223,7 @@ export default function PlayerProfile({ loaderData }: Route.ComponentProps) {
         </section>
 
         <section className="mt-14 border-t pt-8" aria-labelledby="related-heading">
-          <div className="flex flex-wrap items-center justify-between gap-4"><h2 id="related-heading" className="font-display text-2xl font-bold">More players to study</h2><Link to={`/players?tour=${p.gender}`} className="text-sm font-medium text-primary underline underline-offset-4">All {p.gender === "men" ? "men’s" : "women’s"} top 10 profiles</Link></div>
+          <div className="flex flex-wrap items-center justify-between gap-4"><h2 id="related-heading" className="font-display text-2xl font-bold">More players to study</h2><Link to={`/players?tour=${p.gender}`} className="text-sm font-medium text-primary underline underline-offset-4">All {p.gender === "men" ? "men’s" : "women’s"} profiles</Link></div>
           <ul className="mt-6 grid gap-5 sm:grid-cols-3">{related.map((player) => <PlayerCard key={player.id} player={player} />)}</ul>
         </section>
       </article>

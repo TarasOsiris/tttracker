@@ -11,10 +11,12 @@ const tone: Record<Confidence, string> = {
   unverified: "bg-amber-100 text-amber-900 dark:bg-amber-900/30 dark:text-amber-300",
 };
 
-export function ConfidencePill({ confidence }: { confidence: Confidence }) {
+/** `children` replaces the English label on pages in other languages, which then get no English tooltip. */
+export function ConfidencePill({ confidence, children }: { confidence: Confidence; children?: string }) {
+  const { label, description } = confidenceLabels[confidence];
   return (
-    <span title={confidenceLabels[confidence].description} className={cn("inline-flex rounded-full px-1.5 py-px text-[10px] font-semibold", tone[confidence])}>
-      {confidenceLabels[confidence].label}
+    <span title={!children || children === label ? description : undefined} className={cn("inline-flex rounded-full px-1.5 py-px text-[10px] font-semibold", tone[confidence])}>
+      {children ?? label}
     </span>
   );
 }

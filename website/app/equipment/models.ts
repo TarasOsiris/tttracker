@@ -91,6 +91,9 @@ export interface Image {
   credit: string;
 }
 
+/** What a small picture needs; the credit is on the page of the item or player. */
+export type CardPhoto = Pick<Image, "src" | "width" | "height">;
+
 export interface Brand {
   id: string;
   name: string;
@@ -209,6 +212,8 @@ export interface Player {
   /** URL slug, e.g. "wang-chuqin". */
   id: string;
   name: string;
+  /** Other spellings of the name that the blog posts use. */
+  aliases?: string[];
   /** ITTF three-letter country code, e.g. "CHN". */
   country: string;
   gender: "men" | "women";

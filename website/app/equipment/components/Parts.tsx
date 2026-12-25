@@ -176,7 +176,7 @@ export function UsedBy({ players }: { players: PlayerRef[] }) {
         {players.map((p) => (
           <li key={`${p.id}-${p.slot}`}>
             <Link to={`/equipment/pros/${p.id}`} className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-sm hover:border-primary/40">
-              <PlayerAvatar photo={p.photo} name={p.name} country={p.country} className="size-6 text-xs" />
+              <PlayerAvatar photo={p.photo} name={p.name} country={p.country} className="size-6 text-xs" small />
               {p.name}
               <span className="text-xs text-muted-foreground">
                 {slotLabel[p.slot]}

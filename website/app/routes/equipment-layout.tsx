@@ -7,10 +7,11 @@ export const handle: PageHandle = { locales: ["en"] };
 
 const tabs = [
   { to: "/equipment", label: "Overview", emoji: "🏓", exact: true },
+  { to: "/equipment/pros", label: "Pro setups", emoji: "🏆" },
   { to: "/equipment/blades", label: "Blades", emoji: "🪵" },
   { to: "/equipment/rubbers", label: "Rubbers", emoji: "🟥" },
   { to: "/equipment/compare", label: "Compare", emoji: "⚖️" },
-  { to: "/equipment/pros", label: "Pro setups", emoji: "🏆" },
+  { to: "/equipment/pro-match", label: "Pro match", emoji: "🎯" },
   { to: "/equipment/guides", label: "Guides", emoji: "📘" },
   { to: "/equipment/glossary", label: "Glossary", emoji: "🔤" },
 ];

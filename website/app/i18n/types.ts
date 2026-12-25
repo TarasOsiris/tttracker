@@ -103,6 +103,28 @@ export type Messages = {
     alts: string[];
   };
   drillsTeaser: { eyebrow: string; title: string; subtitle: string; browseAll: string };
+  /** Home page section that points at the equipment encyclopedia, player pages and blog. */
+  discover: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    setups: string;
+    allSetups: string;
+    blade: string;
+    forehand: string;
+    backhand: string;
+    /** Mark on a blade or rubber that was seen only in photos or video. Keep it short: it sits next to the slot name. */
+    unverified: string;
+    news: string;
+    allNews: string;
+    blades: string;
+    rubbers: string;
+    compare: string;
+    proMatch: string;
+    headToHead: string;
+    /** Badge on links to English-only pages, shown in the other languages. */
+    inEnglish: string;
+  };
   servesTeaser: { eyebrow: string; title: string; subtitle: string; cta: string };
   /**
    * Free vs Pro. The Pro tagline and benefits are the app's own strings (pro_banner_tagline, pro_benefit_* in
@@ -177,6 +199,11 @@ export type Messages = {
     inShort: string;
     /** Heading over the English posts listed on a translated blog index. */
     moreInEnglish: string;
+    /** Heading over the setup cards of the players a post mentions. */
+    playersInStory: string;
+    playersInNews: string;
+    /** Link under those cards. */
+    viewProfile: string;
   };
   legal: {
     lastUpdated: string;

@@ -16,14 +16,14 @@ MEDAL_DISCIPLINES = {
     "TTEMDOUBLES": "Men’s doubles", "TTEWDOUBLES": "Women’s doubles", "TTEXDOUBLES": "Mixed doubles",
     "TTEMTEAM": "Men’s team", "TTEWTEAM": "Women’s team", "TTEXTEAM": "Mixed team",
 }
-PROFILE_IDS = frozenset({
-    "135996", "123980", "135977", "121558", "121582", "122044", "115641", "114936", "137237", "132992",
-    "121411", "131163", "136711", "135049", "124110", "123672", "121403", "132132", "122261", "133405",
-})
 
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+DATA = Path(__file__).resolve().parents[1] / "app/players/data"
+PROFILE_IDS = frozenset(profile["ittfId"] for profile in read(DATA / "profiles.json").values())
 
 
 def record(card, date, time, participants, event_id):
@@ -264,7 +264,7 @@ def main():
 
     if counts.keys() != PROFILE_IDS:
         raise ValueError(f"Missing match coverage for {PROFILE_IDS.difference(counts)}")
-    destination = Path(__file__).resolve().parents[1] / "app/players/data/results.json"
+    destination = DATA / "results.json"
     def compact(value):
         return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 

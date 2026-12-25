@@ -92,6 +92,15 @@ export function formatThicknesses(r: Pick<Rubber, "spongeThicknesses">): string 
   return r.spongeThicknesses.length ? r.spongeThicknesses.join(", ") : DASH;
 }
 
+/** One line of published specs for a setup card: "Inner composite · 5.8 mm · 86 g". Unknown values are left out. */
+export function bladeSpecLine(b: Pick<Blade, "fibers" | "fiberPosition" | "thicknessMm" | "weightG">): string {
+  return [construction(b), b.thicknessMm != null && formatMm(b.thicknessMm), b.weightG && formatWeight(b.weightG)].filter(Boolean).join(" · ");
+}
+
+export function rubberSpecLine(r: Pick<Rubber, "type" | "hardness">): string {
+  return [rubberTypeLabels[r.type], r.hardness && `${formatHardnessValue(r.hardness)} sponge (${shortScaleLabels[r.hardness.scale]})`].filter(Boolean).join(" · ");
+}
+
 export function formatDate(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 }

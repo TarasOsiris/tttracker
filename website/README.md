@@ -10,17 +10,25 @@ Landing page and free training-plan pages for the TT Tracker app. React Router 7
 
 Copy lives in `app/content/` (`site.ts`, `drills.ts`, `changelog.ts`). Adding a drill there adds its page to the prerender list and `sitemap.xml` automatically. `/support` is localized; `/changelog` is English only and lists user-visible changes per app release, dated by the version bump.
 
+The header shows the `library` navigation group (Equipment, Player profiles, Blog in `site.ts`) as direct links. The home page shows the top pro setups and the newest posts directly after the hero (`components/site/discover.tsx`).
+
 ## Blog
 
 Posts live in `app/content/blog-posts.ts`, written in English. A translation goes in its language's list under the same slug; a language gets a post page, hreflang entry and sitemap entry only for posts really translated into it, and a blog index only when it has at least one (`blog.server.ts`). Other localized blog URLs 301 to the English page (nginx rule, and `serve.json` redirects written at build time). At build time the first mention of a player links to their `/players` profile when available, otherwise their `/equipment/pros` page, replacing a Wikipedia link to them.
 
+## Small pictures
+
+Cards and lists load small copies of the player, product and blog pictures. `scripts/small-images.sh` makes the missing copies in a `small/` folder next to the originals (`equipment-image.sh` runs it for its file). Commit the copies. The build fails if a player or product picture has no small copy; a blog card without one uses the full picture.
+
 ## Player profiles
 
-Learn › Player profiles (`/players`, English only) covers the men's and women's singles top 10. Each profile includes ranked form, a monthly singles history, filterable results and podium finishes, doubles partners, player comparisons, featured WTT footage, playing-style notes and linked practice plans.
+Player profiles (`/players`, English only) covers the men's and women's singles top 10, and players who left the top 10. Each profile includes ranked form, a monthly singles history, filterable results and podium finishes, doubles partners, player comparisons, featured WTT footage, playing-style notes and linked practice plans.
 
-`app/players/rankings.ts` owns the dated singles selection. `app/players/data/profiles.json` links each profile to its ITTF ID, monthly ranking source, previous weekly rank and available doubles individual rankings. Update both files together from the published ranking data. `men.ts` and `women.ts` hold sourced biographies and editorial analysis. `replays.ts` links official footage by event and player IDs.
+`app/players/rankings.ts` owns the dated singles selection. `app/players/data/profiles.json` links each profile to its ITTF ID, monthly ranking source, previous weekly rank and available doubles individual rankings. Update both files together from the published ranking data. A player who leaves the top 10 stays in `rankings.ts`, below the top 10 and with the current rank: the profile and the head-to-head pages stay, and the head-to-head matrix shows only the current top 10. The build fails if a rank differs from the pro setups for the same publication date. The individual doubles ranks have their own date (`doublesRankingDate`). `men.ts` and `women.ts` hold sourced biographies and editorial analysis. `replays.ts` links official footage by event and player IDs.
 
 Refresh match scores, entry ranks and medals with `python3 scripts/import-player-results.py /path/to/cache --download-through YYYY-MM-DD` from `website/`. The importer uses WTT’s public event archive, entry lists and medal tables. The Paris 2024 results book supplies dates for archived cards with empty start times. The generated ledger stores each match once and references participants by ITTF ID. The browser receives only the current player’s matches, related participants and the summaries needed for comparisons. The directory and profiles are prerendered and added to the sitemap.
+
+`/players/head-to-head` is the top 10 matrix (`?tour=women` for the women). Each pair with a recorded meeting has a page at `/players/head-to-head/<id>-vs-<id>`, with the two ids in alphabetical order (`pairSlug` in `pairs.ts`). A pair with fewer than 3 meetings (`MIN_INDEXED`) has a page, but the page is `noindex` and is not in the sitemap. `react-router.config.ts` loads `pairs.server.ts`, so that file and its imports use relative paths only.
 
 ## Pricing and analytics
 
@@ -49,5 +57,7 @@ Accuracy rules, enforced by `validate.ts` at build time (a violation fails `npm 
 - Manufacturer ratings are stored verbatim on the brand's own scale and never compared across brands.
 - Sponge hardness keeps the scale the maker prints (`esn`, `japanese`, `chinese`, or `unstated`). Cross-brand filtering uses the approximate bands in `hardness.ts`, explained on the hardness guide; change both together.
 - Links to equipment pages in prose must point at pages that exist.
+
+`/equipment/pro-match` compares the visitor's hand, grip, blade and rubber types with each tracked player. The answers live in the URL. The hub list of equipment changes shows only switches that agree with the current setup of the player, because sources sometimes disagree.
 
 Pro setups are refreshed weekly by the `pro-setups-update` skill (`.claude/skills/pro-setups-update/SKILL.md`), run by a scheduled routine that pushes to `master`.

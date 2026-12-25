@@ -2,8 +2,8 @@
 // lives in the query string so filtered views can be shared and linked from the guides.
 import { ArrowUpDown, Search, SlidersHorizontal, X } from "lucide-react";
 import { useMemo, useState } from "react";
-import { useSearchParams } from "react-router";
 import { Card, CardContent, CardHeader } from "~/components/ui/card";
+import { useFilterParams } from "~/lib/use-filter-params";
 import { cn } from "~/lib/utils";
 import { useMounted } from "~/serves/hooks/useMounted";
 import type { Image } from "../models";
@@ -20,7 +20,7 @@ export type FilterDef<T> = {
 export type SortDef<T> = { value: string; label: string; compare: (a: T, b: T) => number };
 
 export function useFilters<T extends { name: string; brandName: string }>(rows: T[], defs: FilterDef<T>[], sorts: SortDef<T>[]) {
-  const [params, setParams] = useSearchParams();
+  const { params, update } = useFilterParams();
   // Prerendered HTML has no query string, so URL filters apply only after hydration.
   const mounted = useMounted();
   const active = useMemo(() => {
@@ -35,15 +35,9 @@ export function useFilters<T extends { name: string; brandName: string }>(rows: 
   const query = mounted ? (params.get("q") ?? "") : "";
   const sort = mounted ? (params.get("sort") ?? "") : "";
 
-  const update = (mutate: (next: URLSearchParams) => void) => {
-    const next = new URLSearchParams(params);
-    mutate(next);
-    setParams(next, { replace: true, preventScrollReset: true });
-  };
-
   const toggle = (key: string, value: string) =>
     update((next) => {
-      const current = active[key] ?? [];
+      const current = (next.get(key) ?? "").split(",").filter(Boolean);
       const values = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
       if (values.length) next.set(key, values.join(","));
       else next.delete(key);

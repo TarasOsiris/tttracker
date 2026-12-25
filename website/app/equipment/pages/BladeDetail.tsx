@@ -131,7 +131,9 @@ export default function BladeDetail({ loaderData }: Route.ComponentProps) {
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <UsedBy players={usedBy} />
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="space-y-6">
           <SpecTable title="Specifications" rows={rows} />
           <section>
@@ -141,7 +143,6 @@ export default function BladeDetail({ loaderData }: Route.ComponentProps) {
             </div>
           </section>
           <Facts facts={blade.facts} sources={blade.sources} />
-          <UsedBy players={usedBy} />
         </div>
         <div className="space-y-6">
           {blade.plyOrder && <PlyDiagram plies={blade.plyOrder} />}

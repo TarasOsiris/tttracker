@@ -2,8 +2,10 @@
 // so a blade page doesn't ship the whole catalog.
 import { blades, brands, comparisons, glossary, guides, players, rubbers } from "./data";
 import { type HardnessBand, hardnessBands } from "./hardness";
-import { construction } from "./labels";
-import type { Blade, Brand, Image, Player, Rubber, SetupSlot } from "./models";
+import { setupLabel } from "./components/SetupCell";
+import { bladeSpecLine, construction, rubberSpecLine } from "./labels";
+import type { Blade, Brand, CardPhoto, Image, Player, Rubber, RubberType, SetupSlot } from "./models";
+import { smallImage } from "../lib/small-image";
 import { validateEquipment } from "./validate";
 import type { BladePoint } from "./components/GuideDiagrams";
 
@@ -14,7 +16,10 @@ const bladeById = new Map(blades.map((b) => [b.id, b]));
 const rubberById = new Map(rubbers.map((r) => [r.id, r]));
 const playerById = new Map(players.map((p) => [p.id, p]));
 
-export type PlayerRef = { id: string; name: string; country: string; slot: SetupSlot; variant?: string; photo?: Image };
+/** Lists get only what a small picture needs, without the credit and the source page. */
+export const cardPhoto = (photo?: Image): CardPhoto | undefined => photo && { src: photo.src, width: photo.width, height: photo.height };
+
+export type PlayerRef = { id: string; name: string; country: string; slot: SetupSlot; variant?: string; photo?: CardPhoto };
 
 /** Who uses each catalog item, from the pro setups. */
 const usage = new Map<string, PlayerRef[]>();
@@ -25,7 +30,7 @@ for (const p of players) {
     const key = `${slot === "blade" ? "blade" : "rubber"}:${s.itemId}`;
     const list = usage.get(key) ?? [];
     // A player using the same rubber on both sides is listed once.
-    if (!list.some((r) => r.id === p.id)) list.push({ id: p.id, name: p.name, country: p.country, slot, variant: s.variant, photo: p.photo });
+    if (!list.some((r) => r.id === p.id)) list.push({ id: p.id, name: p.name, country: p.country, slot, variant: s.variant, photo: cardPhoto(p.photo) });
     usage.set(key, list);
   }
 }
@@ -40,21 +45,21 @@ const brandRef = (id: string): BrandRef => {
 export type BladeRow = Pick<
   Blade,
   | "id" | "name" | "brandId" | "layup" | "plies" | "fibers" | "fiberName" | "fiberPosition" | "thicknessMm" | "weightG"
-  | "handles" | "manufacturerClass" | "status" | "summary" | "releaseYear" | "photo" | "outerWood"
-> & { brandName: string; brandLogo?: Image; construction: string; proCount: number };
+  | "handles" | "manufacturerClass" | "status" | "summary" | "releaseYear" | "outerWood"
+> & { photo?: CardPhoto; brandName: string; brandLogo?: Image; construction: string; proCount: number };
 
 export type RubberRow = Pick<
   Rubber,
   | "id" | "name" | "brandId" | "type" | "tackiness" | "hardness" | "spongeThicknesses" | "status" | "summary" | "releaseYear"
-  | "ittfApproved" | "photo" | "topsheetColors" | "spongeColor"
-> & { brandName: string; brandLogo?: Image; bands: HardnessBand[]; proCount: number };
+  | "ittfApproved" | "topsheetColors" | "spongeColor"
+> & { photo?: CardPhoto; brandName: string; brandLogo?: Image; bands: HardnessBand[]; proCount: number };
 
 function bladeRow(b: Blade): BladeRow {
   return {
     id: b.id, name: b.name, brandId: b.brandId, layup: b.layup, plies: b.plies, fibers: b.fibers, fiberName: b.fiberName,
     fiberPosition: b.fiberPosition, thicknessMm: b.thicknessMm, weightG: b.weightG, handles: b.handles,
     manufacturerClass: b.manufacturerClass, status: b.status, summary: b.summary, releaseYear: b.releaseYear,
-    photo: b.photo, outerWood: b.outerWood,
+    photo: cardPhoto(b.photo), outerWood: b.outerWood,
     brandName: brandById.get(b.brandId)!.name, brandLogo: brandById.get(b.brandId)!.logo, construction: construction(b), proCount: usedBy("blade", b.id).length,
   };
 }
@@ -63,7 +68,7 @@ function rubberRow(r: Rubber): RubberRow {
   return {
     id: r.id, name: r.name, brandId: r.brandId, type: r.type, tackiness: r.tackiness, hardness: r.hardness,
     spongeThicknesses: r.spongeThicknesses, status: r.status, summary: r.summary, releaseYear: r.releaseYear,
-    ittfApproved: r.ittfApproved, photo: r.photo, topsheetColors: r.topsheetColors, spongeColor: r.spongeColor,
+    ittfApproved: r.ittfApproved, photo: cardPhoto(r.photo), topsheetColors: r.topsheetColors, spongeColor: r.spongeColor,
     brandName: brandById.get(r.brandId)!.name, brandLogo: brandById.get(r.brandId)!.logo, bands: hardnessBands(r.hardness),
     proCount: usedBy("rubber", r.id).length,
   };
@@ -77,7 +82,7 @@ const bladeDetail = (b: BladeRow) =>
   [b.plies, b.thicknessMm, b.weightG, b.handles.length || null, b.fibers.length ? b.fiberPosition : "n/a"].filter((v) => v != null).length;
 const rubberDetail = (r: RubberRow) =>
   [r.hardness, r.spongeThicknesses.length || null, r.topsheetColors?.length || null, r.tackiness].filter((v) => v != null).length;
-const popular = <T extends { brandName: string; name: string; proCount: number; photo?: Image }>(detail: (row: T) => number) => (a: T, b: T) =>
+const popular = <T extends { brandName: string; name: string; proCount: number; photo?: CardPhoto }>(detail: (row: T) => number) => (a: T, b: T) =>
   b.proCount - a.proCount ||
   Number(!!b.photo) - Number(!!a.photo) ||
   detail(b) - detail(a) ||
@@ -188,7 +193,7 @@ export function comparePayload() {
 }
 
 export type ResolvedSetupItem = Player["setup"]["blade"] & { brandName: string | null; brandLogo?: Image };
-export type PlayerRow = Omit<Player, "setup" | "history"> & { setup: Record<SetupSlot, ResolvedSetupItem> };
+export type PlayerRow = Omit<Player, "setup" | "history" | "aliases" | "photo"> & { photo?: CardPhoto; setup: Record<SetupSlot, ResolvedSetupItem> };
 
 function resolveSetup(p: Player): Record<SetupSlot, ResolvedSetupItem> {
   const resolve = (slot: SetupSlot): ResolvedSetupItem => {
@@ -202,7 +207,7 @@ function resolveSetup(p: Player): Record<SetupSlot, ResolvedSetupItem> {
 
 function playerRow(p: Player): PlayerRow {
   const { id, name, country, gender, hand, grip, ranking, photo, lastVerified } = p;
-  return { id, name, country, gender, hand, grip, ranking, photo, lastVerified, setup: resolveSetup(p) };
+  return { id, name, country, gender, hand, grip, ranking, photo: cardPhoto(photo), lastVerified, setup: resolveSetup(p) };
 }
 
 /** Most-used catalog items among the tracked players; a player counts once per item. */
@@ -210,7 +215,7 @@ function mostUsed(kind: "blade" | "rubber", lookup: Map<string, Blade | Rubber>)
   return [...lookup.values()]
     .map((item) => {
       const brand = brandById.get(item.brandId)!;
-      return { id: item.id, name: item.name, brandName: brand.name, brandLogo: brand.logo, photo: item.photo, count: usedBy(kind, item.id).length };
+      return { id: item.id, name: item.name, brandName: brand.name, brandLogo: brand.logo, photo: cardPhoto(item.photo), count: usedBy(kind, item.id).length };
     })
     .filter((x) => x.count > 0)
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
@@ -234,9 +239,12 @@ function brandShare(slots: SetupSlot[]) {
   return { rows, unresolved, total: players.length * slots.length };
 }
 
+/** World ranking order; players without a tracked rank come last, by name. */
+const rankOf = (p: Player) => p.ranking?.position ?? Number.POSITIVE_INFINITY;
+const byRank = (a: Player, b: Player) => rankOf(a) - rankOf(b) || a.name.localeCompare(b.name);
+
 export function prosPayload() {
-  const rank = (p: Player) => p.ranking?.position ?? Number.POSITIVE_INFINITY;
-  const sorted = [...players].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+  const sorted = [...players].sort(byRank);
   return {
     brandShare: { blades: brandShare(["blade"]), rubbers: brandShare(["forehand", "backhand"]) },
     rows: sorted.map(playerRow),
@@ -246,17 +254,106 @@ export function prosPayload() {
 }
 
 /** A catalog item's page link and picture (the maker's photo, or the spec-drawn illustration), as ProductThumb takes them. */
-export type ItemVisual = { href: string; photo?: Image; illustration: string; brandName: string };
+export type ItemVisual = { href: string; photo?: CardPhoto; illustration: string; brandName: string };
 
 function itemVisual(slot: SetupSlot, itemId: string | null | undefined): ItemVisual | null {
   if (!itemId) return null;
   const kind = slot === "blade" ? "blades" : "rubbers";
   const item = slot === "blade" ? bladeById.get(itemId) : rubberById.get(itemId);
   if (!item) return null;
-  return { href: `/equipment/${kind}/${item.id}`, photo: item.photo, illustration: illustrationUrl(kind, item.id), brandName: brandById.get(item.brandId)!.name };
+  return { href: `/equipment/${kind}/${item.id}`, photo: cardPhoto(item.photo), illustration: illustrationUrl(kind, item.id), brandName: brandById.get(item.brandId)!.name };
 }
 
 const slotOrder: SetupSlot[] = ["blade", "forehand", "backhand"];
+
+
+const thumb = (photo?: CardPhoto) => photo && smallImage(photo.src);
+
+export type ProCard = {
+  id: string;
+  name: string;
+  country: string;
+  rank: number | null;
+  photo?: CardPhoto;
+  items: { slot: SetupSlot; label: string; image: string | null; unverified: boolean }[];
+};
+
+function proCard(p: Player): ProCard {
+  const setup = resolveSetup(p);
+  return {
+    id: p.id, name: p.name, country: p.country, rank: p.ranking?.position ?? null, photo: cardPhoto(p.photo),
+    items: slotOrder.map((slot) => {
+      const visual = itemVisual(slot, setup[slot].itemId);
+      return { slot, label: setupLabel(setup[slot]), image: visual && (thumb(visual.photo) ?? visual.illustration), unverified: setup[slot].confidence === "unverified" };
+    }),
+  };
+}
+
+/** The highest-ranked players of each division, alternating men and women, for the home page and the hub. */
+export function topProCards(perDivision: number): ProCard[] {
+  const top = (gender: Player["gender"]) => players.filter((p) => p.ranking && p.gender === gender).sort(byRank).slice(0, perDivision);
+  const [men, women] = [top("men"), top("women")];
+  return men.flatMap((m, i) => (women[i] ? [m, women[i]] : [m])).map(proCard);
+}
+
+/** Setup cards for the given players, in the given order; ids that are not tracked are dropped. */
+export const proCardsFor = (ids: string[]) => ids.flatMap((id) => playerById.get(id) ?? []).map(proCard);
+
+type RecentSwitch = Pick<Player["history"][number], "date" | "precision" | "slot" | "confidence"> & {
+  from: string; to: string; toItem: ItemVisual | null; player: Pick<ProCard, "id" | "name" | "country" | "photo">;
+};
+
+/** The newest documented equipment changes over all tracked players. */
+function recentSwitches(limit: number): RecentSwitch[] {
+  return players
+    .flatMap((p) => p.history.filter((h) => h.toItemId && h.toItemId === p.setup[h.slot].itemId).map((h) => ({ h, p })))
+    .sort((a, b) => b.h.date.localeCompare(a.h.date) || byRank(a.p, b.p) || slotOrder.indexOf(a.h.slot) - slotOrder.indexOf(b.h.slot))
+    .filter(({ p }, i, all) => all.findIndex((s) => s.p.id === p.id) === i)
+    .slice(0, limit)
+    .map(({ h, p }) => ({
+      date: h.date, precision: h.precision, slot: h.slot, confidence: h.confidence, from: h.from, to: h.to,
+      toItem: itemVisual(h.slot, h.toItemId),
+      player: { id: p.id, name: p.name, country: p.country, photo: cardPhoto(p.photo) },
+    }));
+}
+
+const catalogSpecs = (slot: SetupSlot, itemId: string | null) => {
+  if (!itemId) return null;
+  if (slot === "blade") return bladeSpecLine(bladeById.get(itemId)!);
+  return rubberSpecLine(rubberById.get(itemId)!);
+};
+
+type SharedSetup = { player: ProCard; shared: SetupSlot[] };
+
+/** Players whose linked blade or rubbers are the same catalog items, most shared slots first. */
+function sharedSetups(p: Player): SharedSetup[] {
+  const shared = (o: Player) => slotOrder.filter((slot) => p.setup[slot].itemId && p.setup[slot].itemId === o.setup[slot].itemId);
+  return players
+    .filter((o) => o.id !== p.id)
+    .map((o) => ({ o, slots: shared(o) }))
+    .filter(({ slots }) => slots.length > 0)
+    .sort((a, b) => b.slots.length - a.slots.length || Number(b.slots.includes("blade")) - Number(a.slots.includes("blade")) || byRank(a.o, b.o))
+    .slice(0, 3)
+    .map(({ o, slots }) => ({ player: proCard(o), shared: slots }));
+}
+
+export type ProTraits = ProCard & {
+  hand: Player["hand"]; grip: Player["grip"];
+  construction: string | null; forehandType: RubberType | null; backhandType: RubberType | null;
+};
+
+/** What the pro match page compares. A trait is null when the slot has no catalog item to read it from. */
+export function proMatchPayload(): ProTraits[] {
+  const rubberType = (id: string | null) => (id ? rubberById.get(id)!.type : null);
+  return [...players].sort(byRank).map((p) => ({
+    ...proCard(p),
+    hand: p.hand,
+    grip: p.grip,
+    construction: p.setup.blade.itemId ? construction(bladeById.get(p.setup.blade.itemId)!) : null,
+    forehandType: rubberType(p.setup.forehand.itemId),
+    backhandType: rubberType(p.setup.backhand.itemId),
+  }));
+}
 
 export type ResolvedSetupChange = Player["history"][number] & { fromItem: ItemVisual | null; toItem: ItemVisual | null };
 
@@ -266,9 +363,20 @@ export function playerPayload(id: string) {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- the raw setup ships resolved below
   const { history, setup: _raw, ...rest } = player;
   const setup = resolveSetup(player);
+  const division = players.filter((p) => p.ranking && p.gender === player.gender).sort(byRank);
+  const position = division.indexOf(player);
+  const neighbour = (p: Player | undefined) => (p ? { id: p.id, name: p.name, rank: p.ranking!.position } : null);
   return {
     player: rest,
     setup,
+    specs: {
+      blade: catalogSpecs("blade", setup.blade.itemId),
+      forehand: catalogSpecs("forehand", setup.forehand.itemId),
+      backhand: catalogSpecs("backhand", setup.backhand.itemId),
+    },
+    similar: sharedSetups(player),
+    previous: position > 0 ? neighbour(division[position - 1]) : null,
+    next: position >= 0 ? neighbour(division[position + 1]) : null,
     setupVisuals: {
       blade: itemVisual("blade", setup.blade.itemId),
       forehand: itemVisual("forehand", setup.forehand.itemId),
@@ -290,9 +398,9 @@ export type SearchEntry = { label: string; kind: "Blade" | "Rubber" | "Player" |
 function searchIndex(): SearchEntry[] {
   const brandName = (id: string) => brandById.get(id)!.name;
   return [
-    ...blades.map((b) => ({ label: `${brandName(b.brandId)} ${b.name}`, kind: "Blade" as const, href: `/equipment/blades/${b.id}`, image: b.photo?.src ?? `/equipment/img/blades/${b.id}.svg` })),
-    ...rubbers.map((r) => ({ label: `${brandName(r.brandId)} ${r.name}`, kind: "Rubber" as const, href: `/equipment/rubbers/${r.id}`, image: r.photo?.src ?? `/equipment/img/rubbers/${r.id}.svg` })),
-    ...players.map((p) => ({ label: p.name, kind: "Player" as const, href: `/equipment/pros/${p.id}`, image: p.photo?.src })),
+    ...blades.map((b) => ({ label: `${brandName(b.brandId)} ${b.name}`, kind: "Blade" as const, href: `/equipment/blades/${b.id}`, image: thumb(b.photo) ?? illustrationUrl("blades", b.id) })),
+    ...rubbers.map((r) => ({ label: `${brandName(r.brandId)} ${r.name}`, kind: "Rubber" as const, href: `/equipment/rubbers/${r.id}`, image: thumb(r.photo) ?? illustrationUrl("rubbers", r.id) })),
+    ...players.map((p) => ({ label: p.name, kind: "Player" as const, href: `/equipment/pros/${p.id}`, image: thumb(p.photo) })),
     ...brands.map((b) => ({ label: b.name, kind: "Brand" as const, href: `/equipment/brands/${b.id}`, image: b.logo?.src })),
     ...guides.map((g) => ({ label: g.title, kind: "Guide" as const, href: `/equipment/guides/${g.slug}` })),
   ];
@@ -313,6 +421,8 @@ export function hubPayload() {
     })),
     topBlades: pros.topBlades,
     topRubbers: pros.topRubbers,
+    pros: topProCards(4),
+    switches: recentSwitches(6),
     guides: guides.map(({ slug, title, description }) => ({ slug, title, description })),
   };
 }
@@ -365,7 +475,7 @@ export function guidePayload(slug: string) {
         brandName: brand.name,
         brandLogo: brand.logo,
         photo: item.photo,
-        illustration: `/equipment/img/${it.kind}s/${it.id}.svg`,
+        illustration: illustrationUrl(`${it.kind}s`, it.id),
         note: it.note,
       };
     }

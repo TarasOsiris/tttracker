@@ -153,6 +153,7 @@ function ProList({ side }: { side: Side }) {
               photo={p.photo}
               name={p.name}
               country={p.country}
+              small
               className="size-5 text-[10px]"
             />
             {p.name}

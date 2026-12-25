@@ -1,10 +1,12 @@
 import { data, Link } from "react-router";
 import type { Route } from "./+types/blog";
 import { JsonLd } from "~/components/site/faq";
-import { formatDate, type PostSummary } from "~/content/blog";
-import { blogIndex, blogLocales } from "~/content/blog.server";
+import { PostCard } from "~/components/site/post-card";
+import type { PostSummary } from "~/content/blog";
+import { blogIndex, blogLocales, playersInNews } from "~/content/blog.server";
 import { appNames } from "~/content/site";
-import { defaultLocale, type Locale, localeFromPath, localeInfo, localizePath } from "~/i18n/config";
+import { PlayerAvatar } from "~/equipment/components/Media";
+import { defaultLocale, type Locale, localeFromPath, localizePath } from "~/i18n/config";
 import { useI18n } from "~/i18n/use-i18n";
 import { rootT } from "~/lib/root-data";
 import { seo } from "~/lib/seo";
@@ -14,7 +16,11 @@ import { breadcrumbList } from "~/serves/utils/seo";
 export function loader({ request }: Route.LoaderArgs) {
   const locale = localeFromPath(new URL(request.url).pathname);
   if (!blogLocales.includes(locale)) throw data(null, { status: 404 });
-  return { ...blogIndex(locale), locales: blogLocales };
+  return {
+    ...blogIndex(locale),
+    players: playersInNews(8),
+    locales: blogLocales,
+  };
 }
 
 export const meta: Route.MetaFunction = ({ data: loaderData, matches, location }) => {
@@ -30,58 +36,56 @@ export const meta: Route.MetaFunction = ({ data: loaderData, matches, location }
   });
 };
 
-function PostCard({ post, lang }: { post: PostSummary; lang: Locale }) {
-  const { t, locale } = useI18n();
-  const foreign = lang !== locale;
-  return (
-    <li lang={foreign ? localeInfo[lang].hreflang : undefined}>
-      <Link
-        to={localizePath(lang, `/blog/${post.slug}`)}
-        hrefLang={foreign ? localeInfo[lang].hreflang : undefined}
-        className="block overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary/50"
-      >
-        <img
-          src={post.hero.src}
-          width={post.hero.width}
-          height={post.hero.height}
-          alt={post.hero.alt}
-          loading="lazy"
-          decoding="async"
-          className="aspect-video w-full object-cover"
-        />
-        <div className="p-6">
-          <time dateTime={post.published} className="text-sm text-muted-foreground">
-            {formatDate(post.published, locale)} · {t.blog.readMinutes.replace("{n}", String(post.readMinutes))}
-          </time>
-          <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-balance sm:text-2xl">{post.title}</h2>
-          <p className="mt-3 leading-relaxed text-muted-foreground">{post.description}</p>
-        </div>
-      </Link>
-    </li>
-  );
-}
+const link = (post: PostSummary, lang: Locale) => ({ ...post, href: localizePath(lang, `/blog/${post.slug}`), lang });
 
 export default function Blog({ loaderData }: Route.ComponentProps) {
-  const { posts, english } = loaderData;
+  const { posts, english, players } = loaderData;
   const { t, locale } = useI18n();
+  const [lead, ...rest] = posts;
 
   return (
-    <section className="px-4 pt-32 pb-20 sm:px-6 sm:pt-40">
+    <section className="px-4 pt-28 pb-20 sm:px-6 sm:pt-32">
       <JsonLd data={breadcrumbList(locale, appNames[locale].brand, [{ name: t.blog.breadcrumb, path: "/blog" }])} />
-      <div className="mx-auto max-w-3xl">
-        <h1 className="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">{t.blog.title}</h1>
-        <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{t.blog.description}</p>
-        <ul className="mt-12 space-y-6">
-          {posts.map((p) => (
-            <PostCard key={p.slug} post={p} lang={locale} />
-          ))}
-        </ul>
+      <div className="mx-auto max-w-6xl">
+        <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">{t.blog.title}</h1>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">{t.blog.description}</p>
+        <div className="mt-8">
+          <PostCard post={link(lead, locale)} lead heading="h2" />
+        </div>
+
+        {players.length > 0 && (
+          <section aria-labelledby="players-heading" className="mt-10">
+            <h2 id="players-heading" className="font-display text-xl font-bold tracking-tight">{t.blog.playersInNews}</h2>
+            <ul className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
+              {players.map((p) => (
+                <li key={p.id} className="shrink-0">
+                  <Link to={p.href} className="flex items-center gap-2.5 rounded-full border bg-card p-1.5 pe-4 text-sm font-semibold transition-colors hover:border-primary/40 hover:text-primary">
+                    <PlayerAvatar photo={p.photo} name="" country={p.country} className="size-9" small />
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {rest.length > 0 && (
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {rest.map((p) => (
+              <li key={p.slug}>
+                <PostCard post={link(p, locale)} heading="h2" />
+              </li>
+            ))}
+          </ul>
+        )}
         {english.length > 0 && (
           <>
             <h2 className="mt-16 font-display text-2xl font-bold tracking-tight">{t.blog.moreInEnglish}</h2>
-            <ul className="mt-6 space-y-6">
+            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {english.map((p) => (
-                <PostCard key={p.slug} post={p} lang={defaultLocale} />
+                <li key={p.slug}>
+                  <PostCard post={link(p, defaultLocale)} />
+                </li>
               ))}
             </ul>
           </>

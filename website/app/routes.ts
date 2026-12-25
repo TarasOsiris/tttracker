@@ -23,6 +23,7 @@ const equipmentPages: [path: string, file: string][] = [
   ["equipment/brands/:brandId", "BrandDetail"],
   ["equipment/compare", "Compare"],
   ["equipment/compare/:slug", "Versus"],
+  ["equipment/pro-match", "ProMatch"],
   ["equipment/pros", "Pros"],
   ["equipment/pros/:playerId", "PlayerDetail"],
   ["equipment/guides", "Guides"],
@@ -63,6 +64,8 @@ export default [
   ),
   route("equipment/img/:kind/:file", "equipment/pages/Illustration.ts"),
   route("players", "routes/players.tsx"),
+  route("players/head-to-head", "routes/head-to-head.tsx"),
+  route("players/head-to-head/:pair", "routes/head-to-head-pair.tsx"),
   route("players/:playerId", "routes/player-profile.tsx"),
   route("changelog", "routes/changelog.tsx"),
   // Becomes the static 404.html at build time; not a page of its own.

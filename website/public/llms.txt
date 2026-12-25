@@ -29,8 +29,14 @@ Specs come from each maker's published data with sources on every page; unknown 
 - [Rubbers](https://ttapp.smashyapps.com/equipment/rubbers): tensor, Chinese tacky, hybrid, short, medium and long pips rubbers with sponge hardness and thicknesses
 - [Compare](https://ttapp.smashyapps.com/equipment/compare): up to four blades or rubbers side by side
 - [Pro setups](https://ttapp.smashyapps.com/equipment/pros): blades and rubbers of the top-ranked men and women, with sources and dates, updated weekly
+- [Pro match](https://ttapp.smashyapps.com/equipment/pro-match): choose your hand, grip, blade and rubber types and see the professionals with the closest setup
 - [Guides](https://ttapp.smashyapps.com/equipment/guides): carbon and fibres (ALC, ZLC), inner vs outer carbon, plies and woods, handles, rubber types, pips, sponge hardness scales, sponge thickness, speed glue and boosting
 - [Glossary](https://ttapp.smashyapps.com/equipment/glossary): equipment terms explained
+
+## Player profiles (English only)
+
+- [Player profiles](https://ttapp.smashyapps.com/players): the men's and women's singles top 10 and recent top 10 players, with form, results, playing style and practice plans
+- [Head-to-head records](https://ttapp.smashyapps.com/players/head-to-head): singles records between the top 10 players, with a page for each pair that lists every recorded meeting
 
 ## Training plans
 

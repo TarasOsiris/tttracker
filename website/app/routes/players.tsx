@@ -1,16 +1,18 @@
 import { Search, Users, X } from "lucide-react";
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
 import type { Route } from "./+types/players";
 import type { PageHandle } from "~/i18n/config";
 import { SITE_URL } from "~/content/site";
 import { formatDate } from "~/content/blog";
 import { seo } from "~/lib/seo";
 import { cn } from "~/lib/utils";
-import { PlayerCard, RankingNote } from "~/players/components";
+import { PlayerCard, PlayerRow, RankingNote } from "~/players/components";
 import { filterProfiles, type Division } from "~/players/models";
-import { rankingSnapshot } from "~/players/rankings";
+import { inTop10, rankingSnapshot } from "~/players/rankings";
 import { profileSummaries } from "~/players/store.server";
+import { useMounted } from "~/serves/hooks/useMounted";
 import { breadcrumbList } from "~/serves/utils/seo";
+import { useFilterParams } from "~/lib/use-filter-params";
 
 export const handle: PageHandle = { locales: ["en"] };
 export const loader = () => ({ players: profileSummaries(), snapshot: rankingSnapshot });
@@ -30,19 +32,13 @@ export const meta: Route.MetaFunction = ({ data }) => [
 ];
 
 export default function Players({ loaderData: { players, snapshot } }: Route.ComponentProps) {
-  const [params, setParams] = useSearchParams();
-  const tour = params.get("tour");
+  const { params, set, clear } = useFilterParams();
+  // Prerendered HTML has no query string, so the URL filters apply after hydration.
+  const mounted = useMounted();
+  const tour = mounted ? params.get("tour") : null;
   const division = tour === "men" || tour === "women" ? tour : "all";
-  const query = params.get("q") ?? "";
+  const query = mounted ? (params.get("q") ?? "") : "";
   const visible = filterProfiles(players, division, query);
-  const setFilter = (key: string, value: string) => {
-    setParams((previous) => {
-      const next = new URLSearchParams(previous);
-      if (value && !(key === "tour" && value === "all")) next.set(key, value);
-      else next.delete(key);
-      return next;
-    }, { replace: true, preventScrollReset: true });
-  };
 
   return (
     <div lang="en" className="px-4 pt-24 pb-20 sm:px-6 sm:pt-28">
@@ -53,13 +49,13 @@ export default function Players({ loaderData: { players, snapshot } }: Route.Com
             <div>
               <p className="text-sm font-semibold tracking-widest text-blue-200 uppercase">The player collection</p>
               <h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-6xl">Meet the players.<br />Understand the game.</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-blue-100">Twenty players at the top of table tennis. Explore match results and ranking history, compare playing styles and equipment, and find a drill to try.</p>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-blue-100">The current top 10 men and women, and players who left the top 10 recently. Explore match results and ranking history, compare playing styles and equipment, and find a drill to try.</p>
               <a href="#directory" className="mt-8 inline-flex rounded-full bg-white px-6 py-3 font-semibold text-[#16325c] hover:bg-blue-100">Explore player profiles</a>
             </div>
             <div className="rounded-2xl border border-white/20 bg-white/5 p-5">
               <Users className="size-6 text-blue-200" aria-hidden="true" />
-              <p className="mt-4 text-2xl font-bold">10 men. 10 women.</p>
-              <p className="mt-2 text-sm leading-relaxed text-blue-100">ITTF singles top 10<br />Week {snapshot.week} · {formatDate(snapshot.date)}</p>
+              <p className="mt-4 text-2xl font-bold">{players.length} players</p>
+              <p className="mt-2 text-sm leading-relaxed text-blue-100">ITTF singles ranking<br />Week {snapshot.week} · {formatDate(snapshot.date)}</p>
               <p className="mt-4 border-t border-white/20 pt-4 text-sm text-blue-100">Results · Ranking history · Style · Equipment</p>
             </div>
           </div>
@@ -71,12 +67,15 @@ export default function Players({ loaderData: { players, snapshot } }: Route.Com
               <p className="text-sm font-semibold tracking-wide text-primary uppercase">Find your next player to study</p>
               <h2 id="directory-heading" className="mt-2 font-display text-3xl font-bold tracking-tight">Player profiles</h2>
             </div>
-            <Link to="/equipment/pros" className="text-sm font-medium text-primary underline underline-offset-4">Browse all pro equipment setups</Link>
+            <div className="flex flex-wrap gap-2 text-sm font-semibold">
+              <Link to="/players/head-to-head" className="rounded-full bg-primary px-4 py-2.5 text-primary-foreground hover:bg-primary/90">Head-to-head records</Link>
+              <Link to="/equipment/pros" className="rounded-full border bg-card px-4 py-2.5 hover:border-primary/40 hover:text-primary">All pro setups</Link>
+            </div>
           </div>
           <div className="mt-6 flex flex-col gap-4 rounded-2xl border bg-card p-4 md:flex-row md:items-end md:justify-between">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Singles division">
-              {([ ["all", "All players"], ["men", "Men’s top 10"], ["women", "Women’s top 10"] ] as const).map(([value, label]) => (
-                <button key={value} type="button" onClick={() => setFilter("tour", value)} aria-pressed={division === value}
+              {([ ["all", "All players"], ["men", "Men"], ["women", "Women"] ] as const).map(([value, label]) => (
+                <button key={value} type="button" onClick={() => set("tour", value === "all" ? "" : value)} aria-pressed={division === value}
                   className={cn("cursor-pointer rounded-full px-4 py-2.5 text-sm font-semibold transition-colors", division === value ? "bg-primary text-primary-foreground" : "bg-secondary/60 hover:bg-secondary")}>
                   {label}
                 </button>
@@ -86,35 +85,41 @@ export default function Players({ loaderData: { players, snapshot } }: Route.Com
               <label htmlFor="player-search" className="mb-2 block text-sm font-medium">Search players, countries or styles</label>
               <div className="relative">
                 <Search aria-hidden="true" className="pointer-events-none absolute start-3 top-3 size-5 text-muted-foreground" />
-                <input id="player-search" type="search" value={query} onChange={(e) => setFilter("q", e.target.value)} placeholder="Try Lebrun, Japan or penhold"
+                <input id="player-search" type="search" value={query} onChange={(e) => set("q", e.target.value)} placeholder="Try Lebrun, Japan or penhold"
                   className="h-11 w-full rounded-xl border bg-background pe-10 ps-10 text-base focus-visible:outline-2 focus-visible:outline-primary" />
-                {query && <button type="button" aria-label="Clear search" onClick={() => setFilter("q", "")}
+                {query && <button type="button" aria-label="Clear search" onClick={() => set("q", "")}
                   className="absolute end-1 top-1 flex size-9 cursor-pointer items-center justify-center rounded-lg hover:bg-secondary"><X className="size-4" aria-hidden="true" /></button>}
               </div>
             </div>
           </div>
-          <p role="status" className="mt-4 text-sm text-muted-foreground">{visible.length} of 20 profiles{query.trim() ? ` matching “${query.trim()}”` : ""}</p>
+          <p role="status" className="mt-4 text-sm text-muted-foreground">{visible.length} of {players.length} profiles{query.trim() ? ` matching “${query.trim()}”` : ""}</p>
           {(["men", "women"] as Division[]).map((gender) => {
             const group = visible.filter((p) => p.gender === gender);
             if (!group.length) return null;
+            const current = group.filter(inTop10);
+            const former = group.filter((p) => !inTop10(p));
             return (
               <section key={gender} aria-labelledby={`${gender}-heading`} className="mt-8">
                 <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b pb-4">
                   <h2 id={`${gender}-heading`} className="font-display text-2xl font-bold">{gender === "men" ? "Men’s singles" : "Women’s singles"}</h2>
-                  <p className="text-sm text-muted-foreground">World ranking order · {group.length} profiles</p>
+                  <p className="text-sm text-muted-foreground">World ranking order · {group.length} {group.length === 1 ? "profile" : "profiles"}</p>
                 </div>
-                <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">{group.map((player) => <PlayerCard key={player.id} player={player} />)}</ul>
+                <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">{current.map((player) => <PlayerCard key={player.id} player={player} />)}</ul>
+                {former.length > 0 && <>
+                  <h3 className={cn("mb-3 text-sm font-semibold text-muted-foreground", current.length > 0 && "mt-6")}>Recently in the top 10</h3>
+                  <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{former.map((player) => <PlayerRow key={player.id} player={player} />)}</ul>
+                </>}
               </section>
             );
           })}
           {!visible.length && <div className="mt-8 rounded-2xl border border-dashed p-10 text-center">
             <h3 className="text-xl font-semibold">No players found</h3>
             <p className="mt-3 text-muted-foreground">Try a different name, country or playing style, or show the full collection.</p>
-            <button type="button" onClick={() => setParams({}, { replace: true, preventScrollReset: true })} className="mt-5 cursor-pointer rounded-full bg-primary px-5 py-3 font-medium text-primary-foreground">Show all 20 players</button>
+            <button type="button" onClick={clear} className="mt-5 cursor-pointer rounded-full bg-primary px-5 py-3 font-medium text-primary-foreground">Show all {players.length} players</button>
           </div>}
           <div className="mt-10 rounded-2xl border bg-surface-low p-5 sm:p-6">
             <RankingNote date={snapshot.date} week={snapshot.week} officialUrl={snapshot.officialUrl} />
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Selection checked {formatDate(snapshot.checked)}. Publication date from ITTF; positions and points from official World Table Tennis data. Profiles are in English.</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Selection checked {formatDate(snapshot.checked)}. Positions and points come from the published lists below. Profiles are in English.</p>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">{snapshot.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{s.label}</a></li>)}</ul>
           </div>
         </section>

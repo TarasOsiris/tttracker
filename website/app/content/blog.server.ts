@@ -1,9 +1,12 @@
 // Build-time only (.server): loaders hand each page the one post or the summaries it renders, so the client
 // bundle never carries the posts. Relative imports, because react-router.config.ts reads this file too.
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { players } from "../equipment/data/players";
 import { profileIds } from "../players/rankings";
 import { defaultLocale, type Locale, locales, localizePath } from "../i18n/config";
-import type { BlogPost, PostLink, PostSummary } from "./blog";
+import { smallImage } from "../lib/small-image";
+import type { BlogImage, BlogPost, PostLink, PostSummary } from "./blog";
 import type { LegalBlock } from "./legal";
 import { blogPostsByLocale } from "./blog-posts";
 
@@ -58,6 +61,12 @@ export function untranslatedBlogPaths(): { from: string; to: string }[] {
     ]);
 }
 
+/** Not every post has a small copy: the full picture then does the job. */
+function smallHero({ src }: BlogImage) {
+  const small = smallImage(src);
+  return existsSync(join(process.cwd(), "public", small)) ? { small } : {};
+}
+
 const summarize = (p: BlogPost): PostSummary => ({
   slug: p.slug,
   title: p.title,
@@ -65,7 +74,7 @@ const summarize = (p: BlogPost): PostSummary => ({
   published: p.published,
   ...(p.updated ? { updated: p.updated } : {}),
   readMinutes: p.readMinutes,
-  hero: { src: p.hero.src, width: p.hero.width, height: p.hero.height, alt: p.hero.alt },
+  hero: { src: p.hero.src, width: p.hero.width, height: p.hero.height, alt: p.hero.alt, ...smallHero(p.hero) },
 });
 
 /**
@@ -103,15 +112,62 @@ const fold = (s: string) =>
     return ({ ø: "o", ł: "l", đ: "d" } as Record<string, string>)[base] ?? base;
   }).join("");
 
+const nameKey = (name: string) => fold(name).replace(/[^\p{L}]/gu, "");
+
 // A name matches with or without its hyphens and accents ("Lin Yun-ju", "Jang Woo-jin" for "Jang Woojin").
 const proPages = players.map((p) => {
-  const letters = Array.from(fold(p.name).replace(/[^\p{L}]/gu, ""));
+  const keys = [p.name, ...(p.aliases ?? [])].map(nameKey);
   return {
-    key: letters.join(""),
+    id: p.id,
+    keys,
     href: profileIds.includes(p.id) ? `/players/${p.id}` : `/equipment/pros/${p.id}`,
-    pattern: new RegExp(`(?<!\\p{L})${letters.map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[-\\s]?")}(?!\\p{L})`, "u"),
+    pattern: new RegExp(`(?<!\\p{L})(?:${keys.map((key) => Array.from(key).join("[-\\s]?")).join("|")})(?!\\p{L})`, "u"),
   };
 });
+
+const mentions = (texts: string[]) => {
+  const text = fold(texts.join("\n"));
+  return proPages.flatMap(({ id, href, pattern }) => {
+    const index = pattern.exec(text)?.index;
+    return index === undefined ? [] : [{ id, href, index }];
+  }).sort((a, b) => a.index - b.index);
+};
+
+const postLink = (p: BlogPost, lang: Locale): PostLink => ({ ...summarize(p), href: localizePath(lang, `/blog/${p.slug}`), lang });
+
+const headline = (p: BlogPost) => [p.title, p.description, ...p.keywords];
+
+/** The newest English posts whose headline, summary or keywords name a player. */
+export function postsAbout(playerId: string): PostLink[] {
+  return english.filter((p) => mentions(headline(p)).some((m) => m.id === playerId)).slice(0, 3).map((p) => postLink(p, defaultLocale));
+}
+
+/** Tracked players a post is about, in order of appearance: those in its headline first, then its text. */
+export function playersInPost(slug: string, limit = 4): string[] {
+  const post = english.find((p) => p.slug === slug);
+  if (!post) return [];
+  const body = post.sections.flatMap((s) => [s.heading, ...s.blocks.flatMap((b) => (typeof b === "string" ? [b] : b.list))]);
+  return mentions([...headline(post), post.intro, ...post.takeaways, ...body]).slice(0, limit).map((m) => m.id);
+}
+
+/** Tracked players named most often in the headlines of the newest posts. */
+export function playersInNews(limit: number, posts = 15) {
+  const counts = new Map<string, number>();
+  for (const post of english.slice(0, posts)) for (const { id } of mentions(headline(post))) counts.set(id, (counts.get(id) ?? 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1]).slice(0, limit)
+    .map(([id]) => {
+      const { name, country, photo } = players.find((p) => p.id === id)!;
+      return { id, name, country, photo: photo && { src: photo.src, width: photo.width, height: photo.height }, href: proPages.find((p) => p.id === id)!.href };
+    });
+}
+
+/** The newest posts for a list in `locale`: the translation where one exists, otherwise the English original. */
+export function latestPosts(locale: Locale, limit: number, except?: string): PostLink[] {
+  return english.filter((p) => p.slug !== except).slice(0, limit).map((p) => {
+    const translated = locale === defaultLocale ? undefined : postsIn(locale).find((q) => q.slug === p.slug);
+    return translated ? postLink(translated, locale) : postLink(p, defaultLocale);
+  });
+}
 
 /**
  * Points the first mention of each player at their profile, or their pro-setup page when no profile exists. A Wikipedia link with the
@@ -145,7 +201,7 @@ function linkPros(sections: BlogPost["sections"]): BlogPost["sections"] {
       const index = match.index ?? 0;
       out += plain(text.slice(last, index));
       last = index + whole.length;
-      const pro = label && /^https?:\/\/[a-z-]+\.wikipedia\.org\//.test(url) ? proPages.find((p) => p.key === fold(label).replace(/[^\p{L}]/gu, "")) : undefined;
+      const pro = label && /^https?:\/\/[a-z-]+\.wikipedia\.org\//.test(url) ? proPages.find((p) => p.keys.includes(nameKey(label))) : undefined;
       if (!pro) out += whole;
       else if (linked.has(pro.href)) out += label;
       else {
@@ -179,14 +235,6 @@ const MAX_RELATED = 6;
 export function blogPost(slug: string, locale: Locale): { post: BlogPost; others: PostLink[]; locales: Locale[] } | undefined {
   const post = postsIn(locale).find((p) => p.slug === slug);
   if (!post) return undefined;
-  const others = english
-    .filter((p) => p.slug !== slug)
-    .slice(0, MAX_RELATED)
-    .map((p): PostLink => {
-      const translated = postsIn(locale).find((q) => q.slug === p.slug);
-      return translated
-        ? { slug: p.slug, title: translated.title, href: localizePath(locale, `/blog/${p.slug}`), lang: locale }
-        : { slug: p.slug, title: p.title, href: `/blog/${p.slug}`, lang: defaultLocale };
-    });
+  const others = latestPosts(locale, MAX_RELATED, slug);
   return { post: localizeLinks({ ...post, sections: linkPros(post.sections) }, locale), others, locales: postLocales(slug) };
 }

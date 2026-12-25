@@ -192,7 +192,7 @@ export default function Compare({ loaderData }: Route.ComponentProps) {
                 {selected.map((s) => (
                   <th key={s.id} className="min-w-36 p-3 text-start align-top sm:p-4">
                     <Link to={`/equipment/${kind}s/${s.id}`} className="group block hover:text-primary">
-                      <ProductThumb photo={s.photo} fallback={`/equipment/img/${kind}s/${s.id}.svg`} className="mb-2 size-24" />
+                      <ProductThumb photo={s.photo} fallback={`/equipment/img/${kind}s/${s.id}.svg`} className="mb-2 size-24" small />
                       <span className="block text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                         <BrandName logo={s.brandLogo} name={s.brandName} size="xs" />
                       </span>

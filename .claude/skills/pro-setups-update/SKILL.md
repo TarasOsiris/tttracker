@@ -20,6 +20,16 @@ you're unsure, keep the current value and say so in the commit body. Never remov
 - A new player in the top 25: add them (step 2 for their setup). A player who left the top 25: set `ranking: null`
   (they move to "Other notable players"); never delete a player, so their page URL keeps working.
 
+- Then update the player profiles from the same list, so that the ranks agree on all pages:
+  - `app/players/rankings.ts`: `date`, `week`, `checked`, `sources`, and the rank and points of each listed player: the whole
+    top 10 in ranking order, then the profiled players below it.
+  - `app/players/data/profiles.json`: `previousRank`, and the `monthly` entry of the current month (keep the last 12 months).
+    Update `doubles` and `doublesRankingDate` only from a published individual doubles list.
+  - A player who leaves the top 10 stays in the list, below the top 10. Never delete a profile: its page and its head-to-head pages must keep working.
+  - A new top 10 player needs a profile in `men.ts` or `women.ts` with sources, and an entry in `profiles.json`.
+    Then run the import (see "Player profiles" in `README.md`). If you
+    cannot do this in the session, do not change `rankings.ts` or `profiles.json`, and say so in the commit body.
+
 ## 2. Setups
 For each player, search for equipment news since their slot `asOf` dates: sponsor announcements and sponsor team pages
 (Butterfly, DHS, Stiga, Xiom, Nittaku, Tibhar, Andro, Victas, Joola...), the player's own posts, interviews, and
@@ -48,7 +58,8 @@ freely licensed one (Wikimedia Commons or Openverse; CC BY / CC BY-SA / CC0 / PD
 file page, `credit` "<Author>, <licence>"), and otherwise the official headshot from the player's World Table Tennis
 profile (`sourceUrl` the profile page, `credit` "© World Table Tennis"). Look at the image before using it. New catalog items may
 get a `photo` from the maker's own product page the same way (`equipment/photos/<blades|rubbers>/<id>.webp`, credit
-"© <Brand>"); without one the site shows a spec-drawn illustration. If the script's tools (ffmpeg, cwebp) aren't
+"© <Brand>"); without one the site shows a spec-drawn illustration. The script also makes the small copy in the `small/`
+folder that cards load; commit both files. If the script's tools (ffmpeg, cwebp) aren't
 installed, skip photos rather than installing system packages.
 
 ## 5. Verify and publish

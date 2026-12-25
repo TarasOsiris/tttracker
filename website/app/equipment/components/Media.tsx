@@ -1,7 +1,8 @@
 // Brand logos, product photos and player photos. Logos sit on a white chip so dark logos stay legible in dark mode.
 // Products without a photo fall back to the spec-drawn illustration.
-import type { Image } from "../models";
+import type { CardPhoto, Image } from "../models";
 import { flag } from "../labels";
+import { smallImage } from "~/lib/small-image";
 import { cn } from "~/lib/utils";
 
 export function BrandLogo({ logo, name, className }: { logo?: Image; name: string; className?: string }) {
@@ -19,12 +20,15 @@ export function BrandName({ logo, name, size = "sm" }: { logo?: Image; name: str
   return <BrandLogo logo={logo} name={name} className={size === "xs" ? "h-5" : "h-6"} />;
 }
 
-export function ProductThumb({ photo, fallback, className }: { photo?: Image; fallback: string; className?: string }) {
+const photoSrc = (photo: CardPhoto, small?: boolean) => (small ? smallImage(photo.src) : photo.src);
+
+/** `small` loads the small copy, for slots up to 96 px. */
+export function ProductThumb({ photo, fallback, small, className }: { photo?: CardPhoto; fallback: string; small?: boolean; className?: string }) {
   return (
     <span className={cn("flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-black/5", className)}>
       {/* Decorative here: the name and specs are in the text next to it. */}
       <img
-        src={photo?.src ?? fallback}
+        src={photo ? photoSrc(photo, small) : fallback}
         alt=""
         width={photo?.width ?? 56}
         height={photo?.height ?? 64}
@@ -36,7 +40,8 @@ export function ProductThumb({ photo, fallback, className }: { photo?: Image; fa
   );
 }
 
-export function PlayerAvatar({ photo, name, country, className }: { photo?: Image; name: string; country: string; className?: string }) {
+/** `small` loads the small copy, for slots up to 64 px. */
+export function PlayerAvatar({ photo, name, country, small, className }: { photo?: CardPhoto; name: string; country: string; small?: boolean; className?: string }) {
   if (!photo) {
     return (
       <span aria-hidden="true" className={cn("flex shrink-0 items-center justify-center rounded-full bg-secondary text-lg", className)}>
@@ -46,7 +51,7 @@ export function PlayerAvatar({ photo, name, country, className }: { photo?: Imag
   }
   return (
     <img
-      src={photo.src}
+      src={photoSrc(photo, small)}
       alt={name}
       width={photo.width}
       height={photo.height}

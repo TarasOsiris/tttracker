@@ -56,6 +56,8 @@ export type ProfileCompetition = ProfileRecord & {
   earliest?: string;
   latest?: string;
   rankingDate: string;
+  /** The individual doubles ranks can come from an older list than the singles ranks. */
+  doublesRankingDate: string;
   featured?: Match;
 };
 
@@ -83,6 +85,8 @@ export function matchWon(match: Match, player: string) {
   const side = playerSide(match, player);
   return match.gamesWon[side] > match.gamesWon[1 - side];
 }
+
+export const isSingles = (match: Match) => match.discipline === "individualSingles" || match.discipline === "teamSingles";
 
 export function matchRecord(matches: Match[], player: string) {
   const wins = matches.filter((match) => matchWon(match, player)).length;

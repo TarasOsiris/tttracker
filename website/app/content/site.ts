@@ -72,8 +72,8 @@ export const socials = {
   threads: "https://www.threads.com/@soycastic",
 };
 
-// Header menus group these: "app" pages are sections of the home page, "learn" is the free content. The footer lists
-// them flat.
+// "library" pages are links of their own in the header, because they bring in the most readers. The other groups are
+// menus: "app" links to sections of the home page, "learn" to the practice content. The footer lists them all flat.
 export const navLinks = [
   { href: "/#features", key: "features", group: "app" },
   { href: "/#how-it-works", key: "howItWorks", group: "app" },
@@ -81,11 +81,11 @@ export const navLinks = [
   { href: "/#faq", key: "faq", group: "app" },
   { href: "/serves", key: "serves", group: "learn" },
   { href: "/drills", key: "drills", group: "learn" },
-  { href: "/players", key: "players", group: "learn", englishOnly: true },
   // The equipment encyclopedia is English only, so every language links to the same page. The blog links to the
   // language's own index where it has translated posts, otherwise to the English one (`blogHref`).
-  { href: "/equipment", key: "equipment", group: "learn", englishOnly: true },
-  { href: "/blog", key: "blog", group: "learn" },
+  { href: "/equipment", key: "equipment", group: "library", englishOnly: true },
+  { href: "/players", key: "players", group: "library", englishOnly: true },
+  { href: "/blog", key: "blog", group: "library" },
 ] as const;
 
 export const navGroups = ["app", "learn"] as const;

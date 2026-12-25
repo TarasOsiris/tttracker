@@ -1,8 +1,9 @@
 import { useId, useState } from "react";
 import { Link } from "react-router";
 import { formatDate } from "~/content/blog";
+import { pairSlug } from "./pairs";
 import {
-  comebackWin, disciplines, matchRecord, matchWon, medalNames, playerSide, rankingMovement, wasDecidingGame, wttEventUrl, wttMedalsUrl,
+  comebackWin, disciplines, matchRecord, matchWon, medalNames, isSingles, playerSide, rankingMovement, wasDecidingGame, wttEventUrl, wttMedalsUrl,
   type ComparisonPlayer, type Discipline, type Match, type MonthlyRank, type Participant, type ProfileCompetition,
 } from "./competition";
 
@@ -113,6 +114,7 @@ export function Rankings({ data, name, rank, points }: { data: ProfileCompetitio
   const doubles = [
     ["MDI", "Men’s doubles"], ["WDI", "Women’s doubles"], ["XDI", "Mixed doubles"],
   ] as const;
+  const hasDoubles = doubles.some(([key]) => data.doubles[key]);
   return <section id="rankings" className="mt-14 scroll-mt-24" aria-labelledby="rankings-title">
     <h2 id="rankings-title" className={sectionHeading}>World ranking</h2>
     <div className="mt-5 grid gap-4 lg:grid-cols-[1fr_2fr]">
@@ -127,7 +129,7 @@ export function Rankings({ data, name, rank, points }: { data: ProfileCompetitio
             <dd className="mt-1 font-semibold">#{value.rank} <span className="text-sm font-normal text-muted-foreground">· {value.points.toLocaleString("en-US")} pts</span></dd>
           </div>;
         })}
-        <div className="col-span-2 text-xs text-muted-foreground">ITTF rankings published {formatDate(data.rankingDate)}</div>
+        <div className="col-span-2 text-xs text-muted-foreground">Singles ranking published {formatDate(data.rankingDate)}.{hasDoubles && ` Doubles rankings published ${formatDate(data.doublesRankingDate)}.`}</div>
       </dl>
       <div className="rounded-2xl border bg-card p-5 sm:p-6">
         <h3 className="mb-2 font-semibold">Singles rank by month</h3>
@@ -248,7 +250,7 @@ export function MatchExplorer({ data }: { data: ProfileCompetition }) {
       </p>}
     </div>}
     {selected.length ? <>
-      <div className="mt-4 overflow-x-auto rounded-xl border bg-card" tabIndex={0} role="region" aria-label="Match scorelines">
+      <div className="relative mt-4 overflow-x-auto rounded-xl border bg-card" tabIndex={0} role="region" aria-label="Match scorelines">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">Results with scores from this player’s perspective</caption>
           <thead className="border-b bg-surface-low"><tr><th scope="col" className="px-3 py-2">Event</th><th scope="col" className="px-3 py-2">Opponent</th><th scope="col" className="px-3 py-2">Score</th></tr></thead>
@@ -331,7 +333,7 @@ export function PlayerComparison({ player, options, data }: { player: Comparison
   const opponent = options.find((option) => option.id === selected);
   const singlesByOpponent = new Map<string, Match[]>();
   for (const match of data.matches) {
-    if (match.discipline !== "individualSingles" && match.discipline !== "teamSingles") continue;
+    if (!isSingles(match)) continue;
     const [other] = match.sides[1 - playerSide(match, player.ittfId)];
     const meetings = singlesByOpponent.get(other) ?? [];
     meetings.push(match);
@@ -355,7 +357,10 @@ export function PlayerComparison({ player, options, data }: { player: Comparison
     ["Backhand rubber", (p: ComparisonPlayer) => p.equipment[2]],
   ] as const;
   return <section id="compare" className="mt-14 scroll-mt-24" aria-labelledby="compare-title">
-    <h2 id="compare-title" className={sectionHeading}>Compare players</h2>
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="compare-title" className={sectionHeading}>Compare players</h2>
+      <Link to={`/players/head-to-head?tour=${player.division}`} className={`text-sm ${textLink}`}>All top 10 head-to-heads</Link>
+    </div>
     <label className="mt-4 block max-w-sm space-y-1 text-sm font-medium">Compare {player.name} with
       <select className={selectClass} value={selected} onChange={(e) => setSelected(e.target.value)}>
         <option value="">Choose a player</option>
@@ -377,8 +382,9 @@ export function PlayerComparison({ player, options, data }: { player: Comparison
         {latest ? <>
           <p className="mt-1 text-sm">{player.name} won <strong>{record.wins}</strong> and {opponent.name} won <strong>{record.losses}</strong> in {meetings.length} recorded meetings.</p>
           <p className="mt-1 text-sm text-muted-foreground">Latest meeting · {formatDate(latest.date)} · <a className={textLink} href={wttEventUrl(latest.event)}>{latest.event.name}</a></p>
+          <Link to={`/players/head-to-head/${pairSlug(player.id, opponent.id)}`} className={`mt-3 inline-block text-sm ${textLink}`}>Open the full head-to-head page</Link>
           <details className="mt-3 text-sm"><summary className="cursor-pointer font-medium text-primary">Show all meetings</summary>
-            <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Head-to-head match scores">
+            <div className="relative mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Head-to-head match scores">
               <table className="w-full text-left"><thead className="border-b"><tr><th scope="col" className="px-3 py-2">Event</th><th scope="col" className="px-3 py-2">Opponent</th><th scope="col" className="px-3 py-2">Score</th></tr></thead>
                 <tbody>{meetings.map((match) => <MatchRow key={`${match.event.id}-${match.code}`} match={match} data={data} />)}</tbody>
               </table>

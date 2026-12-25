@@ -1,7 +1,7 @@
 import rawProfiles from "./data/profiles.json";
 import rawResults from "./data/results.json";
 import { matchReplay } from "./replays";
-import { profileIds, rankingSnapshot } from "./rankings";
+import { doublesRankingDate, profileIds, rankingSnapshot } from "./rankings";
 import type { Discipline, Match, MatchEvent, Medal, Participant, ProfileCompetition, ProfileRecord } from "./competition";
 
 const records: Record<string, ProfileRecord> = rawProfiles;
@@ -43,10 +43,15 @@ export function profileRecord(slug: string) {
   return records[slug];
 }
 
+/** A profiled player's archived matches, newest first. */
+export function playerMatches(slug: string): Match[] {
+  return [...(matchesByPlayer.get(records[slug].ittfId) ?? [])]
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.time ?? "").localeCompare(a.time ?? "") || a.code.localeCompare(b.code));
+}
+
 export function profileCompetition(slug: string, names: Map<string, string>): ProfileCompetition {
   const record = records[slug];
-  const matches = [...(matchesByPlayer.get(record.ittfId) ?? [])]
-    .sort((a, b) => b.date.localeCompare(a.date) || (b.time ?? "").localeCompare(a.time ?? "") || a.code.localeCompare(b.code));
+  const matches = playerMatches(slug);
   const editions = new Map<string, MatchEvent>();
   const people: Record<string, Participant> = {};
   for (const match of matches) {
@@ -65,6 +70,7 @@ export function profileCompetition(slug: string, names: Map<string, string>): Pr
     earliest: matches.at(-1)?.date,
     latest: matches[0]?.date,
     rankingDate: rankingSnapshot.date,
+    doublesRankingDate,
     featured: matches.find((match) => match.replay?.features.includes(slug)),
   };
 }

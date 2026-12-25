@@ -8,6 +8,8 @@ import { SITE_URL } from "./app/content/site";
 import { defaultLocale, type Locale, localeInfo, locales, localizePath } from "./app/i18n/config";
 import { blades, brands, comparisons, guides, players, rubbers } from "./app/equipment/data";
 import { motions, serves } from "./app/serves/data";
+import { MIN_INDEXED, total } from "./app/players/pairs";
+import { allPairs } from "./app/players/pairs.server";
 import { profileIds, rankingSnapshot } from "./app/players/rankings";
 
 const neutralPaths = [
@@ -34,6 +36,7 @@ const equipmentPaths = [
   ...rubbers.map((r) => `/equipment/rubbers/${r.id}`),
   ...brands.map((b) => `/equipment/brands/${b.id}`),
   "/equipment/compare",
+  "/equipment/pro-match",
   "/equipment/pros",
   ...players.map((p) => `/equipment/pros/${p.id}`),
   "/equipment/guides",
@@ -45,6 +48,8 @@ const illustrationPaths = [
   ...blades.map((b) => `/equipment/img/blades/${b.id}.svg`),
   ...rubbers.map((r) => `/equipment/img/rubbers/${r.id}.svg`),
 ];
+// Pairings with few meetings have a page for the links that point at them, but it is noindex and not in the sitemap.
+const unindexedPairPaths = allPairs.filter((p) => total(p) < MIN_INDEXED).map((p) => `/players/head-to-head/${p.slug}`);
 /** A page and the languages it exists in; `lastmod` only where a real date is known (never the build date). */
 type Page = { path: string; locales: readonly Locale[]; lastmod?: (l: Locale) => string | undefined };
 
@@ -53,14 +58,14 @@ const pages: Page[] = [
   // Blog posts are written in English; a language gets a page only for the posts translated into it.
   ...blogPages(),
   ...equipmentPaths.map((path) => ({ path, locales: [defaultLocale] })),
-  ...["/players", ...profileIds.map((id) => `/players/${id}`)].map((path) => ({
+  ...["/players", "/players/head-to-head", ...allPairs.filter((p) => total(p) >= MIN_INDEXED).map((p) => `/players/head-to-head/${p.slug}`), ...profileIds.map((id) => `/players/${id}`)].map((path) => ({
     path, locales: [defaultLocale], lastmod: () => rankingSnapshot.checked,
   })),
   ...comparisons.map((c) => ({ path: `/equipment/compare/${c.slug}`, locales: [defaultLocale], lastmod: () => c.updated })),
   { path: "/changelog", locales: [defaultLocale], lastmod: () => releases[0].date },
 ];
 
-const paths = [...pages.flatMap((p) => p.locales.map((l) => localizePath(l, p.path))), ...illustrationPaths, "/404"];
+const paths = [...pages.flatMap((p) => p.locales.map((l) => localizePath(l, p.path))), ...unindexedPairPaths, ...illustrationPaths, "/404"];
 
 function sitemap() {
   const entries = pages.flatMap((p) =>

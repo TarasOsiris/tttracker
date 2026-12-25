@@ -22,6 +22,9 @@ Run from `website/`. Posts live in `app/content/blog.ts` (newest first); the pag
 - Only CC BY, CC BY-SA or public domain. Record the author and the Commons file page URL for `credit` / `creditUrl`.
 - Look at each image before using it (resize with `convert -resize 700x`, then Read it). Do not use a photo unless you are sure what it shows. If a photo is not from the event or is years old, say so in the caption ("Archive photo from 2017"); never imply it shows the event. Skip low-quality stills.
 - Save as WebP in `website/public/blog/` (`convert in.img -resize 1200x -quality 70 out.webp`; hero cropped to 16:9, 1200x675, ideally under 200 KB; inline 1000 px wide). Descriptive alt text.
+- Use a hero that no other post of the last 12 uses (`grep -n 'src: "/blog/' app/content/blog-posts.ts`). The blog index shows
+  the heroes side by side. Prefer a photo of the main player of the story to a photo of an arena.
+- Then run `scripts/small-images.sh`. It makes the 800 px copy in `public/blog/small/` that the post cards load. Commit it too.
 - If no suitable image can be found, publish without one for that slot rather than using a doubtful one, and mention it in the report.
 
 ## 4. ASO / SEO

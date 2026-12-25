@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { formatDate } from "~/content/blog";
-import { Credit } from "~/equipment/components/Media";
+import { Credit, PlayerAvatar } from "~/equipment/components/Media";
 import { flag } from "~/equipment/labels";
 import type { ProfileSummary } from "./models";
 
@@ -25,6 +25,21 @@ export function PlayerCard({ player }: { player: ProfileSummary }) {
         </div>
       </Link>
       {player.photo && <p className="px-4 pb-4 text-xs text-muted-foreground">Photo: <Credit image={player.photo} /></p>}
+    </li>
+  );
+}
+
+/** A profile as one compact row, for the players below the top 10. */
+export function PlayerRow({ player }: { player: ProfileSummary }) {
+  return (
+    <li>
+      <Link to={`/players/${player.id}`} className="group flex items-center gap-3 rounded-2xl border bg-card p-3 transition-colors hover:border-primary/60">
+        <PlayerAvatar photo={player.photo} name="" country={player.country} className="size-14" small />
+        <span className="min-w-0">
+          <span className="block font-display font-bold tracking-tight group-hover:text-primary">{player.name}</span>
+          <span className="block text-sm text-muted-foreground">World #{player.rank} · {player.countryName}</span>
+        </span>
+      </Link>
     </li>
   );
 }

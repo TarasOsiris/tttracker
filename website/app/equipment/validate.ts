@@ -2,6 +2,7 @@
 // value without a source or a rating without its scale can never reach the site.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { smallImage } from "../lib/small-image";
 import { anchorId, versusPageAnchors } from "./labels";
 import type { Blade, BladeComparison, Brand, Guide, GlossaryTerm, Image, Player, Rubber, Source } from "./models";
 
@@ -46,9 +47,10 @@ export function validateEquipment(data: {
     sources.forEach((s) => checkSource(where, s));
   };
   // Images must exist under public/ and say where they came from.
-  const checkImage = (where: string, img: Image | undefined) => {
+  const checkImage = (where: string, img: Image | undefined, small = false) => {
     if (!img) return;
     if (!img.src.startsWith("/equipment/") || !existsSync(join(process.cwd(), "public", img.src))) err(where, `image file ${img.src} is missing from public/`);
+    else if (small && !existsSync(join(process.cwd(), "public", smallImage(img.src)))) err(where, `${img.src} has no small copy; run scripts/small-images.sh`);
     if (!/^https?:\/\//.test(img.sourceUrl)) err(where, `image ${img.src} has no source page`);
     if (!img.credit.trim()) err(where, `image ${img.src} has no credit`);
     if (!(img.width > 0 && img.height > 0)) err(where, `image ${img.src} has no size`);
@@ -81,7 +83,7 @@ export function validateEquipment(data: {
     if (!brandIds.has(item.brandId)) err(where, `unknown brand "${item.brandId}"`);
     if (!item.id.startsWith(`${item.brandId}-`)) err(where, `id should start with "${item.brandId}-"`);
     checkSources(where, item.sources);
-    checkImage(where, item.photo);
+    checkImage(where, item.photo, true);
     if (!isIsoDate(item.lastVerified)) err(where, `bad lastVerified "${item.lastVerified}"`);
     if (!item.summary.trim()) err(where, "has no summary");
     if (item.description.length === 0) err(where, "has no description");
@@ -129,7 +131,7 @@ export function validateEquipment(data: {
       if (!isIsoDate(p.ranking.date)) err(where, `bad ranking date "${p.ranking.date}"`);
     }
     if (!isIsoDate(p.lastVerified)) err(where, `bad lastVerified "${p.lastVerified}"`);
-    checkImage(where, p.photo);
+    checkImage(where, p.photo, true);
     for (const slot of ["blade", "forehand", "backhand"] as const) {
       const s = p.setup[slot];
       if (!s) {

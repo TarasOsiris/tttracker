@@ -1,4 +1,4 @@
-import { blogPostsByLocale } from "../content/blog-posts";
+import { postsAbout } from "../content/blog.server";
 import { setupLabel } from "../equipment/components/SetupCell";
 import { players } from "../equipment/data/players";
 import { playerPayload } from "../equipment/store.server";
@@ -6,27 +6,33 @@ import { profileCompetition, profileRecord } from "./competition.server";
 import type { ComparisonPlayer } from "./competition";
 import { menProfiles } from "./men";
 import { womenProfiles } from "./women";
-import { countryNames, searchText, type ProfileSummary } from "./models";
+import { countryNames, type ProfileSummary } from "./models";
 import { profileIds, rankingSnapshot } from "./rankings";
 
 const profiles = [...menProfiles, ...womenProfiles];
 const byId = new Map(profiles.map((p) => [p.id, p]));
 
-if (byId.size !== 20 || profileIds.length !== 20 || new Set(profileIds).size !== 20) {
-  throw new Error("Player profiles must contain exactly 20 unique players");
+const unranked = profiles.filter((p) => !profileIds.includes(p.id));
+if (byId.size !== profiles.length || new Set(profileIds).size !== profileIds.length || unranked.length) {
+  throw new Error(`Each player profile needs one entry in rankings.ts (${unranked.map((p) => p.id).join(", ") || "duplicate id"})`);
 }
 
 export function profileSummaries(): ProfileSummary[] {
   return (["men", "women"] as const).flatMap((gender) => {
     const list = rankingSnapshot[gender];
-    if (list.length !== 10 || list.some((p, i) => p.rank !== i + 1 || p.points <= 0)) {
-      throw new Error(`Invalid top 10 snapshot: ${gender}`);
+    // The whole top 10, then any players who left it, in ranking order.
+    if (list.length < 10 || list.some((p, i) => (i < 10 ? p.rank !== i + 1 : p.rank <= list[i - 1].rank) || p.points <= 0)) {
+      throw new Error(`Invalid ranking snapshot: ${gender}`);
     }
     return list.map((rank) => {
       const profile = byId.get(rank.id);
       const player = players.find((p) => p.id === rank.id);
       if (!profile || !player || player.gender !== gender || !countryNames[player.country]) {
         throw new Error(`Missing profile or equipment record: ${rank.id}`);
+      }
+      // Two lists hold ranks: this one and the pro setups. For the same publication date they must agree.
+      if (player.ranking?.date === rankingSnapshot.date && player.ranking.position !== rank.rank) {
+        throw new Error(`Rank differs from the pro setups: ${rank.id}`);
       }
       if (profile.bio.length < 2 || profile.milestones.length < 4 || profile.game.length < 3 || !profile.sources.length) {
         throw new Error(`Incomplete player profile: ${profile.id}`);
@@ -56,11 +62,6 @@ export function profileDetail(id: string) {
   if (!summary || !profile) return null;
   const equipment = playerPayload(id);
   if (!equipment) throw new Error(`Missing equipment: ${id}`);
-  const name = searchText(summary.name).replace(/[-\s]/g, "");
-  const news = blogPostsByLocale.en
-    .filter((post) => searchText(`${post.title} ${post.keywords.join(" ")}`).replace(/[-\s]/g, "").includes(name))
-    .slice(0, 3)
-    .map(({ slug, title, published, description }) => ({ slug, title, published, description }));
   const competition = profileCompetition(id, new Map(summaries.map((p) => [p.id, p.name])));
   const division = summaries.filter((p) => p.gender === summary.gender);
   const comparison: ComparisonPlayer[] = summaries.map((p) => {
@@ -73,7 +74,7 @@ export function profileDetail(id: string) {
     };
   });
   return {
-    summary, profile, equipment, competition, snapshot: rankingSnapshot, news,
+    summary, profile, equipment, competition, snapshot: rankingSnapshot, news: postsAbout(id),
     comparison: {
       player: comparison.find((p) => p.id === id)!,
       options: comparison.filter((p) => p.id !== id),

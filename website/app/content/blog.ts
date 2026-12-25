@@ -42,11 +42,14 @@ export type BlogPost = {
 
 /** What a list of posts needs: the card fields, without the article body. */
 export type PostSummary = Pick<BlogPost, "slug" | "title" | "description" | "published" | "updated" | "readMinutes"> & {
-  hero: Pick<BlogImage, "src" | "width" | "height" | "alt">;
+  hero: Pick<BlogImage, "src" | "width" | "height" | "alt"> & {
+    /** The 800 px copy, when scripts/small-images.sh made one. */
+    small?: string;
+  };
 };
 
 /** A link to another post: in the page's language when translated, otherwise the English original. */
-export type PostLink = { slug: string; title: string; href: string; lang: Locale };
+export type PostLink = PostSummary & { href: string; lang: Locale };
 
 export function formatDate(iso: string, locale: Locale = defaultLocale): string {
   const tag = localeInfo[locale]?.hreflang ?? "en";

@@ -236,6 +236,34 @@ export const menProfiles: PlayerProfile[] = [
     ],
   },
   {
+    id: "shunsuke-togami", birthDate: "2001-08-24", birthYear: 2001,
+    headline: "A world doubles champion who has now reached the singles top 10.",
+    specialty: "Forehand power and doubles skill",
+    styleTags: ["Forehand", "Third-ball attack", "Doubles"],
+    bio: [
+      "Shunsuke Togami is a Japanese right-handed shakehand player from Mie. He won the All Japan men’s singles title in 2022 and again in 2023, and plays club table tennis for Ochsenhausen in the German Bundesliga. In May 2025 he and Hiroto Shinozuka became men’s doubles world champions in Doha.",
+      "2026 was the year his singles results caught up. He won WTT Star Contender titles in Ljubljana and Muscat and a Contender title in Almaty, and took team gold with Japan at the Asian Games. In December he reached the final of the WTT Finals in Hong Kong, lost it to Hugo Calderano in seven games, and moved up to world No. 9.",
+    ],
+    milestones: [
+      { year: "2023", title: "All Japan champion again", detail: "Won a second men’s singles title in a row at the All Japan Championships.", source: 0 },
+      { year: "2025", title: "World doubles champion", detail: "Won the men’s doubles with Hiroto Shinozuka at the World Championships in Doha.", source: 0 },
+      { year: "2026", title: "Asian Games team gold", detail: "Won the men’s team event with Japan and added a men’s doubles bronze.", source: 0 },
+      { year: "2026", title: "WTT Finals runner-up", detail: "Reached the men’s singles final at the season-ending WTT Finals in Hong Kong.", source: 0 },
+    ],
+    game: [
+      { title: "Forehand as the main threat", description: "Butterfly describes a very powerful forehand that he has had since childhood. Watch how he moves his feet to play it, and from which part of the table he can still use it." },
+      { title: "Doubles habits in singles", description: "Doubles rewards a low serve, a tight receive and a quick exit from the table. Look for the same short, controlled first touches when he plays alone." },
+      { title: "The ball after the big one", description: "A strong attack does not always end the point. Follow his recovery step and see whether the next ball is another attack or a safer, deeper stroke." },
+    ],
+    watch: ["Which receives let him start with the forehand?", "Where does he aim the first strong topspin?", "How quickly is he balanced again after a full forehand?"],
+    practice: { drill: "footwork-drills", title: "Step, forehand, recover", steps: ["Ask a partner to block to two fixed spots on your forehand half.", "Step to each ball and play a controlled forehand topspin to one target.", "After every fourth ball, play one backhand and return to your ready position."], goal: "Keep your balance through ten sequences before you add speed." },
+    sources: [
+      { label: "Butterfly · birth date and major achievements", url: "https://www.butterfly-global.com/en/sponsoring/detail/togami-shunsuke.html" },
+      { label: "Butterfly · interview with Yukiya Uda and Shunsuke Togami", url: "https://butterflyonline.com/interview-with-yukiya-uda-shunsuke-togami-part-2-2" },
+      { label: "Wikipedia · birthplace, clubs and singles titles", url: "https://en.wikipedia.org/wiki/Shunsuke_Togami" },
+    ],
+  },
+  {
     id: "lin-shidong", birthDate: "2005-04-18", birthYear: 2005,
     headline: "A former world No. 1 with a compact, explosive two-wing attack.",
     specialty: "Backhand acceleration and counters",

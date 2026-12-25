@@ -6,8 +6,12 @@ import appIcon from "~/assets/icon/app-icon-144.webp";
 import { CtaSection } from "~/components/site/cta-section";
 import { inline } from "~/components/site/legal-page";
 import { StoreButtons } from "~/components/site/store-buttons";
+import { PostCard } from "~/components/site/post-card";
 import { type BlogImage, formatDate } from "~/content/blog";
-import { blogPost } from "~/content/blog.server";
+import { blogPost, playersInPost } from "~/content/blog.server";
+import { ProCard } from "~/equipment/components/ProCard";
+import { proCardsFor } from "~/equipment/store.server";
+import { profileIds } from "~/players/rankings";
 import { appNames, SITE_URL } from "~/content/site";
 import { localeFromPath, localeInfo, localizePath } from "~/i18n/config";
 import { useI18n } from "~/i18n/use-i18n";
@@ -21,7 +25,7 @@ export function loader({ params, request }: Route.LoaderArgs) {
   const locale = localeFromPath(new URL(request.url).pathname);
   const found = blogPost(params.slug, locale);
   if (!found) throw data(null, { status: 404 });
-  return { ...found, locale };
+  return { ...found, locale, pros: proCardsFor(playersInPost(params.slug, 3)) };
 }
 
 export const meta: Route.MetaFunction = ({ data: loaderData, matches, location }) => {
@@ -95,7 +99,7 @@ function Figure({ image, priority }: { image: BlogImage; priority?: boolean }) {
 }
 
 export default function BlogPost({ loaderData }: Route.ComponentProps) {
-  const { post, others, locale } = loaderData;
+  const { post, others, locale, pros } = loaderData;
   const { t, href } = useI18n();
 
   return (
@@ -144,6 +148,23 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
             </section>
           </Fragment>
         ))}
+        {pros.length > 0 && (
+          <section className="mt-12" aria-labelledby="story-players">
+            <h2 id="story-players" className="font-display text-xl font-bold tracking-tight sm:text-2xl">{t.blog.playersInStory}</h2>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+              {pros.map((p) => (
+                <li key={p.id} className="flex flex-col">
+                  <ProCard pro={p} labels={t.discover} className="flex-1" />
+                  {profileIds.includes(p.id) && (
+                    <Link to={`/players/${p.id}`} className="self-center py-2 text-sm font-semibold text-primary hover:underline">
+                      {t.blog.viewProfile}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <section className="mt-12 border-t pt-8">
           <h2 className="font-display text-lg font-bold">{t.blog.sources}</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground marker:text-primary">
@@ -156,25 +177,19 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
             ))}
           </ul>
         </section>
-        {others.length > 0 && (
-          <section className="mt-10">
-            <h2 className="font-display text-lg font-bold">{t.blog.moreFromBlog}</h2>
-            <ul className="mt-3 space-y-2">
-              {others.map((p) => (
-                <li key={p.slug} lang={p.lang === locale ? undefined : localeInfo[p.lang].hreflang}>
-                  <Link
-                    to={p.href}
-                    hrefLang={p.lang === locale ? undefined : localeInfo[p.lang].hreflang}
-                    className="text-primary underline-offset-2 hover:underline"
-                  >
-                    {p.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
       </div>
+      {others.length > 0 && (
+        <section className="mx-auto mt-14 max-w-6xl px-4 sm:px-6">
+          <h2 className="font-display text-2xl font-bold tracking-tight">{t.blog.moreFromBlog}</h2>
+          <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((p) => (
+              <li key={p.slug}>
+                <PostCard post={p} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <CtaSection title={t.cta.blogTitle} subtitle={t.cta.blogSubtitle} placement="blog" />
     </article>
   );
