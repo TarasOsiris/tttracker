@@ -58,9 +58,9 @@ export default function Glossary({ loaderData }: Route.ComponentProps) {
           className="h-11 w-full rounded-full border bg-card ps-9 pe-4 text-sm placeholder:text-muted-foreground focus:ring-2 focus:ring-ring/50 focus:outline-none"
         />
       </div>
-      <nav aria-label="Letters" className={needle ? "hidden" : "flex flex-wrap gap-1.5"}>
+      <nav aria-label="Letters" className={needle ? "hidden" : "no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0"}>
         {letters.map((l) => (
-          <a key={l} href={`#letter-${l}`} className="flex size-11 items-center justify-center rounded-full border bg-card text-sm font-semibold hover:border-primary/40">
+          <a key={l} href={`#letter-${l}`} className="flex size-11 shrink-0 items-center justify-center rounded-full border bg-card text-sm font-semibold hover:border-primary/40">
             {l}
           </a>
         ))}

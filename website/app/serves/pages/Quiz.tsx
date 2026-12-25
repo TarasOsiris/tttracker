@@ -51,12 +51,12 @@ export default function Quiz() {
 
           <div className="space-y-3">
             <label className="text-sm font-medium text-foreground">{t("quiz.questionCount")}</label>
-            <div className="flex justify-center gap-2">
+            <div className="flex flex-wrap justify-center gap-2">
               {QUESTION_COUNTS.map((n) => (
                 <button
                   key={n}
                   onClick={() => setSelectedCount(n)}
-                  className={`rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`rounded-lg border px-3 py-2 text-sm font-medium transition-colors sm:px-4 ${
                     selectedCount === n
                       ? "border-primary bg-accent text-accent-foreground"
                       : "border-border bg-card text-foreground hover:bg-muted"
