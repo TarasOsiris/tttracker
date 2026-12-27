@@ -1,5 +1,6 @@
 import type { Drill, SessionType } from "~/content/drills";
 import type { BlogTopic } from "~/content/blog";
+import type { ToolKey } from "~/tools/tools";
 
 export type FeatureIcon = "sessions" | "matches" | "analytics" | "calendar" | "widgets" | "simple";
 type QA = { q: string; a: string };
@@ -17,6 +18,7 @@ export type Messages = {
     equipment: string;
     players: string;
     blog: string;
+    tools: string;
     faq: string;
     pricing: string;
     getApp: string;
@@ -37,6 +39,7 @@ export type Messages = {
     equipment: string;
     players: string;
     blog: string;
+    tools: string;
   };
   store: { appStore: string; googlePlay: string };
   hero: {
@@ -125,6 +128,10 @@ export type Messages = {
     compare: string;
     proMatch: string;
     headToHead: string;
+    tools: string;
+    allTools: string;
+    /** Names of the free tools, by the key in app/tools/tools.ts. */
+    toolNames: Record<ToolKey, string>;
     /** Badge on links to English-only pages, shown in the other languages. */
     inEnglish: string;
   };

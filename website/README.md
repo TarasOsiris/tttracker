@@ -6,6 +6,7 @@ Landing page and free training-plan pages for the TT Tracker app. React Router 7
 - `npm run build` — prerenders every route into `build/client`
 - `npm run typecheck` / `npm run lint`
 - `npm run preview` — serve the static build
+- `npm test` — checks the calculations of the free tools
 - `scripts/og-images.sh` — after a build, re-renders the per-language share cards in `public/og/` from the home hero
 
 Copy lives in `app/content/` (`site.ts`, `drills.ts`, `changelog.ts`). Adding a drill there adds its page to the prerender list and `sitemap.xml` automatically. `/support` is localized; `/changelog` is English only and lists user-visible changes per app release, dated by the version bump.
@@ -19,6 +20,15 @@ Posts live in `app/content/blog-posts.ts`, written in English. A translation goe
 ## Small pictures
 
 Cards and lists load small copies of the player, product and blog pictures. `scripts/small-images.sh` makes the missing copies in a `small/` folder next to the originals (`equipment-image.sh` runs it for its file). Commit the copies. The build fails if a player or product picture has no small copy; a blog card without one uses the full picture.
+
+## Free tools
+
+`/tools` and `/calendar` are English only. Code lives in `app/tools/`: `tools.ts` lists the tools, `engine/` holds the calculations without React (`npm test`), `widgets/` the interactive parts, `pages/` the pages with text, questions and sources. To add a tool, add it to `tools.ts`, write its page, add the page to `app/routes.ts` and give it a translated name in `discover.toolNames`.
+
+- **State.** A tool saves its state in the browser. "Copy link" puts the state after `#`, which browsers do not send to a server. An inline script in `app/root.tsx` takes the state out of the address before analytics starts, and keeps it in the tab. It knows a state by its mark, `#s.`.
+- **Embeds.** A tool with `embed` in `tools.ts` also has a page at `/embed/<slug>` for other sites: no menu, no cookies banner, no analytics, `noindex`. `nginx.conf` permits frames only there. The page sends its height to the parent, and the embed code sets the height of the frame.
+- **Files.** `scripts/tool-files.mjs` makes the PDF score sheets (`public/tools/`) and the share images (`public/og/tools/`) from a build. Run it after a change to the sheets, a tool name or a tool hint.
+- **Calendar.** `calendar.ts` holds the events, each with a source. When you change an event, set `calendarChecked` to the date of the check. People subscribe to `/calendar/table-tennis.ics`, so keep that address and the event ids. The list is a selection of main events, not a copy of the WTT database.
 
 ## Player profiles
 

@@ -2,6 +2,7 @@ import { useReducer, useCallback } from "react";
 import { useDataStore } from "../context";
 import { useLanguage } from "../context";
 import type { EnrichedServe } from "../models";
+import { shuffle } from "~/lib/utils";
 import { computeScore } from "../utils/similarity";
 
 export type QuestionType =
@@ -72,15 +73,6 @@ function reducer(state: QuizState, action: QuizAction): QuizState {
     default:
       return state;
   }
-}
-
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 }
 
 /** Pick the most similar serves as plausible distractors, with some randomness. */

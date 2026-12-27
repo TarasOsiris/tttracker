@@ -14,6 +14,7 @@ import poppinsLatin400 from "@fontsource/poppins/files/poppins-latin-400-normal.
 import appleTouchIcon from "~/assets/icon/apple-touch-icon.png";
 import favicon16 from "~/assets/icon/favicon-16x16.png?no-inline";
 import favicon32 from "~/assets/icon/favicon-32x32.png?no-inline";
+import { STATE_MARK } from "~/tools/state-mark";
 import { CONSENT_KEY, ConsentBanner } from "~/components/site/consent-banner";
 import { SiteFooter } from "~/components/site/footer";
 import { SiteHeader } from "~/components/site/header";
@@ -28,6 +29,14 @@ const GA_ID = "G-XPDY4TC15W";
 
 // Runs before paint so a saved dark theme never flashes. Light is the default.
 const themeScript = `(function(){try{document.documentElement.classList.toggle("dark",localStorage.getItem("theme")==="dark")}catch(e){}})()`;
+// In a frame on another site, the site chooses the colours: /embed/spin-simulator?theme=dark.
+const embedThemeScript = `document.documentElement.classList.toggle("dark",/[?&]theme=dark/.test(location.search))`;
+
+// A shared tool link holds the state after "#", with names that a visitor typed. This runs before analytics, which
+// reads the address: it takes the state out of the address and keeps it in the tab. The history entry gets only the key,
+// in "usr", the part that React Router keeps. An entry without "key" loses its state in the ScrollRestoration script.
+// See app/tools/components/live-tool.tsx.
+const toolStateScript = `(window.__takeToolLink=function(){var h=location.hash;if(h.indexOf("#${STATE_MARK}")!==0)return false;var r=Date.now().toString(36)+Math.random().toString(36).slice(2),k="shared:"+r;(window.__toolLinks=window.__toolLinks||{})[k]=h;try{sessionStorage.setItem(k,h)}catch(e){}var s=history.state||{};history.replaceState(Object.assign({key:r},s,{usr:Object.assign({},s.usr,{toolLink:k})}),"",location.pathname+location.search);return true})()`;
 
 const ICON_VERSION = 3;
 
@@ -75,6 +84,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   const locale = localeFromPath(pathname);
   const data = useRouteLoaderData<typeof loader>("root");
+  // A tool in a frame on another site: no menus, no banner and no analytics.
+  const embed = pathname.startsWith("/embed/");
+  const chrome = data && !embed;
   return (
     <html lang={localeInfo[locale].hreflang} dir={localeInfo[locale].dir ?? "ltr"} suppressHydrationWarning>
       <head>
@@ -84,9 +96,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Safari's Smart App Banner: a native "Get" bar for the App Store listing on iPhone and iPad. When the app
             is installed, "Open" hands it this page's URL as the app-argument. */}
         <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}, app-argument=${SITE_URL}${pathname === "/" ? "" : pathname}`} />
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
-        <script dangerouslySetInnerHTML={{ __html: gaScript }} />
+        <script dangerouslySetInnerHTML={{ __html: embed ? embedThemeScript : themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: toolStateScript }} />
+        {!embed && (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+            <script dangerouslySetInnerHTML={{ __html: gaScript }} />
+          </>
+        )}
         <Meta />
         <Links />
       </head>
@@ -97,10 +114,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         >
           {data?.t.nav.skipToContent ?? "Skip to content"}
         </a>
-        {data && <SiteHeader />}
+        {chrome && <SiteHeader />}
         <main id="main">{children}</main>
-        {data && <SiteFooter />}
-        {data && <ConsentBanner />}
+        {chrome && <SiteFooter />}
+        {chrome && <ConsentBanner />}
         <ScrollRestoration />
         <Scripts />
       </body>

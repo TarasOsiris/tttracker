@@ -1,4 +1,4 @@
-import { Check, ChevronDown, CircleHelp, ClipboardList, Crown, Globe, Layers, Menu, Newspaper, RotateCw, Sparkles, Users, Workflow, type LucideIcon } from "lucide-react";
+import { Check, ChevronDown, CircleHelp, ClipboardList, Crown, Globe, Layers, Menu, Newspaper, RotateCw, Sparkles, Users, Workflow, Wrench, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useMatches } from "react-router";
 import { Button } from "~/components/ui/button";
@@ -102,6 +102,7 @@ function useActiveHref() {
   if (neutral.startsWith("/drills")) return "/drills";
   if (neutral.startsWith("/blog")) return "/blog";
   if (neutral.startsWith("/equipment")) return "/equipment";
+  if (/^\/(tools|calendar)(\/|$)/.test(neutral)) return "/tools";
   if (neutral.startsWith("/players")) return "/players";
   if (/^\/(serves|motions|spins|rules|quiz|about)(\/|$)/.test(neutral)) return "/serves";
   return neutral === "/" && section ? `/#${section}` : null;
@@ -119,6 +120,7 @@ const navIcons: Record<NavLink["key"], LucideIcon> = {
   serves: RotateCw,
   drills: ClipboardList,
   equipment: Layers,
+  tools: Wrench,
   players: Users,
   blog: Newspaper,
 };
@@ -173,8 +175,10 @@ export function SiteHeader() {
   const { t, href, locale } = useI18n();
   // A long store name needs the room on small phones; the menu still has the store buttons.
   const longBrand = appNames[locale].brand.length > 16;
-  // Between 1024 and 1280 px the store name does not fit beside long menu labels; show only the logo there.
+  // Between 1024 and 1280 px the store name does not fit beside long menu labels; show only the logo there, and
+  // put the labels closer together.
   const menuText = [appNames[locale].brand, t.nav.app, t.nav.learn, ...libraryLinks.map((l) => t.nav[l.key]), t.nav.getApp].join("");
+  const longMenu = menuText.length > 78;
   const [scrolled, setScrolled] = useState(false);
   const active = useActiveHref();
   const linkTo = useLinkTo();
@@ -194,8 +198,8 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
-        <Logo nameClassName={menuText.length > 78 ? "lg:max-xl:sr-only" : undefined} />
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <Logo nameClassName={longMenu ? "lg:max-xl:sr-only" : undefined} />
+        <nav className={cn("hidden items-center gap-1 lg:flex", longMenu && "lg:max-xl:gap-0 lg:max-xl:[&>*]:px-1.5")} aria-label="Main">
           {navGroups.map((group) => (
             <NavMenu key={group} group={group} active={active} />
           ))}

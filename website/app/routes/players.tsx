@@ -71,6 +71,7 @@ export default function Players({ loaderData: { players, snapshot } }: Route.Com
             <div className="flex flex-wrap gap-2 text-sm font-semibold">
               <Link to="/players/head-to-head" className="rounded-full bg-primary px-4 py-2.5 text-primary-foreground hover:bg-primary/90">Head-to-head records</Link>
               <Link to="/equipment/pros" className="rounded-full border bg-card px-4 py-2.5 hover:border-primary/40 hover:text-primary">All pro setups</Link>
+              <Link to="/calendar" className="rounded-full border bg-card px-4 py-2.5 hover:border-primary/40 hover:text-primary">2027 calendar</Link>
             </div>
           </div>
           <div className="mt-4 flex flex-col gap-4 rounded-2xl border bg-card p-4 sm:mt-6 md:flex-row md:items-end md:justify-between">

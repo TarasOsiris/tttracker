@@ -7,6 +7,7 @@ import { Link } from "../navigation";
 import { Card, CardHeader, CardContent, CardTitle } from "~/components/ui/card";
 import { Alert, AlertTitle, AlertDescription } from "~/components/ui/alert";
 import { AlertTriangle } from "lucide-react";
+import { RelatedTools } from "~/tools/components/tool-links";
 import { breadcrumbList, faqPage, FAQ_COUNT } from "../utils/seo";
 
 export default function Rules() {
@@ -127,6 +128,8 @@ export default function Rules() {
           <p><strong className="text-foreground">{t("rules.nonVerticalToss")}</strong> {t("rules.nonVerticalTossDesc")}</p>
         </CardContent>
       </Card>
+
+      <RelatedTools keys={["scoreboard", "scoreSheet", "tournament"]} />
     </div>
   );
 }

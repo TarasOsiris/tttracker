@@ -196,6 +196,47 @@
   }
 }
 
+/* Sliders of the free tools: a 44 px touch target around a thin track. */
+@utility tool-range {
+  appearance: none;
+  height: 2.25rem;
+  background: transparent;
+  cursor: pointer;
+  &::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--input);
+  }
+  &::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--input);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: -9px;
+    border: 3px solid var(--card);
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  }
+  &::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--card);
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+}
+
 .animate-fade-up:nth-child(2) {
   animation-delay: 80ms;
 }
@@ -218,6 +259,9 @@
   }
 }
 
+@page {
+  margin: 12mm;
+}
 @media print {
   header,
   footer,

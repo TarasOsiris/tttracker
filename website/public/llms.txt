@@ -1,6 +1,6 @@
 # Ping Pong & Table Tennis Log (TT Tracker)
 
-> Free table tennis training journal for iPhone, iPad and Android. Log practice sessions in under 30 seconds, record matches game by game against saved opponents, and see progress with a 12-month training heatmap and win-rate stats. No account, works offline, available in 22 languages. Free to use; an optional one-time purchase, TT Tracker Pro, adds training insights (streaks, training load, session-type mix), head-to-head records, 6-month/1-year/all-time charts, streak and training-load widgets, CSV export and accent colors (price shown in each store). Coming soon: linking sessions to table tennis workouts from Apple Health (iPhone) and Health Connect (Android), with the workout's time and calories, and heart rate in Pro. This site also hosts a free table tennis serve encyclopedia, an equipment encyclopedia (blades, rubbers, pro player setups) and printable training plans.
+> Free table tennis training journal for iPhone, iPad and Android. Log practice sessions in under 30 seconds, record matches game by game against saved opponents, and see progress with a 12-month training heatmap and win-rate stats. No account, works offline, available in 22 languages. Free to use; an optional one-time purchase, TT Tracker Pro, adds training insights (streaks, training load, session-type mix), head-to-head records, 6-month/1-year/all-time charts, streak and training-load widgets, CSV export and accent colors (price shown in each store). Coming soon: linking sessions to table tennis workouts from Apple Health (iPhone) and Health Connect (Android), with the workout's time and calories, and heart rate in Pro. This site also hosts free table tennis tools (tournament generator, scoreboard, spin simulator, rating calculator), a serve encyclopedia, an equipment encyclopedia (blades, rubbers, pro player setups) and printable training plans.
 
 - App Store: https://apps.apple.com/app/id6758044383
 - Google Play: https://play.google.com/store/apps/details?id=xyz.tleskiv.tt
@@ -32,6 +32,21 @@ Specs come from each maker's published data with sources on every page; unknown 
 - [Pro match](https://ttapp.smashyapps.com/equipment/pro-match): choose your hand, grip, blade and rubber types and see the professionals with the closest setup
 - [Guides](https://ttapp.smashyapps.com/equipment/guides): carbon and fibres (ALC, ZLC), inner vs outer carbon, plies and woods, handles, rubber types, pips, sponge hardness scales, sponge thickness, speed glue and boosting
 - [Glossary](https://ttapp.smashyapps.com/equipment/glossary): equipment terms explained
+
+## Free tools (English only)
+
+They run in the browser, without an account. Names and results stay on the visitor's device.
+
+- [All tools](https://ttapp.smashyapps.com/tools)
+- [Tournament generator](https://ttapp.smashyapps.com/tools/tournament-generator): round robin, groups and knockout brackets for table tennis, with live tables and the ITTF tie-break order
+- [Online scoreboard](https://ttapp.smashyapps.com/tools/scoreboard): shows the server and receiver in singles and doubles, change of ends, deuce and games
+- [Spin simulator](https://ttapp.smashyapps.com/tools/spin-simulator): flight and bounce of a 40+ ball for a chosen speed, topspin, backspin and sidespin
+- [Rating calculator](https://ttapp.smashyapps.com/tools/rating-calculator): USATT rating points and the German TTR after a match or a tournament
+- [Printable score sheets](https://ttapp.smashyapps.com/tools/score-sheet): PDF sheets for singles, doubles, 21 points and team matches
+- [Table and room size](https://ttapp.smashyapps.com/tools/room-size): the table to scale in a room, with the space that federations recommend
+- [Racket weight calculator](https://ttapp.smashyapps.com/tools/racket-weight-calculator): estimate from the published blade weight and measured rubber weights
+- [Reaction test](https://ttapp.smashyapps.com/tools/reaction-test): forehand or backhand choice in milliseconds, compared with ball flight times
+- [WTT and table tennis calendar 2027](https://ttapp.smashyapps.com/calendar): main events with dates, places and sources, also as an [iCalendar file](https://ttapp.smashyapps.com/calendar/table-tennis.ics)
 
 ## Player profiles (English only)
 

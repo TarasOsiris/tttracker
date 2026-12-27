@@ -17,6 +17,7 @@ import {
 import { BladeInContext, schematicPlies } from "../components/ItemVisuals";
 import { PlyDiagram } from "../components/PlyDiagram";
 import { DASH, construction, fiberLabels, fiberPositionLabels, formatMm, formatWeight, handleLabels } from "../labels";
+import { More } from "~/tools/components/more";
 import { bladePayload } from "../store.server";
 import { breadcrumbs, equipmentMeta } from "../utils/seo";
 
@@ -148,6 +149,7 @@ export default function BladeDetail({ loaderData }: Route.ComponentProps) {
           {blade.plyOrder && <PlyDiagram plies={blade.plyOrder} />}
           {schematic && <PlyDiagram plies={schematic} schematicFrom={blade.layup ?? `${blade.plies} plies`} />}
           <BladeInContext thickness={blade.thicknessMm} weight={weightMid} weightLabel={formatWeight(blade.weightG)} distribution={distribution} />
+          {blade.weightG && <More to="/tools/racket-weight-calculator">Weight of a complete racket</More>}
           <RatingsBlock ratings={blade.manufacturerRatings} brand={brand} />
           <Notes notes={blade.notes} />
           <Sources sources={blade.sources} lastVerified={blade.lastVerified} />

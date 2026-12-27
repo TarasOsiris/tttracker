@@ -4,6 +4,8 @@ import type { PostLink } from "~/content/blog";
 import { ProCard, UnverifiedNote } from "~/equipment/components/ProCard";
 import type { ProCard as ProCardData } from "~/equipment/store.server";
 import { useI18n } from "~/i18n/use-i18n";
+import { ToolLinks } from "~/tools/components/tool-links";
+import { toolKeys } from "~/tools/tools";
 import { PostCard } from "./post-card";
 import { SectionHeading } from "./section-heading";
 
@@ -59,6 +61,10 @@ export function Discover({ pros, posts }: { pros: ProCardData[]; posts: PostLink
               </li>
             ))}
           </ul>
+        </div>
+        <div className="mt-14">
+          <RowTitle title={d.tools} to="/tools" link={d.allTools} badge={badge} />
+          <ToolLinks keys={toolKeys} className="mt-4" />
         </div>
         <div className="mt-14">
           <RowTitle title={d.news} to={blogHref} link={d.allNews} badge={posts.some((p) => p.lang !== locale) ? badge : undefined} />

@@ -31,6 +31,26 @@ const equipmentPages: [path: string, file: string][] = [
   ["equipment/glossary", "Glossary"],
 ];
 
+// Free tools: component name in tools/pages, and in tools/embed for the ones that other sites can show in a frame.
+const toolPages: [path: string, file: string][] = [
+  ["tools", "Hub"],
+  ["tools/tournament-generator", "Tournament"],
+  ["tools/scoreboard", "Scoreboard"],
+  ["tools/spin-simulator", "SpinSimulator"],
+  ["tools/rating-calculator", "RatingCalculator"],
+  ["tools/score-sheet", "ScoreSheet"],
+  ["tools/room-size", "RoomSize"],
+  ["tools/racket-weight-calculator", "RacketWeight"],
+  ["tools/reaction-test", "ReactionTest"],
+  ["calendar", "Calendar"],
+];
+const embedPages: [path: string, file: string][] = [
+  ["embed/spin-simulator", "SpinSimulator"],
+  ["embed/rating-calculator", "RatingCalculator"],
+  ["embed/room-size", "RoomSize"],
+  ["embed/racket-weight-calculator", "RacketWeight"],
+];
+
 // English lives at the root; every other locale gets a /{code} prefix with the same route modules.
 function localeRoutes(l: Locale) {
   const en = l === defaultLocale;
@@ -63,6 +83,13 @@ export default [
     equipmentPages.map(([path, file]) => route(path, `equipment/pages/${file}.tsx`)),
   ),
   route("equipment/img/:kind/:file", "equipment/pages/Illustration.ts"),
+  // Free tools and the calendar, English only.
+  layout(
+    "routes/tools-layout.tsx",
+    toolPages.map(([path, file]) => route(path, `tools/pages/${file}.tsx`)),
+  ),
+  ...embedPages.map(([path, file]) => route(path, `tools/embed/${file}.tsx`)),
+  route("calendar/table-tennis.ics", "tools/pages/CalendarFile.ts"),
   route("players", "routes/players.tsx"),
   route("players/head-to-head", "routes/head-to-head.tsx"),
   route("players/head-to-head/:pair", "routes/head-to-head-pair.tsx"),

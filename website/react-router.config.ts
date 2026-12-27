@@ -11,6 +11,8 @@ import { motions, serves } from "./app/serves/data";
 import { MIN_INDEXED, total } from "./app/players/pairs";
 import { allPairs } from "./app/players/pairs.server";
 import { profileIds, rankingSnapshot } from "./app/players/rankings";
+import { CALENDAR_FEED, calendarChecked } from "./app/tools/calendar";
+import { embedPath, tools } from "./app/tools/tools";
 
 const neutralPaths = [
   "/",
@@ -48,6 +50,8 @@ const illustrationPaths = [
   ...blades.map((b) => `/equipment/img/blades/${b.id}.svg`),
   ...rubbers.map((r) => `/equipment/img/rubbers/${r.id}.svg`),
 ];
+// The tools in a frame for other sites (noindex), and the calendar feed. Neither is in the sitemap.
+const toolFilePaths = [...tools.filter((t) => t.embed).map(embedPath), CALENDAR_FEED];
 // Pairings with few meetings have a page for the links that point at them, but it is noindex and not in the sitemap.
 const unindexedPairPaths = allPairs.filter((p) => total(p) < MIN_INDEXED).map((p) => `/players/head-to-head/${p.slug}`);
 /** A page and the languages it exists in; `lastmod` only where a real date is known (never the build date). */
@@ -62,10 +66,11 @@ const pages: Page[] = [
     path, locales: [defaultLocale], lastmod: () => rankingSnapshot.checked,
   })),
   ...comparisons.map((c) => ({ path: `/equipment/compare/${c.slug}`, locales: [defaultLocale], lastmod: () => c.updated })),
+  ...["/tools", ...tools.map((t) => t.path)].map((path) => ({ path, locales: [defaultLocale], lastmod: path === "/calendar" ? () => calendarChecked : undefined })),
   { path: "/changelog", locales: [defaultLocale], lastmod: () => releases[0].date },
 ];
 
-const paths = [...pages.flatMap((p) => p.locales.map((l) => localizePath(l, p.path))), ...unindexedPairPaths, ...illustrationPaths, "/404"];
+const paths = [...pages.flatMap((p) => p.locales.map((l) => localizePath(l, p.path))), ...unindexedPairPaths, ...illustrationPaths, ...toolFilePaths, "/404"];
 
 function sitemap() {
   const entries = pages.flatMap((p) =>

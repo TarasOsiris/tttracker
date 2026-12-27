@@ -4,6 +4,7 @@ import { Seo } from "../components/Seo";
 import { SpinWheel } from "../components/SpinWheel";
 import { Alert, AlertTitle, AlertDescription } from "~/components/ui/alert";
 import { Info } from "lucide-react";
+import { RelatedTools } from "~/tools/components/tool-links";
 import { absoluteUrl, breadcrumbList } from "../utils/seo";
 
 export default function SpinEncyclopedia() {
@@ -69,6 +70,8 @@ export default function SpinEncyclopedia() {
           </div>
         ))}
       </div>
+
+      <RelatedTools keys={["spin", "reaction", "scoreboard"]} />
     </div>
   );
 }

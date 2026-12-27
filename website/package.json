@@ -8,6 +8,7 @@
     "build": "node scripts/fetch-app-store-reviews.mjs && react-router build",
     "typecheck": "react-router typegen && tsc",
     "lint": "eslint .",
+    "test": "esbuild app/tools/engine/engine.test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/engine.test.mjs && node --test-reporter=dot node_modules/.cache/engine.test.mjs",
     "preview": "serve build/client"
   },
   "dependencies": {
