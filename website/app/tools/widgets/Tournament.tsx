@@ -2,7 +2,7 @@ import { ListOrdered, Pencil, Printer, Shuffle, Swords, Trash2, Trophy } from "l
 import { memo, useMemo, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "~/components/ui/dialog";
 import { cn, shuffle } from "~/lib/utils";
-import { LiveTool, useSaved, type ToolProps } from "../components/live-tool";
+import { LiveTool, useSaved, type OpenOwn, type ToolProps } from "../components/live-tool";
 import { ShareBar, SharedNotice } from "../components/share-bar";
 import { Field, inputClass, pillButton, primaryButton, Segmented, Stepper, TextField, Toggle } from "../components/ui";
 import {
@@ -38,10 +38,16 @@ function SetupForm({ value, onSubmit, onCancel }: { value: T | null; onSubmit: (
   const [t, setT] = useState<T>(value ?? defaultTournament);
   const [names, setNames] = useState((value?.players ?? []).join("\n"));
   const [confirm, setConfirm] = useState(false);
-  const players = parsePlayers(names).slice(0, MAX_PLAYERS);
-  const draft = normalize({ ...t, players });
+  const [groupsSet, setGroupsSet] = useState(value?.format === "groups");
+  const listed = parsePlayers(names);
+  const players = listed.slice(0, MAX_PLAYERS);
   const options = groupOptions(players.length);
+  // Groups of about four players, until the visitor sets the number.
+  const fours = options.filter((n) => n <= Math.max(2, Math.round(players.length / 4))).at(-1) ?? t.groups;
+  const draft = normalize({ ...t, players, groups: groupsSet ? t.groups : fours });
   const enough = players.length >= MIN_PLAYERS;
+  // Without names no groups are possible yet, but the choice of the visitor counts.
+  const format = enough ? draft.format : t.format;
   const twice = players.filter((p, i) => players.indexOf(p) !== i);
   const p = enough ? plan({ ...draft, results: {} }) : null;
   const lost = value && Object.keys(value.results).length > 0 && !keepsResults(value, draft);
@@ -79,24 +85,25 @@ function SetupForm({ value, onSubmit, onCancel }: { value: T | null; onSubmit: (
           <TextField label="Name of the tournament (optional)" value={t.name} maxLength={60} onChange={(name) => set({ name })} placeholder="Club night" />
           <div>
             <Segmented<Format>
-              label="Format" value={draft.format} onChange={(format) => set({ format })}
+              label="Format" value={format} onChange={(format) => set({ format })}
               options={(["round-robin", "groups", "knockout"] as const).map((f) => ({ value: f, label: formatName[f], disabled: f === "groups" && enough && !options.length }))}
             />
-            <p className="mt-2 text-xs text-muted-foreground">{formatHint[draft.format]}{!options.length && enough ? " Groups need at least 6 players." : ""}</p>
+            <p className="mt-2 text-xs text-muted-foreground">{formatHint[format]}{!options.length && enough ? " Groups need at least 6 players." : ""}</p>
           </div>
           {draft.format === "groups" && options.length > 0 && (
             <div className="flex flex-wrap gap-x-8 gap-y-4">
-              <Stepper label="Groups" value={draft.groups} min={2} max={options.at(-1)!} onChange={(groups) => set({ groups, advance: Math.min(t.advance, maxAdvance(players.length, groups)) })} />
+              <Stepper label="Groups" value={draft.groups} min={2} max={options.at(-1)!} onChange={(groups) => { setGroupsSet(true); set({ groups, advance: Math.min(t.advance, maxAdvance(players.length, groups)) }); }} />
               <Stepper label="Go on from each group" value={draft.advance} min={1} max={maxAdvance(players.length, draft.groups)} onChange={(advance) => set({ advance })} />
             </div>
           )}
           <Segmented label="Games in a match" value={t.bestOf} options={BEST_OF.map((n) => ({ value: n, label: n === 1 ? "1 game" : `Best of ${n}` }))} onChange={(bestOf) => set({ bestOf })} />
           <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
             <Stepper label="Tables" value={t.tables} min={1} max={32} onChange={(tables) => set({ tables })} />
-            {draft.format !== "round-robin" && <Toggle label="Match for third place" checked={t.thirdPlace} onChange={(thirdPlace) => set({ thirdPlace })} />}
+            {format !== "round-robin" && <Toggle label="Match for third place" checked={t.thirdPlace} onChange={(thirdPlace) => set({ thirdPlace })} />}
           </div>
         </div>
       </div>
+      {listed.length > MAX_PLAYERS && <p role="status" className="mt-4 text-sm text-destructive">The maximum is {MAX_PLAYERS} players. {plural(listed.length - MAX_PLAYERS, "name")} at the end of the list will not play.</p>}
       {twice.length > 0 && <p className="mt-4 text-sm text-destructive">The name “{twice[0]}” is in the list more than once. Add a letter, so that you can tell the players apart.</p>}
       {confirm && <p role="alert" className="mt-4 rounded-2xl bg-destructive/10 p-4 text-sm"><strong>This change deletes {plural(Object.keys(value!.results).length, "result")}.</strong> The new schedule has different matches. Press the button again to continue.</p>}
       <div className="mt-6 flex flex-wrap items-center gap-3 border-t pt-5">
@@ -251,7 +258,7 @@ function ResultDialog({ t, match, onSave, onClose }: { t: T; match: Match; onSav
               <div className="grid gap-2">
                 {Array.from({ length: need }, (_, lost): [number, number] => (side === 0 ? [need, lost] : [lost, need])).map((l) => {
                   const active = current && current.walkover === undefined && current.games[0] === l[0] && current.games[1] === l[1];
-                  return <button key={l.join()} type="button" aria-pressed={!!active} onClick={() => onSave({ games: l })} className={cn(active ? primaryButton : pillButton, "w-full text-base tabular-nums")}>{l[0]}–{l[1]}</button>;
+                  return <button key={l.join()} type="button" aria-pressed={!!active} onClick={() => (active ? onClose() : onSave({ games: l }))} className={cn(active ? primaryButton : pillButton, "w-full text-base tabular-nums")}>{l[0]}–{l[1]}</button>;
                 })}
               </div>
             </div>
@@ -311,8 +318,9 @@ function withResult(t: T, id: string, result: Result | null): T {
   const before = plan(t);
   if (result) results[id] = result;
   else delete results[id];
-  // A new group result makes a new table, so a draw by lot before it does not count.
-  const next = { ...t, results, lots: id.startsWith("g") ? [] : t.lots };
+  // A new result makes a new table of its group, so a draw by lot in that group does not count.
+  const group = before.groups.find((g) => g.rounds.some((r) => r.matches.some((m) => m.id === id)));
+  const next = { ...t, results, lots: t.lots.filter((x) => !group?.members.includes(x)) };
   for (let again = true; again; ) {
     again = false;
     const sides = new Map(plan(next).bracket.flatMap((r) => r.matches).map((m) => [m.id, m.sides.join()]));
@@ -349,7 +357,7 @@ const draw = (t: T, p: Plan): Draw => (c) => {
   });
 };
 
-function Running({ t, onChange, onEdit, onReset }: { t: T; onChange: (t: T) => void; onEdit: () => void; onReset: () => void }) {
+function Running({ t, onChange, onEdit, onReset, closeShared }: { t: T; onChange: (t: T) => void; onEdit: () => void; onReset: () => void; /** Leaves somebody's shared tournament without a change of the visitor's own one. */ closeShared: OpenOwn }) {
   const [open, setOpen] = useState<Match | null>(null);
   const [asking, setAsking] = useState(false);
   const p = useMemo(() => plan(t), [t]);
@@ -366,7 +374,7 @@ function Running({ t, onChange, onEdit, onReset }: { t: T; onChange: (t: T) => v
         </div>
         <div className="no-print flex flex-wrap gap-2">
           <button type="button" className={pillButton} onClick={onEdit}><Pencil /> Edit</button>
-          <button type="button" className={pillButton} onClick={() => setAsking(true)}><Trash2 /> New</button>
+          <button type="button" className={pillButton} onClick={closeShared ?? (() => setAsking(true))}><Trash2 /> New</button>
         </div>
       </div>
       {asking && (
@@ -427,19 +435,15 @@ function Running({ t, onChange, onEdit, onReset }: { t: T; onChange: (t: T) => v
 }
 
 function App({ start, openOwn }: ToolProps<T | null>) {
-  const [t, setTournament] = useState(start);
+  const [t, setT] = useState(start);
   const [editing, setEditing] = useState(false);
-  const [changed, setChanged] = useState(false);
-  const setT = (next: T | null) => {
-    setTournament(next);
-    setChanged(true);
-  };
-  useSaved(tool.key, t ? pack(t) : null, changed);
+  const changed = useSaved(tool.key, t ? pack(t) : null);
+  const closeShared = changed ? null : openOwn;
   return (
     <>
       {!changed && <SharedNotice openOwn={openOwn}>You see a shared tournament. If you change it, only your own copy changes.</SharedNotice>}
       {t && !editing
-        ? <Running t={t} onChange={setT} onEdit={() => setEditing(true)} onReset={() => setT(null)} />
+        ? <Running t={t} onChange={setT} onEdit={() => setEditing(true)} onReset={() => setT(null)} closeShared={closeShared} />
         : <SetupForm value={t} onSubmit={(next) => { if (!t) trackTool(tool.key, `create_${next.format}`); setT(next); setEditing(false); }} onCancel={t ? () => setEditing(false) : undefined} />}
     </>
   );

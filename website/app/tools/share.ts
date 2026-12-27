@@ -25,8 +25,6 @@ export function readHash(hash: string): unknown {
 /** Set by the inline script in root.tsx, which takes the state out of the address before analytics can read it. */
 declare global {
   interface Window {
-    /** Moves the state of a shared link out of the address. False when the address has none. */
-    __takeToolLink?: () => boolean;
     /** The states by the key in `history.state.usr.toolLink`, for browsers without session storage. */
     __toolLinks?: Record<string, string>;
   }

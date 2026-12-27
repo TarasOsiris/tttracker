@@ -35,8 +35,9 @@ const embedThemeScript = `document.documentElement.classList.toggle("dark",/[?&]
 // A shared tool link holds the state after "#", with names that a visitor typed. This runs before analytics, which
 // reads the address: it takes the state out of the address and keeps it in the tab. The history entry gets only the key,
 // in "usr", the part that React Router keeps. An entry without "key" loses its state in the ScrollRestoration script.
-// See app/tools/components/live-tool.tsx.
-const toolStateScript = `(window.__takeToolLink=function(){var h=location.hash;if(h.indexOf("#${STATE_MARK}")!==0)return false;var r=Date.now().toString(36)+Math.random().toString(36).slice(2),k="shared:"+r;(window.__toolLinks=window.__toolLinks||{})[k]=h;try{sessionStorage.setItem(k,h)}catch(e){}var s=history.state||{};history.replaceState(Object.assign({key:r},s,{usr:Object.assign({},s.usr,{toolLink:k})}),"",location.pathname+location.search);return true})()`;
+// A link pasted into an open page fires "popstate". This listener is the first one, so analytics and the router get the
+// clean address. See app/tools/components/live-tool.tsx.
+const toolStateScript = `(function(){function take(){var h=location.hash;if(h.indexOf("#${STATE_MARK}")!==0)return;var r=Date.now().toString(36)+Math.random().toString(36).slice(2),k="shared:"+r;(window.__toolLinks=window.__toolLinks||{})[k]=h;try{sessionStorage.setItem(k,h)}catch(e){}var s=history.state||{};history.replaceState(Object.assign({key:r},s,{usr:Object.assign({},s.usr,{toolLink:k})}),"",location.pathname+location.search)}take();addEventListener("popstate",take)})()`;
 
 const ICON_VERSION = 3;
 

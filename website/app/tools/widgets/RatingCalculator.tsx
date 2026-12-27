@@ -59,12 +59,11 @@ function calculate(state: State, own: number, matches: RatedMatch[]): Outcome {
 
 function Calculator({ start, openOwn }: ToolProps<State>) {
   const [state, setState] = useState(start);
-  const changed = state !== start;
   const { system, own, matches } = state;
   const ownOk = valid(own);
   const rated = matches.filter((m): m is Entry & { opponent: number } => valid(m.opponent));
   const outcome = ownOk && rated.length ? calculate(state, own, rated) : null;
-  useSaved(tool.key, outcome ? pack({ ...state, matches: rated }) : null, changed && outcome !== null);
+  const changed = useSaved(tool.key, outcome ? pack({ ...state, matches: rated }) : undefined);
 
   const patch = (id: number, p: Partial<Entry>) => setState((s) => ({ ...s, matches: s.matches.map((m) => (m.id === id ? { ...m, ...p } : m)) }));
   const add = () => setState((s) => ({ ...s, matches: [...s.matches, { id: Math.max(-1, ...s.matches.map((m) => m.id)) + 1, opponent: null, won: true }] }));

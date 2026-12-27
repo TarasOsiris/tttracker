@@ -171,8 +171,7 @@ function Simulator({ initial, openOwn }: { initial: ShotSettings; openOwn: OpenO
   const [playing, setPlaying] = useState(0);
   const deferred = useDeferredValue(settings);
   const solved = useMemo(() => solve(deferred), [deferred]);
-  const changed = settings !== initial;
-  useSaved(tool.key, packShot(settings), changed);
+  const changed = useSaved(tool.key, packShot(settings));
 
   const set = (patch: Partial<ShotSettings>) => {
     setPlaying(0);

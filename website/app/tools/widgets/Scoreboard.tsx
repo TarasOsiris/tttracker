@@ -304,7 +304,7 @@ function Board({ match, onChange, onNew, onRematch }: { match: Match; onChange: 
                       <button type="button" onClick={next} className="h-12 cursor-pointer rounded-full bg-[#16325c] px-6 font-semibold text-white hover:bg-[#214680]">Start game {s.game + 1}</button>
                       {!clock && <button type="button" onClick={() => setClock({ label: "Break", until: Date.now() + 60_000 })} className="h-12 cursor-pointer rounded-full border border-[#c4c6d0] px-4 font-semibold hover:bg-[#edeef4]">1 min break</button>}
                     </>
-                  ) : <button type="button" onClick={onRematch} className="h-12 cursor-pointer rounded-full bg-[#16325c] px-6 font-semibold text-white hover:bg-[#214680]">Play again</button>}
+                  ) : <button type="button" onClick={() => { setClock(null); setAskServer(false); setMessage(""); onRematch(); }} className="h-12 cursor-pointer rounded-full bg-[#16325c] px-6 font-semibold text-white hover:bg-[#214680]">Play again</button>}
                   <button type="button" onClick={back} className="h-12 cursor-pointer rounded-full px-4 font-semibold text-[#44474e] hover:bg-[#edeef4]">Undo</button>
                 </div>
               </div>
@@ -371,12 +371,10 @@ const defaults: Setup = { names: [[""], [""]], bestOf: 5, target: 11, firstServe
 function App({ start, openOwn }: ToolProps<Match | null>) {
   const [match, setMatch] = useState(start);
   const [last, setLast] = useState<Setup>(start?.setup ?? defaults);
-  const [changed, setChanged] = useState(false);
-  useSaved(tool.key, match ? packLog(match.setup, match.log) : null, changed);
+  const changed = useSaved(tool.key, match ? packLog(match.setup, match.log) : null);
   const change = (m: Match | null) => {
     setMatch(m);
     if (m) setLast(m.setup);
-    setChanged(true);
   };
   const begin = (setup: Setup) => {
     trackTool(tool.key, setup.names[0].length === 2 ? "start_doubles" : "start_singles");
@@ -386,7 +384,7 @@ function App({ start, openOwn }: ToolProps<Match | null>) {
     <>
       {!changed && <SharedNotice openOwn={openOwn}>You see a shared match.</SharedNotice>}
       {match
-        ? <Board key={JSON.stringify(match.setup)} match={match} onChange={(log) => change({ ...match, log })} onNew={() => change(null)} onRematch={() => begin({ ...match.setup, firstServer: other(match.setup.firstServer) })} />
+        ? <Board match={match} onChange={(log) => change({ ...match, log })} onNew={openOwn && !changed ? openOwn : () => change(null)} onRematch={() => begin({ ...match.setup, firstServer: other(match.setup.firstServer) })} />
         : <SetupForm initial={last} onStart={begin} />}
     </>
   );

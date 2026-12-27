@@ -4,7 +4,7 @@ import { cn } from "~/lib/utils";
 import { LiveTool, useSaved, type OpenOwn } from "../components/live-tool";
 import { EmbedContext, ShareBar, SharedNotice } from "../components/share-bar";
 import { Field, inputClass, NumberField } from "../components/ui";
-import { type BladeOption, type Part, type Racket, racketRange, rubberSamples } from "../engine/weight";
+import { type BladeOption, MAX_GRAMS, type Part, type Racket, racketRange, rubberSamples, validGrams } from "../engine/weight";
 import { cardFont, type Draw, fitText } from "../share";
 import { toolByKey } from "../tools";
 
@@ -20,7 +20,7 @@ const unpackWith = (blades: BladeOption[]) => (value: unknown): Racket | null =>
   const parts = slots.map((slot, i): Part | null => {
     const v = value[i + 1];
     if (typeof v === "string") return (slot === "blade" ? blades : rubberSamples).some((x) => x.id === v) ? { id: v, grams: null } : null;
-    return v === null || (typeof v === "number" && v > 0 && v < 300) ? { id: null, grams: v } : null;
+    return v === null || (typeof v === "number" && validGrams(v)) ? { id: null, grams: v } : null;
   });
   return parts.every((p) => p !== null) ? { blade: parts[0]!, forehand: parts[1]!, backhand: parts[2]! } : null;
 };
@@ -49,7 +49,7 @@ function PartField({ slot, part, blades, onChange }: { slot: Slot; part: Part; b
             </select>
           )}
         </Field>
-        {part.id === null && <NumberField label={slot === "blade" ? "Weight" : "Cut weight"} unit="g" min={1} max={299} value={part.grams} onChange={(grams) => onChange({ id: null, grams })} />}
+        {part.id === null && <NumberField label={slot === "blade" ? "Weight" : "Cut weight"} unit="g" min={1} max={MAX_GRAMS} value={part.grams} onChange={(grams) => onChange({ id: null, grams })} />}
       </div>
     </fieldset>
   );
@@ -58,9 +58,8 @@ function PartField({ slot, part, blades, onChange }: { slot: Slot; part: Part; b
 function Calculator({ start, openOwn, blades }: { start: Racket; openOwn: OpenOwn; blades: BladeOption[] }) {
   const [racket, setRacket] = useState(start);
   const embedded = useContext(EmbedContext);
-  const changed = racket !== start;
-  useSaved(tool.key, pack(racket), changed);
   const parts = racketRange(racket, blades);
+  const changed = useSaved(tool.key, parts ? pack(racket) : undefined);
   const low = parts?.reduce((n, p) => n + p.low, 0) ?? 0;
   const high = parts?.reduce((n, p) => n + p.high, 0) ?? 0;
   const middle = (low + high) / 2;
@@ -125,7 +124,7 @@ function Calculator({ start, openOwn, blades }: { start: Racket; openOwn: OpenOw
               {blade && <p className="mt-6 text-sm"><Link to={`/equipment/blades/${blade.id}`} {...(embedded && { reloadDocument: true, target: "_blank", rel: "noopener" })} className="font-semibold text-primary hover:underline">See the {blade.name}</Link></p>}
             </>
           ) : (
-            <p className="py-10 text-center text-muted-foreground">Enter the weight of each part.</p>
+            <p className="py-10 text-center text-muted-foreground">Enter the weight of each part, from 1 to {MAX_GRAMS} g.</p>
           )}
         </div>
       </div>

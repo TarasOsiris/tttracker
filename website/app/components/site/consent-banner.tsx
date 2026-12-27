@@ -85,7 +85,7 @@ export function ConsentBanner() {
       role="region"
       aria-label={t.consent.label}
       tabIndex={-1}
-      className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border bg-card p-4 shadow-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:inset-x-auto sm:start-4 sm:bottom-4 sm:max-w-md sm:p-5"
+      className="no-print fixed inset-x-3 bottom-3 z-50 rounded-2xl border bg-card p-4 shadow-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:inset-x-auto sm:start-4 sm:bottom-4 sm:max-w-md sm:p-5"
     >
       <p className="text-sm leading-relaxed">
         {t.consent.text}{" "}

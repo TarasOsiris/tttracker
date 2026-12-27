@@ -39,8 +39,7 @@ function Test({ start, openOwn }: ToolProps<State>) {
   const shown = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const frame = useRef(0);
-  const changed = saved !== first;
-  useSaved(tool.key, pack(saved), changed);
+  const changed = useSaved(tool.key, pack(saved));
   const running = phase.at !== "idle";
   const result = saved.result?.mode === mode ? saved.result : null;
 

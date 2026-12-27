@@ -85,10 +85,9 @@ function EmbedDialog({ tool, state, onClose }: { tool: Tool; state: unknown; onC
   const [dark, setDark] = useState(false);
   const [copied, flash] = useFlash();
   const src = `${SITE_URL}${embedPath(tool)}${dark ? "?theme=dark" : ""}${stateHash(state)}`;
-  const id = `tt-${slugOf(tool)}`;
   // Without the script (some editors remove it) the frame keeps its first height and scrolls.
-  const script = `<script>addEventListener("message",function(e){var f=document.getElementById("${id}");if(f&&e.source===f.contentWindow&&e.data.ttHeight)f.height=e.data.ttHeight})</script>`;
-  const code = `<iframe id="${id}" src="${src}" title="${tool.name}" width="100%" height="${tool.embed!.height}" style="border:0;border-radius:16px" loading="lazy" allow="clipboard-write"></iframe>\n${script}\n<p><a href="${SITE_URL}${tool.path}">${tool.name}</a> by TT Tracker</p>`;
+  const script = `<script>addEventListener("message",function(e){if(e.data.ttHeight)document.querySelectorAll(".tt-embed").forEach(function(f){if(f.contentWindow===e.source)f.height=e.data.ttHeight})})</script>`;
+  const code = `<iframe class="tt-embed" src="${src}" title="${tool.name}" width="100%" height="${tool.embed!.height}" style="border:0;border-radius:16px" loading="lazy" allow="clipboard-write"></iframe>\n${script}\n<p><a href="${SITE_URL}${tool.path}">${tool.name}</a> by TT Tracker</p>`;
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="rounded-3xl">

@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router";
 import { useMounted } from "~/serves/hooks/useMounted";
 import { readHash } from "../share";
 
@@ -38,13 +39,20 @@ export function readSaved<T>(tool: string, unpack: (value: unknown) => T | null)
   }
 }
 
-/** Keeps the state of a tool in this browser. `null` forgets it. */
-export function useSaved(tool: string, packed: unknown, enabled = true) {
+/**
+ * Keeps the state of a tool in this browser, from the first real change on. So a shared state does not replace the
+ * visitor's own state until they change something. `null` forgets the state, and `undefined` (input that is not valid
+ * now) writes nothing. Returns true after the first change.
+ */
+export function useSaved(tool: string, packed: unknown): boolean {
   const text = packed === null ? null : JSON.stringify(packed);
+  const [first] = useState(text);
+  const [changed, setChanged] = useState(false);
+  if (!changed && text !== undefined && text !== first) setChanged(true);
   const [link] = useState(currentLink);
   const pending = useRef<(() => void) | null>(null);
   useEffect(() => {
-    if (!enabled) return;
+    if (!changed || text === undefined) return;
     const write = () => {
       pending.current = null;
       try {
@@ -59,7 +67,7 @@ export function useSaved(tool: string, packed: unknown, enabled = true) {
     pending.current = write;
     const timer = setTimeout(write, 200);
     return () => clearTimeout(timer);
-  }, [tool, text, enabled, link]);
+  }, [tool, text, changed, link]);
   // The last change also counts when the visitor leaves at once.
   useEffect(() => {
     const flush = () => pending.current?.();
@@ -69,6 +77,7 @@ export function useSaved(tool: string, packed: unknown, enabled = true) {
       flush();
     };
   }, []);
+  return changed;
 }
 
 /** Opens the visitor's own state. It is null when the state on the page is already their own, not one from a shared link. */
@@ -87,24 +96,16 @@ export function LiveTool<T>({ tool, initial, unpack, children }: {
   children: (state: T, openOwn: OpenOwn) => React.ReactNode;
 }) {
   const mounted = useMounted();
-  const [version, setVersion] = useState(0);
-  const [own, setOwn] = useState(false);
-
-  // A link pasted into the address bar of an open page changes only the hash, without a new page load.
-  useEffect(() => {
-    const onHash = () => {
-      if (!window.__takeToolLink?.()) return;
-      setOwn(false);
-      setVersion((v) => v + 1);
-    };
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, []);
+  // The location changes with each history entry: a pasted link, "Back", or a click on the same tool in the menu.
+  useLocation();
+  const link = mounted ? currentLink() : null;
+  /** The link that the visitor closed with "Open my own". */
+  const [closed, setClosed] = useState<string | null>(null);
 
   if (!mounted) return <Fragment key="static">{children(initial, null)}</Fragment>;
   return (
-    <Loader key={`${version}-${own}`} openOwn={() => { forgetShared(currentLink()); setOwn(true); }} load={() => {
-      const hash = own ? null : readShared();
+    <Loader key={`${link}-${closed}`} openOwn={() => { forgetShared(link); setClosed(link); }} load={() => {
+      const hash = readShared();
       const fromLink = hash ? unpack(readHash(hash)) : null;
       return fromLink ? { state: fromLink, shared: true } : { state: readSaved(tool, unpack) ?? initial, shared: false };
     }}>
@@ -113,7 +114,7 @@ export function LiveTool<T>({ tool, initial, unpack, children }: {
   );
 }
 
-/** Loads one time, so that the tools can compare their state with the loaded object to see a change. */
+/** Loads one time: the tool owns the state after that. */
 function Loader<T>({ load, openOwn, children }: { load: () => { state: T; shared: boolean }; openOwn: () => void; children: (state: T, openOwn: OpenOwn) => React.ReactNode }) {
   const [loaded] = useState(load);
   return children(loaded.state, loaded.shared ? openOwn : null);

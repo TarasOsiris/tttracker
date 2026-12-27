@@ -11,7 +11,7 @@ import {
   defaultTournament, estimateMinutes, isValidGame, isValidResult, knockout, normalize, pack, parsePlayers, plan, qualifierOrder, roundRobin, seedOrder, snakeGroups,
   standings, type Match, type Result, type Tournament, unpack, winnerOf,
 } from "./tournament";
-import { cutWeight, rubberSamples } from "./weight";
+import { cutWeight, racketRange, rubberSamples } from "./weight";
 
 const names = (n: number) => Array.from({ length: n }, (_, i) => `P${i + 1}`);
 const match = (a: number, b: number, games: [number, number], points?: [number, number][]): Match => ({ id: `${a}-${b}`, sides: [a, b], result: { games, points } });
@@ -351,4 +351,17 @@ test("reaction test: the fixed ball times are those of the simulator", () => {
 
 test("spin simulator: each example shot except the ball without spin lands on the table", () => {
   for (const p of presets) assert.equal(solve(p.shot).possible, p.id !== "float", p.id);
+});
+
+test("flight: a ball that passes outside the net post does not hit the net", () => {
+  const shot: Shot = { speed: 15, angle: 0, aim: 20, topspin: 0, sidespin: 0, height: 0.5, distance: 2, serve: false };
+  assert.notEqual(simulate(shot).outcome, "net");
+  assert.equal(simulate(shot).netClearance, null);
+  assert.equal(simulate({ ...shot, aim: 0 }).outcome, "net");
+});
+
+test("racket: a weight outside the limits gives no result", () => {
+  const racket = (grams: number | null) => racketRange({ blade: { id: null, grams: 86 }, forehand: { id: null, grams }, backhand: { id: null, grams: 48 } }, []);
+  for (const grams of [null, -50, 0, 300]) assert.equal(racket(grams), null);
+  assert.equal(racket(48)?.reduce((n, p) => n + p.low, 0), 184);
 });

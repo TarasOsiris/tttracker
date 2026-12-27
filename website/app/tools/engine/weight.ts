@@ -43,16 +43,21 @@ export type Racket = { blade: Part; forehand: Part; backhand: Part };
 
 export const SPREAD = 3;
 
-/** Grams of each part, low and high. A rubber sample gets ± `SPREAD` grams, because sheets of one rubber differ. */
+/** The heaviest part that the calculator accepts, g. */
+export const MAX_GRAMS = 299;
+export const validGrams = (g: number) => g >= 1 && g <= MAX_GRAMS;
+
+/** Grams of each part, low and high. A rubber sample gets ± `SPREAD` grams, because sheets of one rubber differ. Null while a
+ * weight is missing or outside the limits. */
 export function racketRange(r: Racket, blades: BladeOption[]): { part: "blade" | "forehand" | "backhand" | "glue"; low: number; high: number }[] | null {
-  const blade = r.blade.id ? blades.find((b) => b.id === r.blade.id) : r.blade.grams ? { min: r.blade.grams, max: r.blade.grams } : undefined;
+  const blade = r.blade.id ? blades.find((b) => b.id === r.blade.id) : r.blade.grams !== null && validGrams(r.blade.grams) ? { min: r.blade.grams, max: r.blade.grams } : undefined;
   const rubber = ({ id, grams }: Part): [number, number] | null => {
     const sample = id && rubberSamples.find((s) => s.id === id);
     if (sample) {
       const w = cutWeight(sample);
       return [w - SPREAD, w + SPREAD];
     }
-    return grams === null ? null : [grams, grams];
+    return grams === null || !validGrams(grams) ? null : [grams, grams];
   };
   const [f, b] = [rubber(r.forehand), rubber(r.backhand)];
   if (!blade || !f || !b) return null;

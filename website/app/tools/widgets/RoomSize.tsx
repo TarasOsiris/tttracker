@@ -14,7 +14,8 @@ type Unit = "ft" | "m";
 type State = { unit: Unit; /** As typed, in the unit. */ values: [number | null, number | null, number | null] };
 
 const initial: State = { unit: "ft", values: [24, 14, 8] };
-const LIMIT = { ft: 200, m: 60 };
+/** The same length in both units. */
+const LIMIT = { ft: 200, m: 60.96 };
 const pack = (s: State) => [1, s.unit, ...s.values];
 function unpack(value: unknown): State | null {
   if (!Array.isArray(value) || value[0] !== 1 || (value[1] !== "ft" && value[1] !== "m")) return null;
@@ -111,10 +112,9 @@ const draw = (f: Fit, unit: Unit, line: string): Draw => (c) => {
 
 function Calculator({ start, openOwn }: ToolProps<State>) {
   const [state, setState] = useState(start);
-  const changed = state !== start;
   const room = toRoom(state);
   const f = room && fit(room);
-  useSaved(tool.key, room ? pack(state) : null, changed && room !== null);
+  const changed = useSaved(tool.key, room ? pack(state) : undefined);
   const { unit, values } = state;
   const setValue = (i: number) => (v: number | null) => setState((s) => ({ ...s, values: s.values.map((x, j) => (i === j ? v : x)) as State["values"] }));
   const setUnit = (next: Unit) => setState((s) => (s.unit === next ? s : { unit: next, values: s.values.map((v) => (v === null ? null : convert(v, next))) as State["values"] }));
@@ -154,7 +154,7 @@ function Calculator({ start, openOwn }: ToolProps<State>) {
               </dl>
             </>
           ) : (
-            <p className="rounded-3xl border border-dashed p-10 text-center text-muted-foreground">Enter the length, the width and the height of the room.</p>
+            <p className="rounded-3xl border border-dashed p-10 text-center text-muted-foreground">Enter the length, the width and the height of the room, up to {LIMIT[unit]} {unit}.</p>
           )}
         </div>
       </div>

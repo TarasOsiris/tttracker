@@ -133,8 +133,7 @@ function Paper({ s }: { s: Sheet }) {
 
 function Generator({ start, openOwn }: ToolProps<Sheet>) {
   const [s, setS] = useState(start);
-  const changed = s !== start;
-  useSaved(tool.key, pack(s), changed);
+  const changed = useSaved(tool.key, pack(s));
   const set = (patch: Partial<Sheet>) => setS((x) => ({ ...x, ...patch }));
   const team = s.kind === "team";
   return (

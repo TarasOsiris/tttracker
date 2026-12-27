@@ -3,7 +3,7 @@
 
 export type Vec = [number, number, number];
 
-export const TABLE = { length: 2.74, width: 1.525, height: 0.76, net: 0.1525 };
+export const TABLE = { length: 2.74, width: 1.525, height: 0.76, net: 0.1525, /** From the centre line to the end of the net, outside the side line. */ netSide: 0.915 };
 export const BALL = { radius: 0.02, mass: 0.0027 };
 const G = 9.81;
 const AIR = 1.2;
@@ -68,7 +68,7 @@ export type Flight = {
   path: Sample[];
   bounces: Bounce[];
   outcome: Outcome;
-  /** Height of the bottom of the ball over the net when it crosses, m. */
+  /** Height of the bottom of the ball over the net when it crosses, m. Null when it does not cross the net. */
   netClearance: number | null;
   /** Highest point after the start, m above the playing surface. */
   apex: number;
@@ -110,7 +110,8 @@ export function simulate(shot: Shot, dt = 0.001, untilLanding = false): Flight {
     const q: Vec = [p[0] + vm[0] * dt, p[1] + vm[1] * dt, p[2] + vm[2] * dt];
     v = [v[0] + a2[0] * dt, v[1] + a2[1] * dt, v[2] + a2[2] * dt];
 
-    if (p[0] < HALF && q[0] >= HALF && netClearance === null) {
+    // A ball that goes around the net does not touch it.
+    if (p[0] < HALF && q[0] >= HALF && Math.abs(q[1]) <= TABLE.netSide + BALL.radius) {
       netClearance = q[2] - BALL.radius - TABLE.net;
       if (netClearance < 0 && q[2] > -BALL.radius) {
         outcome ??= "net";
