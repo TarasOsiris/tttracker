@@ -78,6 +78,87 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "china-table-tennis-2026-year-in-review-mens-singles-drought-dakar-youth-olympics-la28",
+    topic: "news",
+    title: "China Table Tennis 2026 Review: Men's Singles Drought and LA28 Worries",
+    seoTitle: "China Table Tennis 2026 Review: Wang Chuqin, Sun Yingsha, LA28 Outlook",
+    description:
+      "China won the 2026 team worlds and Asian Games, yet took one men's WTT singles title in 11 events and no Dakar Youth Olympics medal. A year-end review.",
+    published: "2026-12-28",
+    readMinutes: 5,
+    keywords: [
+      "China table tennis 2026 review",
+      "Wang Chuqin 2026",
+      "Sun Yingsha three World Cup titles",
+      "table tennis LA28 Olympics",
+      "Swaythling Cup 2026 London",
+      "Dakar Youth Olympics table tennis",
+      "table tennis news",
+    ],
+    hero: {
+      src: "/blog/wang-manyu-forehand-2016.webp",
+      width: 1200,
+      height: 675,
+      alt: "Wang Manyu in a yellow and green shirt with her racket ready and the ball in the air",
+      caption: "Wang Manyu at the 2016 Chinese national championships. Archive photo, not from 2026.",
+      credit: "XIAOYU TANG, CC BY-SA 2.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Wang_Manyu_ACTTC2016_12.jpeg",
+    },
+    intro:
+      "China won both team titles in London, swept the Asian Games and took the Mixed Team World Cup 8-1. Yet in 11 top-tier WTT events, Wang Chuqin won the only men's singles title, and China left the Dakar Youth Olympics without a table tennis medal. That is the picture in Xinhua's year-end review, published on 24 December.",
+    takeaways: [
+      "**Team worlds, London:** China's women won a seventh straight Corbillon Cup, the men a 12th straight Swaythling Cup, per Xinhua.",
+      "**World Cup:** Sun Yingsha beat Wang Manyu 4-1 for a third straight title, and Wang Chuqin beat Sora Matsushima in seven games.",
+      "**Weak spot:** Wang Chuqin's Singapore Smash was China's only men's singles title across 11 top-tier WTT Series events.",
+      "**Youth:** no medals at the Dakar Youth Olympics, China's worst result in the 16-year history of the Games' table tennis.",
+      "**Caveat:** I read one source, a Xinhua piece on People's Daily Online, so treat figures as that outlet's account.",
+    ],
+    sections: [
+      {
+        heading: "A year of trophies",
+        blocks: [
+          "According to the [Xinhua review](https://en.people.cn/n3/2026/1224/c90000-20532664.html), the [2026 World Team Championships in London](https://en.wikipedia.org/wiki/2026_World_Team_Table_Tennis_Championships) ended in two Chinese wins. In the men's final against Japan, Liang Jingkun came back from two games down, and from 3-8 in the decider, to beat [Tomokazu Harimoto](https://en.wikipedia.org/wiki/Tomokazu_Harimoto). In the women's final, [Wang Manyu](https://en.wikipedia.org/wiki/Wang_Manyu) lost her first match, then beat [Hina Hayata](https://en.wikipedia.org/wiki/Hina_Hayata) in the deciding rubber.",
+          "[Sun Yingsha](https://en.wikipedia.org/wiki/Sun_Yingsha) beat Wang Manyu 4-1 in the World Cup final, the first woman to win three in a row, and edged her 4-3 for her first Asian Cup. [Wang Chuqin](https://en.wikipedia.org/wiki/Wang_Chuqin) beat [Sora Matsushima](https://en.wikipedia.org/wiki/Sora_Matsushima) in seven games for his first World Cup and Harimoto to keep the Asian Cup.",
+          "At the Asian Games China took six golds, four silvers and one bronze, with Wang Manyu and Lin Shidong winning the singles. It finished the year with the 8-1 win over Japan at the [Mixed Team World Cup](/blog/mixed-team-world-cup-2026-final-china-beat-japan-8-1-fourth-straight-title) and a [Finals title for Sun and Wang Chuqin](/blog/wtt-finals-hong-kong-2026-calderano-first-non-asian-champion-sun-yingsha-record-fourth-title) in mixed doubles.",
+        ],
+      },
+      {
+        heading: "The cracks: men's singles and youth",
+        image: {
+          src: "/blog/hayata-hina-hero.webp",
+          width: 1000,
+          height: 666,
+          alt: "Japan's Hina Hayata in a green and black shirt leaning in to play a shot over the net",
+          caption: "Japan's Hina Hayata in action. Archive photo from the 2017 Asian Championships in Wuxi, not from 2026.",
+          credit: "XIAOYU TANG, CC BY-SA 2.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:Hayata_Hina_ATTC2017_9.jpeg",
+        },
+        blocks: [
+          "The review is blunt. Wang Chuqin's win at the Singapore Smash was the only men's singles title for China in 11 top-tier WTT Series events. He was also the only Chinese man in the year-end top 10, while Japan had three and France two. Injuries kept him out of several events in the second half, and he briefly dropped out of the world's top three.",
+          "It also lists late collapses, with the men's squad repeatedly losing leads from game points, match points or deciding-game advantages. At the Dakar Youth Olympics, China won no table tennis medals.",
+          "**Why it matters:** the rivals are real. Xinhua names Harimoto, Matsushima, the Lebrun brothers, [Hugo Calderano](https://en.wikipedia.org/wiki/Hugo_Calderano), Truls Moregard, Lin Yun-ju and Jang Woo-jin as podium threats. See the [December rankings](/blog/ittf-world-rankings-december-2026-sun-yingsha-no-1-matsushima-calderano-top-5) for where they stand.",
+        ],
+      },
+      {
+        heading: "Looking ahead to LA28",
+        blocks: [
+          "Per Xinhua, table tennis at the 2028 Los Angeles Olympics will have six medal events, the most of any racket sport, with athlete quotas unchanged. That makes squad depth and flexible doubles and mixed pairings more valuable. Chinese Table Tennis Association president Wang Liqin is quoted: \"Our journey has been extraordinarily challenging.\" The article calls for more pressure training for young players.",
+          "The next test comes soon: see the [WTT Champions Shanghai preview](/blog/wtt-champions-shanghai-2027-first-event-january-32-player-draw-lille-contender) and the [2027 calendar](/blog/table-tennis-2027-calendar-doubles-world-cup-astana-worlds-wtt-smash-dates).",
+        ],
+      },
+      {
+        heading: "Learn from the decider",
+        blocks: [
+          "Liang's comeback from 3-8 is a lesson for club players too: deciding games are won by routines. Log your own close matches in [Ping Pong & Table Tennis Log](/), add a new serve from the [serve library](/serves), study [spin](/spins), run the [drills](/drills) and test yourself with the [quiz](/quiz).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Xinhua / People's Daily Online: Chinese table tennis in 2026 (24 Dec 2026)", url: "https://en.people.cn/n3/2026/1224/c90000-20532664.html" },
+      { label: "Wikipedia: 2026 World Team Table Tennis Championships", url: "https://en.wikipedia.org/wiki/2026_World_Team_Table_Tennis_Championships" },
+    ],
+  },
+  {
     slug: "ittf-world-rankings-december-2026-sun-yingsha-no-1-matsushima-calderano-top-5",
     topic: "news",
     title: "ITTF World Rankings December 2026: Sun Yingsha Back at No. 1, Calderano Hits Top 5",
