@@ -169,7 +169,8 @@ export function SiteFooter() {
                   className="more-app"
                   style={{ "--app": app.color } as React.CSSProperties}
                 >
-                  <img src={`/more-apps/${app.slug}.webp`} alt="" width={56} height={56} loading="lazy" decoding="async" className="more-app-icon" />
+                  {/* Browsers and Cloudflare keep the icons for days. Raise `v` when one changes. */}
+                  <img src={`/more-apps/${app.slug}.webp?v=2`} alt="" width={56} height={56} loading="lazy" decoding="async" className="more-app-icon" />
                   <span className="more-app-text">
                     <span className="more-app-name">
                       {app.name}
