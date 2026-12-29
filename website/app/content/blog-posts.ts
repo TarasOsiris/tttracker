@@ -78,6 +78,104 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "champions-league-men-quarterfinals-2026-27-saarbrucken-orlicz-priego-first-quarterfinal-nimes-lebrun",
+    topic: "results",
+    title: "Table Tennis Champions League Quarterfinals: Saarbrücken, Priego, Nîmes",
+    seoTitle: "ETTU Champions League Men 2026-27 Quarterfinals: Saarbrücken, Priego, Lebrun",
+    description:
+      "The ETTU Champions League men's quarterfinals are set: Saarbrücken v Orlicz, Düsseldorf v Hennebont, Priego's first ever, and Nîmes v Praha. Scores and picks.",
+    published: "2026-12-29",
+    readMinutes: 5,
+    keywords: [
+      "ETTU Champions League men 2026-27",
+      "Champions League table tennis quarterfinals",
+      "Saarbrücken Orlicz",
+      "Real Club Priego Kutxabank",
+      "Félix Lebrun Nîmes Montpellier",
+      "Fan Zhendong Düsseldorf Champions League",
+      "table tennis news",
+    ],
+    hero: {
+      src: "/blog/patrick-franziska-2023.webp",
+      width: 1200,
+      height: 675,
+      alt: "Patrick Franziska in a blue shirt leans over the table to play a forehand",
+      caption: "Patrick Franziska at the 2023 German national championships. Archive photo, not from the Champions League.",
+      credit: "Stefan Brending (2eight), CC BY-SA 3.0 DE",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:2023_DM_Tischtennis_-_Patrick_Franziska_-_by_2eight_-_9SC3376.jpg",
+    },
+    intro:
+      "Spanish club Real Club Priego Kutxabank lost the first leg 3-2, won the return 3-2, then took the Golden Match 2-0 to reach their first-ever Champions League quarterfinal. With that, the last eight of the ETTU men's Champions League is complete, and the draw is stacked.",
+    takeaways: [
+      "**Quarterfinals:** Orlicz v Saarbrücken, Düsseldorf v Hennebont, Bogoria v Priego, Nîmes/Montpellier v El Nino Praha.",
+      "**Priego:** first quarterfinal in the club's history, after a Golden Match win over Hoboken (Tauler 12-10, Söderlund 11-5).",
+      "**Saarbrücken:** the defending champions beat Lille 3-0 at home after losing the first leg 3-2, with Franziska, Calderano and Ionescu all winning.",
+      "**Nîmes/Montpellier:** Félix Lebrun won twice in the return leg and again in the Golden Match, 11-4 over Lundqvist.",
+      "**Dates:** the quarterfinal leg dates were not given in the ETTU reports I read.",
+    ],
+    sections: [
+      {
+        heading: "The line-up",
+        blocks: [
+          "Per the [ETTU report](https://www.ettu.org/defending-champions-1-fc-saarbrucken-tt-and-ks-orlicz-1924-suchedniow-reach-quarterfinals/), the pairings are:",
+          "- KS Orlicz 1924 Suchedniów (Poland) v 1. FC Saarbrücken TT (Germany)\n- Borussia Düsseldorf (Germany) v GV Hennebont TT (France)\n- KS Bogoria Grodzisk Mazowiecki (Poland) v Real Club Priego Kutxabank (Spain)\n- Alliance Nîmes/Montpellier (France) v SF SKK El Nino Praha (Czechia)",
+          "Saarbrücken against Orlicz is the tie of the round. Orlicz have [Darko Jorgic](https://en.wikipedia.org/wiki/Darko_Jorgic) and Deni Kozul. Saarbrücken have [Patrick Franziska](https://en.wikipedia.org/wiki/Patrick_Franziska), [Hugo Calderano](https://en.wikipedia.org/wiki/Hugo_Calderano) and Eduard Ionescu, and the club has said it wants a Final 4 \"in our hometown\".",
+        ],
+      },
+      {
+        heading: "Saarbrücken and Orlicz both survive scares",
+        blocks: [
+          "Saarbrücken lost the first leg in Lille 3-2, so they needed a clean sheet at home. They got it, 3-0:",
+          "- Patrick Franziska bt Fabio Rakotoarimanana 3-0 (11-3, 11-4, 11-7)\n- Hugo Calderano bt Romain Brard 3-1 (11-6, 11-5, 7-11, 11-6)\n- Eduard Ionescu bt Rares Sipos 3-1 (11-7, 11-13, 11-6, 12-10)",
+          "Orlicz had it easier on paper. They won the first leg 3-0 in Białystok and then lost the return 2-3, with Jorgic beaten 3-1 by Samuel Kulczycki (12-14, 7-11, 11-8, 11-7). The aggregate still went their way. **Why it matters:** a two-leg format makes the first match count as much as the second. Orlicz banked the 3-0 and could afford a bad night.",
+        ],
+      },
+      {
+        heading: "Priego's historic comeback",
+        blocks: [
+          "Priego lost the first leg 3-2 in Belgium. In the return leg they won 3-2, which sent the tie to a Golden Match. There, Norbert Tauler beat Quentin Robinot 12-10 and Hampus Söderlund beat Olav Kosoloski 11-5, per the [ETTU](https://www.ettu.org/real-club-priego-kutxabank-complete-stunning-comeback-to-reach-quarterfinals/).",
+          "The return leg itself was tight. Carlos Machado won a five-setter and Söderlund beat Robinot 3-1. Tauler won the last rubber 3-2 over Benjamin Brossier. It is the club's first quarterfinal in this competition, and they meet Bogoria next.",
+        ],
+      },
+      {
+        heading: "Lebrun carries Nîmes/Montpellier",
+        image: {
+          src: "/blog/felix-lebrun-serve.webp",
+          width: 1000,
+          height: 666,
+          alt: "Felix Lebrun playing a close-to-the-table shot with glasses on and the ball by his paddle",
+          caption: "Lebrun at the 2022 European Championships in Munich, aged 15. Archive photo.",
+          credit: "Granada, CC BY-SA 4.0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:20220818_European_Championships_Munich_2022_Felix_Lebrun_850_9499.jpg",
+        },
+        blocks: [
+          "Nîmes/Montpellier lost their first leg against Roskilde Bordtennis BTK 0-3 and came back. In the return leg [Félix Lebrun](https://en.wikipedia.org/wiki/F%C3%A9lix_Lebrun) beat Anders Eriksson 3-0 (11-6, 11-7, 11-7) and Jens Lundqvist 3-1. Manav Thakar won a five-setter against Lundqvist, which forced the Golden Match.",
+          "In it, Lebrun beat Lundqvist 11-4 and Grégoire Jean beat Eriksson 11-9 for the 2-1 win. The ETTU's own report says Jean won the deciding point. Next they face El Nino Praha, who came back from 1-3 down in their return leg and won the Golden Match 2-0 (Reitspies 11-7, Konecny 11-5, per the ETTU; the report's leg-by-leg scores are partly unclear).",
+        ],
+      },
+      {
+        heading: "Düsseldorf and Hennebont stay calm",
+        blocks: [
+          "[Fan Zhendong](https://en.wikipedia.org/wiki/Fan_Zhendong) beat Thomas Laroche 3-0 and Dang Qiu beat Stephan Wyss 3-0 as Düsseldorf won 2-0 at home against Pontoise Cergy. They had also won the first leg 3-1, with Kanak Jha and Dang Qiu among the winners. For the story of Fan's season in Germany, see [his Düsseldorf debut](/blog/fan-zhendong-borussia-dusseldorf-bundesliga-2026-27-unbeaten-start-first-loss-ionescu).",
+          "[Simon Gauzy](https://en.wikipedia.org/wiki/Simon_Gauzy) won a four-setter (5-11, 17-15, 11-6, 11-7) as Hennebont beat HB Ostrov 3-0, after also winning the first leg 3-0. Bogoria swept Santa Tecla Nulvi 3-0, having won the first leg 3-1.",
+        ],
+      },
+      {
+        heading: "What to watch, and your own game",
+        blocks: [
+          "A Golden Match is a one-game sudden-death decider, so it rewards players who can start sharply. The ETTU results show it three times in this round: Priego, Nîmes/Montpellier and Praha all needed one. Practise your own starts: log close games in [Ping Pong & Table Tennis Log](/), learn a tricky serve from the [serve library](/serves), study [spin](/spins), run the [drills](/drills) and test yourself with the [quiz](/quiz).",
+          "More coming up: the ITTF [Singles World Cup in Montpellier](/blog/ittf-singles-world-cup-montpellier-2027-galbot-robots-youth-series-news) (29 March to 4 April 2027, tickets on sale per the [ETTU](https://www.ettu.org/tickets-now-on-sale-for-the-2027-ittf-singles-world-cup/)) and [WTT Champions Shanghai](/blog/wtt-champions-shanghai-2027-first-event-january-32-player-draw-lille-contender).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "ETTU: Saarbrücken and Orlicz complete the quarterfinal line-up (20 Dec 2026)", url: "https://www.ettu.org/defending-champions-1-fc-saarbrucken-tt-and-ks-orlicz-1924-suchedniow-reach-quarterfinals/" },
+      { label: "ETTU: Priego complete stunning comeback (19 Dec 2026)", url: "https://www.ettu.org/real-club-priego-kutxabank-complete-stunning-comeback-to-reach-quarterfinals/" },
+      { label: "ETTU: Nîmes/Montpellier survive Golden Match drama (18 Dec 2026)", url: "https://www.ettu.org/alliance-nimes-montpellier-survive-golden-match-drama-as-four-clubs-reach-quarterfinals/" },
+      { label: "ETTU: Tickets on sale for the 2027 ITTF Singles World Cup", url: "https://www.ettu.org/tickets-now-on-sale-for-the-2027-ittf-singles-world-cup/" },
+    ],
+  },
+  {
     slug: "china-table-tennis-2026-year-in-review-mens-singles-drought-dakar-youth-olympics-la28",
     topic: "news",
     title: "China Table Tennis 2026 Review: Men's Singles Drought and LA28 Worries",
