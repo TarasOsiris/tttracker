@@ -214,7 +214,7 @@ function LatestChangeNote({ change }: { change: NonNullable<Data["latestChange"]
         )
         .join("; ")}
       .{" "}
-      <a href="#history-heading" className="text-primary hover:underline">
+      <a href="#history-heading" className="text-primary underline underline-offset-2">
         Full history
       </a>
     </>
@@ -276,7 +276,7 @@ export default function PlayerDetail({ loaderData }: Route.ComponentProps) {
               {player.ranking && (
                 <>
                   {" · "}World No. {player.ranking.position} (
-                  <a href={player.ranking.source.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  <a href={player.ranking.source.url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
                     {formatDate(player.ranking.date)}
                   </a>
                   )

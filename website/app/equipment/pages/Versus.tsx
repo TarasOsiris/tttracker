@@ -129,7 +129,7 @@ function ProList({ side, kind }: { side: Side; kind: "blade" | "rubber" }) {
       ))}
       {side.prosTotal > side.pros.length && (
         <li className="py-1 text-xs sm:self-center">
-          <Link to={side.href} className="text-primary hover:underline">
+          <Link to={side.href} className="inline-block py-1 text-primary underline underline-offset-2">
             and {side.prosTotal - side.pros.length} more
           </Link>
         </li>
@@ -289,7 +289,7 @@ export default function Versus({ loaderData }: Route.ComponentProps) {
               {hardnessNote}{" "}
               <Link
                 to="/equipment/guides/sponge-hardness-scales"
-                className="text-primary hover:underline"
+                className="text-primary underline underline-offset-2"
               >
                 How the hardness scales relate
               </Link>
