@@ -27,7 +27,7 @@ Specs come from each maker's published data with sources on every page; unknown 
 - [Equipment overview](https://ttapp.smashyapps.com/equipment): blades, rubbers, brands and guides
 - [Blades](https://ttapp.smashyapps.com/equipment/blades): table tennis blades with plies, carbon type and position (inner/outer), thickness, weight and handles
 - [Rubbers](https://ttapp.smashyapps.com/equipment/rubbers): tensor, Chinese tacky, hybrid, short, medium and long pips rubbers with sponge hardness and thicknesses
-- [Compare](https://ttapp.smashyapps.com/equipment/compare): up to four blades or rubbers side by side
+- [Compare](https://ttapp.smashyapps.com/equipment/compare): up to four blades or rubbers side by side, plus sourced articles about popular blade and rubber pairs, for example [Tenergy 05 vs Dignics 05](https://ttapp.smashyapps.com/equipment/compare/tenergy-05-vs-dignics-05), [Dignics 05 vs Dignics 09C](https://ttapp.smashyapps.com/equipment/compare/dignics-05-vs-dignics-09c) and [Viscaria vs Timo Boll ALC](https://ttapp.smashyapps.com/equipment/compare/viscaria-vs-timo-boll-alc)
 - [Pro setups](https://ttapp.smashyapps.com/equipment/pros): blades and rubbers of the top-ranked men and women, with sources and dates, updated weekly
 - [Pro match](https://ttapp.smashyapps.com/equipment/pro-match): choose your hand, grip, blade and rubber types and see the professionals with the closest setup
 - [Guides](https://ttapp.smashyapps.com/equipment/guides): carbon and fibres (ALC, ZLC), inner vs outer carbon, plies and woods, handles, rubber types, pips, sponge hardness scales, sponge thickness, speed glue and boosting

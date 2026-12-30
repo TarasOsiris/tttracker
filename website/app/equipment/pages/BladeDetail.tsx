@@ -2,6 +2,7 @@ import { data, Link } from "react-router";
 import type { Route } from "./+types/BladeDetail";
 import { BladeCard } from "../components/Cards";
 import {
+  ComparedWith,
   Facts,
   ItemHero,
   Notes,
@@ -156,26 +157,7 @@ export default function BladeDetail({ loaderData }: Route.ComponentProps) {
         </div>
       </div>
 
-      {comparisons.length > 0 && (
-        <section>
-          <h2 className="text-2xl font-bold tracking-tight">{blade.name} compared</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {comparisons.map((c) => {
-              const other = c.a.id === blade.id ? c.b : c.a;
-              return (
-                <li key={c.slug}>
-                  <Link
-                    to={`/equipment/compare/${c.slug}`}
-                    className="inline-flex rounded-full border bg-card px-4 py-2 text-sm font-medium hover:border-primary/40 hover:bg-secondary"
-                  >
-                    {blade.name} vs {other.brandName === brand.name ? other.name : `${other.brandName} ${other.name}`}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+      <ComparedWith title={`${blade.name} compared`} comparisons={comparisons} ownId={blade.id} />
       {similar.length > 0 && (
         <section>
           <h2 className="text-2xl font-bold tracking-tight">Similar construction</h2>

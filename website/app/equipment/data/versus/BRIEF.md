@@ -1,4 +1,4 @@
-# Writing a "blade vs blade" article
+# Writing a comparison article (two blades or two rubbers)
 
 Each article is a page at `/equipment/compare/<slug>` in the website's equipment encyclopedia. It targets searches
 like "viscaria vs timo boll alc". It should be **the most accurate, useful comparison of these two blades on the web**
@@ -6,6 +6,17 @@ for a club player deciding between them. The page shows the two product pictures
 and the tracked pros who use each blade automatically. You write the text: intro, verdict, sections, FAQ and sources.
 
 The site's rule is **never mislead**. A missing claim is better than a wrong one.
+
+## Rubber pairs
+The rules below are written for blades. For two rubbers, these points change:
+- Use the type `RubberComparison`, set `kind: "rubber"`, and give two rubber ids. The page then shows the rubber specs.
+- Compare hardness numbers only when both are on the same scale (`hardness.scale`). The page adds a note below the table.
+  If the scales differ or one is `unstated`, say so in the text and use a source that examined both rubbers.
+- Explain topsheet, sponge, pimples, arc, serve and receive, blocks, weight, durability and cost, and which side each
+  rubber suits. The tracked pros come with their side; name national-team versions, because they are other products.
+- A section can have a `table` with values of both products from one source on one scale, for example RevSpin user
+  scores. The caption must name the source, the date and the number of ratings.
+- Never recommend a treatment of the rubber. Link the guide `speed-glue-and-boosting` when boosting is part of the topic.
 
 ## Before writing
 1. Read both blades in the catalog: `app/equipment/data/brands/<brand>.ts` (search for the id). Their `layup`, plies,

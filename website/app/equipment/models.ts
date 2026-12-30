@@ -264,10 +264,18 @@ export interface Guide {
 }
 
 /** A "blade vs blade" article at /equipment/compare/<slug>; the spec table is drawn from the catalog, the text from here. */
-export interface BladeComparison {
+/** Values of the two products from one source on one scale, e.g. RevSpin user ratings. Shown as a small table in a section. */
+export interface ComparisonTable {
+  /** What the numbers are, whose they are and when they were read; may use [label](url). */
+  caption: string;
+  /** Label, value of `a`, value of `b`. */
+  rows: [string, string, string][];
+}
+
+interface ComparisonArticle {
   /** "<a>-vs-<b>" from the two catalog ids without a shared brand prefix, e.g. "viscaria-vs-timo-boll-alc". */
   slug: string;
-  /** Catalog blade ids. */
+  /** Catalog ids of two products of the same kind. */
   a: string;
   b: string;
   /** Page title, at most 60 characters, e.g. "Viscaria vs Timo Boll ALC: Which Blade Suits You?". */
@@ -276,9 +284,9 @@ export interface BladeComparison {
   description: string;
   /** Two to four sentences; may use [label](url) and **bold**. */
   intro: string;
-  /** One sentence each: who should pick this blade. */
+  /** One sentence each: who should pick this product. */
   verdict: { a: string; b: string };
-  sections: { heading: string; blocks: LegalBlock[] }[];
+  sections: { heading: string; blocks: LegalBlock[]; table?: ComparisonTable }[];
   faq: { q: string; a: string }[];
   /** Every page linked from the text, and every page a claim relies on. */
   sources: Source[];
@@ -286,6 +294,11 @@ export interface BladeComparison {
   published: IsoDate;
   updated: IsoDate;
 }
+
+export type BladeComparison = ComparisonArticle & { kind?: "blade" };
+export type RubberComparison = ComparisonArticle & { kind: "rubber" };
+/** An article about two blades or two rubbers; without `kind` it is about blades. */
+export type Comparison = BladeComparison | RubberComparison;
 
 export interface GlossaryTerm {
   id: string;

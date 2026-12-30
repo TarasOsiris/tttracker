@@ -3,8 +3,8 @@
 import { blades, brands, comparisons, glossary, guides, players, rubbers } from "./data";
 import { type HardnessBand, hardnessBands } from "./hardness";
 import { isKnown, setupLabel } from "./components/SetupCell";
-import { bladeSpecLine, construction, rubberSpecLine } from "./labels";
-import type { Blade, Brand, CardPhoto, Image, Player, Rubber, RubberType, SetupSlot } from "./models";
+import { DASH, bladeSpecLine, bladeVersusRows, construction, formatHardnessValue, rubberSpecLine, rubberVersusRows, scaleLabels } from "./labels";
+import type { Blade, Brand, CardPhoto, Comparison, Image, Player, Rubber, RubberType, SetupSlot } from "./models";
 import { smallImage } from "../lib/small-image";
 import { validateEquipment } from "./validate";
 import type { BladePoint } from "./components/GuideDiagrams";
@@ -19,7 +19,7 @@ const playerById = new Map(players.map((p) => [p.id, p]));
 /** Lists get only what a small picture needs, without the credit and the source page. */
 export const cardPhoto = (photo?: Image): CardPhoto | undefined => photo && { src: photo.src, width: photo.width, height: photo.height };
 
-export type PlayerRef = { id: string; name: string; country: string; slot: SetupSlot; variant?: string; photo?: CardPhoto };
+export type PlayerRef = { id: string; name: string; country: string; slots: SetupSlot[]; variant?: string; photo?: CardPhoto };
 
 /** Who uses each catalog item, from the pro setups. */
 const usage = new Map<string, PlayerRef[]>();
@@ -29,8 +29,13 @@ for (const p of players) {
     if (!s.itemId) continue;
     const key = `${slot === "blade" ? "blade" : "rubber"}:${s.itemId}`;
     const list = usage.get(key) ?? [];
-    // A player using the same rubber on both sides is listed once.
-    if (!list.some((r) => r.id === p.id)) list.push({ id: p.id, name: p.name, country: p.country, slot, variant: s.variant, photo: cardPhoto(p.photo) });
+    // A player with the same rubber on both sides is listed once.
+    const listed = list.find((r) => r.id === p.id);
+    if (listed) {
+      listed.slots.push(slot);
+      if (listed.variant !== s.variant) listed.variant = undefined;
+    }
+    else list.push({ id: p.id, name: p.name, country: p.country, slots: [slot], variant: s.variant, photo: cardPhoto(p.photo) });
     usage.set(key, list);
   }
 }
@@ -156,6 +161,7 @@ export function rubberPayload(id: string) {
     bands: hardnessBands(rubber.hardness),
     usedBy: usedBy("rubber", id),
     similar: similarRubbers(rubber),
+    comparisons: comparisonLinks(id),
   };
 }
 
@@ -179,7 +185,7 @@ export function comparePayload() {
   };
   return {
     blades: blades.map((b) => ({ ...strip(b), brandName: brandById.get(b.brandId)!.name, brandLogo: brandById.get(b.brandId)!.logo, construction: construction(b) })),
-    rubbers: rubbers.map((r) => ({ ...strip(r), brandName: brandById.get(r.brandId)!.name, brandLogo: brandById.get(r.brandId)!.logo, bands: hardnessBands(r.hardness) })),
+    rubbers: rubbers.map((r) => ({ ...strip(r), brandName: brandById.get(r.brandId)!.name, brandLogo: brandById.get(r.brandId)!.logo })),
     brands: brands.map((b) => brandRef(b.id)),
     articles: comparisonLinks(),
     suggestions: suggestedComparisons
@@ -357,6 +363,25 @@ export function proMatchPayload(): ProTraits[] {
 
 export type ResolvedSetupChange = Player["history"][number] & { fromItem: ItemVisual | null; toItem: ItemVisual | null };
 
+export type LatestChange = Pick<Player["history"][number], "date" | "precision"> & {
+  items: (Pick<Player["history"][number], "from" | "to" | "confidence"> & { slots: SetupSlot[] })[];
+};
+
+/** The newest documented changes that led to the current setup; the same change on both rubbers is one item. */
+function latestChange(p: Player): LatestChange | null {
+  const current = p.history.filter((h) => (h.toItemId ? h.toItemId === p.setup[h.slot].itemId : h.to === p.setup[h.slot].name));
+  if (current.length === 0) return null;
+  const date = current.map((h) => h.date).sort().at(-1)!;
+  const items: LatestChange["items"] = [];
+  const newest = slotOrder.flatMap((slot) => current.filter((h) => h.date === date && h.slot === slot));
+  for (const { slot, from, to, confidence } of newest) {
+    const same = items.find((o) => slot !== "blade" && !o.slots.includes("blade") && o.from === from && o.to === to && o.confidence === confidence);
+    if (same) same.slots.push(slot);
+    else items.push({ from, to, confidence, slots: [slot] });
+  }
+  return { date, precision: newest[0].precision, items };
+}
+
 export function playerPayload(id: string) {
   const player = playerById.get(id);
   if (!player) return null;
@@ -374,6 +399,12 @@ export function playerPayload(id: string) {
       forehand: catalogSpecs("forehand", setup.forehand.itemId),
       backhand: catalogSpecs("backhand", setup.backhand.itemId),
     },
+    /** Names for the page title, without the brand: the catalogue's name where there is one. */
+    shortNames: Object.fromEntries(
+      slotOrder.map((slot) => [slot, (slot === "blade" ? bladeById : rubberById).get(setup[slot].itemId ?? "")?.name ?? setup[slot].name]),
+    ) as Record<SetupSlot, string>,
+    latestChange: latestChange(player),
+    comparisons: playerComparisons(player),
     similar: sharedSetups(player),
     previous: position > 0 ? neighbour(division[position - 1]) : null,
     next: position >= 0 ? neighbour(division[position + 1]) : null,
@@ -507,43 +538,92 @@ export function illustrationSubject(kind: "blades" | "rubbers", id: string) {
 
 export const illustrationUrl = (kind: "blades" | "rubbers", id: string) => `/equipment/img/${kind}/${id}.svg`;
 
-/** The spec rows a blade-vs-blade article shows, with pictures and the pros who use each blade. */
-function versusSide(id: string) {
-  const b = bladeById.get(id)!;
-  const brand = brandById.get(b.brandId)!;
-  // Only what the page renders: specs, not the catalog prose.
-  const blade = {
-    id: b.id, name: b.name, photo: b.photo, plies: b.plies, layup: b.layup, fibers: b.fibers, fiberName: b.fiberName, fiberPosition: b.fiberPosition,
-    outerWood: b.outerWood, thicknessMm: b.thicknessMm, weightG: b.weightG, handles: b.handles, manufacturerClass: b.manufacturerClass,
-    manufacturerRatings: b.manufacturerRatings, madeIn: b.madeIn,
-  };
+/** Pros listed beside a product in a comparison article; its own page lists them all. */
+const VERSUS_PROS = 8;
+
+const comparisonKind = (c: Comparison) => c.kind ?? "blade";
+
+/** One product of a comparison article: name, picture and the pros who use it. Only what the page renders. */
+function versusSide(kind: ComparisonLink["kind"], id: string) {
+  const item = kind === "blade" ? bladeById.get(id)! : rubberById.get(id)!;
+  const brand = brandById.get(item.brandId)!;
+  const pros = [...usedBy(kind, id)].sort((x, y) => byRank(playerById.get(x.id)!, playerById.get(y.id)!));
   return {
-    blade,
+    id,
+    name: item.name,
+    href: `/equipment/${kind}s/${id}`,
+    photo: item.photo,
     brand: { id: brand.id, name: brand.name, logo: brand.logo },
-    illustration: illustrationUrl("blades", b.id),
-    usedBy: usedBy("blade", id),
+    illustration: illustrationUrl(`${kind}s`, id),
+    pros: pros.slice(0, VERSUS_PROS),
+    prosTotal: pros.length,
   };
 }
 
-export type ComparisonLink = { slug: string; title: string; a: { id: string; name: string; brandName: string }; b: { id: string; name: string; brandName: string } };
+/** The spec table of a comparison article, without the rows that neither maker publishes. */
+function versusSpecs(kind: ComparisonLink["kind"], idA: string, idB: string) {
+  const rows =
+    kind === "blade"
+      ? bladeVersusRows.map((r) => ({ label: r.label, a: r.value(bladeById.get(idA)!), b: r.value(bladeById.get(idB)!) }))
+      : rubberVersusRows.map((r) => ({ label: r.label, a: r.value(rubberById.get(idA)!), b: r.value(rubberById.get(idB)!) }));
+  return rows.filter((r) => r.a !== DASH || r.b !== DASH);
+}
 
-function comparisonLink(c: (typeof comparisons)[number]): ComparisonLink {
+/** Whether the two hardness numbers in the table can be read against each other. */
+function hardnessNote(a: Rubber, b: Rubber): string | null {
+  if (!a.hardness || !b.hardness) return null;
+  if (a.hardness.scale !== "unstated" && a.hardness.scale === b.hardness.scale)
+    return `Both sponge hardness numbers are on the ${scaleLabels[a.hardness.scale]}, so you can compare them directly.`;
+  const scale = (r: Rubber) =>
+    r.hardness!.scale === "unstated"
+      ? `${brandById.get(r.brandId)!.name} does not name the scale of its ${formatHardnessValue(r.hardness!)}`
+      : `${brandById.get(r.brandId)!.name} states ${formatHardnessValue(r.hardness!)} on the ${scaleLabels[r.hardness!.scale]}`;
+  return `Do not compare the two sponge hardness numbers. ${scale(a)}, and ${scale(b)}.`;
+}
+
+type ComparisonSide = { id: string; name: string; brandName: string };
+export type ComparisonLink = { slug: string; kind: "blade" | "rubber"; a: ComparisonSide; b: ComparisonSide };
+
+function comparisonLink(c: Comparison): ComparisonLink {
+  const kind = comparisonKind(c);
   const side = (id: string) => {
-    const blade = bladeById.get(id)!;
-    return { id, name: blade.name, brandName: brandById.get(blade.brandId)!.name };
+    const item = (kind === "blade" ? bladeById : rubberById).get(id)!;
+    return { id, name: item.name, brandName: brandById.get(item.brandId)!.name };
   };
-  return { slug: c.slug, title: c.title, a: side(c.a), b: side(c.b) };
+  return { slug: c.slug, kind, a: side(c.a), b: side(c.b) };
 }
 
-export function comparisonLinks(bladeId?: string): ComparisonLink[] {
-  return comparisons.filter((c) => !bladeId || c.a === bladeId || c.b === bladeId).map(comparisonLink);
+/** All comparison articles, or those about one blade or rubber. */
+export function comparisonLinks(itemId?: string): ComparisonLink[] {
+  return comparisons.filter((c) => !itemId || c.a === itemId || c.b === itemId).map(comparisonLink);
+}
+
+/**
+ * Articles about what a player uses, with the ones that also cover another item of theirs (the other side, or what
+ * they used before) first. At most two for each item.
+ */
+function playerComparisons(p: Player): ComparisonLink[] {
+  const current = [...new Set(slotOrder.flatMap((slot) => p.setup[slot].itemId ?? []))];
+  const known = new Set([...current, ...p.history.flatMap((h) => [h.fromItemId, h.toItemId])]);
+  const both = (c: ComparisonLink) => Number(known.has(c.a.id) && known.has(c.b.id));
+  const links = current.flatMap((id) => comparisonLinks(id).sort((x, y) => both(y) - both(x)).slice(0, 2));
+  return links.filter((c, i) => links.findIndex((o) => o.slug === c.slug) === i).sort((x, y) => both(y) - both(x));
 }
 
 export function versusPayload(slug: string) {
   const comparison = comparisons.find((c) => c.slug === slug);
   if (!comparison) return null;
+  const kind = comparisonKind(comparison);
   const related = comparisons
     .filter((c) => c.slug !== slug && [c.a, c.b].some((id) => id === comparison.a || id === comparison.b))
     .map(comparisonLink);
-  return { comparison, a: versusSide(comparison.a), b: versusSide(comparison.b), related };
+  return {
+    comparison,
+    kind,
+    a: versusSide(kind, comparison.a),
+    b: versusSide(kind, comparison.b),
+    specs: versusSpecs(kind, comparison.a, comparison.b),
+    hardnessNote: kind === "rubber" ? hardnessNote(rubberById.get(comparison.a)!, rubberById.get(comparison.b)!) : null,
+    related,
+  };
 }

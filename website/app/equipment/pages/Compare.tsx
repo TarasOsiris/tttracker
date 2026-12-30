@@ -4,17 +4,14 @@ import { Link, useSearchParams } from "react-router";
 import type { Route } from "./+types/Compare";
 import { BrandName, ProductThumb } from "../components/Media";
 import { PageHeader } from "../components/Parts";
-import { bandRange } from "../hardness";
 import {
   DASH,
   fiberLabels,
   fiberPositionLabels,
-  formatHardness,
   formatMm,
-  formatThicknesses,
   formatWeight,
   handleLabels,
-  rubberTypeLabels,
+  rubberSpecRows,
 } from "../labels";
 import type { ManufacturerRating } from "../models";
 import { comparePayload } from "../store.server";
@@ -40,6 +37,19 @@ type BladeItem = Data["blades"][number];
 type RubberItem = Data["rubbers"][number];
 
 const MAX = 4;
+
+const articleGroups: { kind: Kind; heading: string; text: string }[] = [
+  {
+    kind: "rubber",
+    heading: "Rubber vs rubber, explained",
+    text: "How popular rubbers differ in sponge, topsheet, arc and price, who each one suits, and which professionals use it.",
+  },
+  {
+    kind: "blade",
+    heading: "Blade vs blade, explained",
+    text: "How popular blades differ in feel, speed and who they suit, with the specs side by side and sources.",
+  },
+];
 
 function parseIds(raw: string | null): { kind: Kind; ids: string[] } | null {
   if (!raw) return null;
@@ -71,18 +81,7 @@ const bladeRows: Row<BladeItem>[] = [
   { label: "Availability", render: (b) => (b.status === "current" ? "Current" : "Discontinued") },
 ];
 
-const rubberRows: Row<RubberItem>[] = [
-  { label: "Type", render: (r) => rubberTypeLabels[r.type] },
-  { label: "Topsheet", render: (r) => r.tackiness?.replace("-", " ") ?? DASH },
-  { label: "Sponge hardness", render: (r) => formatHardness(r.hardness) },
-  { label: "Approximate band", render: (r) => (r.hardness ? bandRange(r.bands) || "Not banded" : DASH) },
-  { label: "Sponge thicknesses", render: (r) => formatThicknesses(r) },
-  { label: "Sponge colour", render: (r) => r.spongeColor ?? DASH },
-  { label: "ITTF approved", render: (r) => (r.ittfApproved == null ? DASH : r.ittfApproved ? "Yes" : "No") },
-  { label: "Made in", render: (r) => r.madeIn ?? DASH },
-  { label: "Released", render: (r) => r.releaseYear ?? DASH },
-  { label: "Availability", render: (r) => (r.status === "current" ? "Current" : "Discontinued") },
-];
+const rubberRows: Row<RubberItem>[] = rubberSpecRows.map((r) => ({ label: r.label, render: r.value }));
 
 function Ratings({ ratings, brandName }: { ratings: ManufacturerRating[]; brandName: string }) {
   if (!ratings.length) return <>{DASH}</>;
@@ -249,28 +248,30 @@ export default function Compare({ loaderData }: Route.ComponentProps) {
         </div>
       )}
 
-      {loaderData.articles.length > 0 && (
-        <section aria-labelledby="versus-heading">
-          <h2 id="versus-heading" className="text-2xl font-bold tracking-tight">
-            Blade vs blade, explained
+      {articleGroups.map((g) => (
+        <section key={g.kind} aria-labelledby={`${g.kind}-versus-heading`}>
+          <h2 id={`${g.kind}-versus-heading`} className="text-2xl font-bold tracking-tight">
+            {g.heading}
           </h2>
-          <p className="mt-1 text-sm text-muted-foreground">How popular blades differ in feel, speed and who they suit, with the specs side by side and sources.</p>
+          <p className="mt-1 text-sm text-muted-foreground">{g.text}</p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {loaderData.articles.map((r) => (
-              <li key={r.slug}>
-                <Link to={`/equipment/compare/${r.slug}`} className="block h-full rounded-2xl border bg-card p-4 hover:border-primary/40">
-                  <span className="font-semibold">
-                    {r.a.name} <span className="text-muted-foreground">vs</span> {r.b.name}
-                  </span>
-                  <span className="mt-1 block text-xs text-muted-foreground">
-                    {r.a.brandName === r.b.brandName ? r.a.brandName : `${r.a.brandName} vs ${r.b.brandName}`}
-                  </span>
-                </Link>
-              </li>
-            ))}
+            {loaderData.articles
+              .filter((r) => r.kind === g.kind)
+              .map((r) => (
+                <li key={r.slug}>
+                  <Link to={`/equipment/compare/${r.slug}`} className="block h-full rounded-2xl border bg-card p-4 hover:border-primary/40">
+                    <span className="font-semibold">
+                      {r.a.name} <span className="text-muted-foreground">vs</span> {r.b.name}
+                    </span>
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                      {r.a.brandName === r.b.brandName ? r.a.brandName : `${r.a.brandName} vs ${r.b.brandName}`}
+                    </span>
+                  </Link>
+                </li>
+              ))}
           </ul>
         </section>
-      )}
+      ))}
     </div>
   );
 }

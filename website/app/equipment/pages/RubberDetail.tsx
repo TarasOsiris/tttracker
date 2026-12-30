@@ -3,6 +3,7 @@ import type { Route } from "./+types/RubberDetail";
 import { RubberCard } from "../components/Cards";
 import { HardnessGauge } from "../components/ItemVisuals";
 import {
+  ComparedWith,
   Facts,
   ItemHero,
   Notes,
@@ -16,7 +17,7 @@ import {
   UsedBy,
 } from "../components/Parts";
 import { bandRange } from "../hardness";
-import { DASH, formatHardness, formatThicknesses, rubberTypeLabels } from "../labels";
+import { DASH, formatHardness, formatThicknesses, rubberTypeLabels, tackinessLabels } from "../labels";
 import { rubberPayload } from "../store.server";
 import { breadcrumbs, equipmentMeta } from "../utils/seo";
 
@@ -25,12 +26,6 @@ export function loader({ params }: Route.LoaderArgs) {
   if (!payload) throw data("Rubber not found", { status: 404 });
   return payload;
 }
-
-const tackLabels = {
-  "non-tacky": "Non-tacky",
-  "slightly-tacky": "Slightly tacky",
-  tacky: "Tacky",
-} as const;
 
 export const meta: Route.MetaFunction = ({ loaderData }) => {
   if (!loaderData) return [];
@@ -54,14 +49,14 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
 };
 
 export default function RubberDetail({ loaderData }: Route.ComponentProps) {
-  const { rubber, brand, bands, usedBy, similar } = loaderData;
+  const { rubber, brand, bands, usedBy, similar, comparisons } = loaderData;
   const pips = rubber.pips;
   const rows = [
     { label: "Brand", value: brand.name },
     { label: "Type", value: rubberTypeLabels[rubber.type] },
     {
       label: "Topsheet",
-      value: rubber.tackiness ? tackLabels[rubber.tackiness] : DASH,
+      value: rubber.tackiness ? tackinessLabels[rubber.tackiness] : DASH,
     },
     {
       label: "Sponge hardness",
@@ -153,7 +148,7 @@ export default function RubberDetail({ loaderData }: Route.ComponentProps) {
 
       <UsedBy players={usedBy} />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="space-y-6">
           <SpecTable title="Specifications" rows={rows} />
           <section>
@@ -172,6 +167,7 @@ export default function RubberDetail({ loaderData }: Route.ComponentProps) {
         </div>
       </div>
 
+      <ComparedWith title={`${rubber.name} compared`} comparisons={comparisons} ownId={rubber.id} />
       {similar.length > 0 && (
         <section>
           <h2 className="text-2xl font-bold tracking-tight">Similar rubbers</h2>

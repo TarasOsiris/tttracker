@@ -68,6 +68,10 @@ Accuracy rules, enforced by `validate.ts` at build time (a violation fails `npm 
 - Sponge hardness keeps the scale the maker prints (`esn`, `japanese`, `chinese`, or `unstated`). Cross-brand filtering uses the approximate bands in `hardness.ts`, explained on the hardness guide; change both together.
 - Links to equipment pages in prose must point at pages that exist.
 
+Comparison articles (`/equipment/compare/<slug>`) cover two blades or two rubbers (`kind: "rubber"`), one file for each pair in `data/versus/`; `BRIEF.md` there tells you how to write one. The page adds the spec table, the pros who use each product and, for rubbers, a note that says whether the two hardness numbers are on the same scale. The articles are linked automatically from the compare page, the pages of both products and the setup pages of the pros who use them.
+
+The title and description of a pro setup page come from the setup and the date of the last check (`pageTitle` and `pageDescription` in `PlayerDetail.tsx`), so they change with the data.
+
 `/equipment/pro-match` compares the visitor's hand, grip, blade and rubber types with each tracked player. The answers live in the URL. The hub list of equipment changes shows only switches that agree with the current setup of the player, because sources sometimes disagree.
 
 Pro setups are refreshed weekly by the `pro-setups-update` skill (`.claude/skills/pro-setups-update/SKILL.md`), run by a scheduled routine that pushes to `master`.

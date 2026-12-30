@@ -2,11 +2,13 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { data, Link } from "react-router";
 import type { Route } from "./+types/PlayerDetail";
 import { Credit, ProductThumb } from "../components/Media";
+import { ComparedWith, slotsLabel } from "../components/Parts";
 import { ProCard, UnverifiedNote } from "../components/ProCard";
 import { ConfidenceKey, ConfidencePill, isKnown, SetupCell, setupLabel } from "../components/SetupCell";
 import { approxDateAttr, flag, formatApproxDate, formatDate } from "../labels";
 import type { SetupSlot } from "../models";
 import { type ItemVisual, type ResolvedSetupChange, playerPayload } from "../store.server";
+import { inline } from "~/components/site/legal-page";
 import { PostCard } from "~/components/site/post-card";
 import { postsAbout } from "~/content/blog.server";
 import { cn } from "~/lib/utils";
@@ -26,16 +28,94 @@ const slots = [
   { slot: "backhand", label: "Backhand rubber" },
 ] as const;
 
+type Data = Route.ComponentProps["loaderData"];
+
+/**
+ * The setup in one sentence. Slots nobody has confirmed are left out, and the verb follows the weakest confidence label.
+ * `links` marks the products as links for `inline`. The meta description uses the other two name styles when the full one is too long.
+ */
+function setupSentence(data: Data, { links = false, names = "full" as "full" | "reported" | "short" } = {}): string | null {
+  const { player, setup, setupVisuals } = data;
+  const known = slots.filter(({ slot }) => isKnown(setup[slot]));
+  if (!known.length) return null;
+  const product = (slot: SetupSlot) => {
+    const label = names === "full" ? setupLabel(setup[slot]) : names === "reported" ? withoutBrand(setup[slot].name, setup[slot].brandName) : withoutPlayer(data.shortNames[slot], player.name);
+    const href = setupVisuals[slot]?.href;
+    return links ? (href ? `[${label}](${href})` : `**${label}**`) : label;
+  };
+  // Some custom blades already have the word in their name.
+  const blade = `the ${product("blade")}${/\bblade$/i.test(setup.blade.name) ? "" : " blade"}`;
+  const sameRubber = setup.forehand.name === setup.backhand.name && known.length === 3;
+  const parts = sameRubber
+    ? [blade, `${product("forehand")} rubber on both sides`]
+    : known.map(({ slot }) => (slot === "blade" ? blade : `${product(slot)} on the ${slot}`));
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0];
+  const levels = known.map(({ slot }) => setup[slot].confidence);
+  const verb = levels.includes("unverified") ? "appears to use" : levels.includes("reported") ? "is reported to use" : "uses";
+  return `${player.name} ${verb} ${list}.`;
+}
+
+/** The product name without its maker and without a remark in brackets: "DHS Hurricane 3 National (blue sponge)" → "Hurricane 3 National". */
+const withoutBrand = (name: string, brand: string | null) =>
+  (brand && name.toLowerCase().startsWith(`${brand.toLowerCase()} `) ? name.slice(brand.length + 1) : name).replace(/ \(.*\)$/, "");
+
+/** A signature model without its player: "Felix Lebrun Hyper Carbon" → "Hyper Carbon". "Timo Boll ALC" stays, because "ALC" alone says too little. */
+function withoutPlayer(product: string, player: string): string {
+  const plain = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const at = plain(product).indexOf(plain(player));
+  if (at === -1) return product;
+  const rest = `${product.slice(0, at)}${product.slice(at + player.length)}`.replace(/\s+/g, " ").trim();
+  return /[\s-]/.test(rest) ? rest : product;
+}
+
+const TITLE_MAX = 60;
+const DESCRIPTION_MAX = 160;
+
+/** "<name> Equipment <year>: " and as much of the setup as fits in a search result. */
+function pageTitle({ player, setup, shortNames }: Data): string {
+  const start = `${player.name} Equipment ${player.lastVerified.slice(0, 4)}: `;
+  const named = (name: (slot: SetupSlot) => string) => {
+    const [blade, forehand, backhand] = slots.map(({ slot }) => (isKnown(setup[slot]) ? name(slot) : null));
+    return { blade, rubbers: forehand && backhand && (forehand === backhand ? [forehand] : [forehand, backhand]) };
+  };
+  const styles = [
+    named((slot) => withoutBrand(setup[slot].name, setup[slot].brandName)),
+    named((slot) => shortNames[slot]),
+    named((slot) => withoutPlayer(shortNames[slot], player.name)),
+  ];
+  const options = [
+    ...styles.map(({ blade, rubbers }) => blade && rubbers && [blade, ...rubbers].join(", ")),
+    ...styles.map(({ rubbers }) => rubbers && (rubbers.length === 1 ? `Blade and ${rubbers[0]} Rubbers` : `Blade, ${rubbers.join(", ")}`)),
+    ...styles.map(({ rubbers }) => rubbers && (rubbers.length === 1 ? `${rubbers[0]} Rubbers` : rubbers.join(", "))),
+    ...styles.map(({ blade }) => blade && `${blade} and Rubbers`),
+  ];
+  const fits = options.find((o) => o && start.length + o.length <= TITLE_MAX);
+  return `${start}${fits || "Blade and Rubbers"}`;
+}
+
+/** The setup, the date of the check, and what else the page has, in 160 characters at most. */
+function pageDescription(data: Data): string {
+  const { player, history } = data;
+  const checked = `Checked ${formatDate(player.lastVerified)}`;
+  const leads = (["full", "reported", "short"] as const).map((names) => setupSentence(data, { names }));
+  const lead = leads.find((s) => s && s.length + checked.length + 2 <= DESCRIPTION_MAX) ?? `${player.name}'s table tennis blade and rubbers.`;
+  const extras = [
+    history.length > 0 ? ", with sources, photos, specs and earlier equipment." : ", with sources, photos, specs and players with similar gear.",
+    ", with sources, photos and specs.",
+    ", with sources and specs.",
+    ", with sources.",
+    ".",
+  ];
+  return `${lead} ${checked}${extras.find((e) => lead.length + 1 + checked.length + e.length <= DESCRIPTION_MAX) ?? ""}`;
+}
+
 export const meta: Route.MetaFunction = ({ loaderData }) => {
   if (!loaderData) return [];
-  const { player, setup } = loaderData;
+  const { player } = loaderData;
   const path = `/equipment/pros/${player.id}`;
   return equipmentMeta({
-    title: `${player.name} Equipment ${player.lastVerified.slice(0, 4)}: Blade and Rubbers`,
-    description: `${player.name}'s table tennis setup: ${slots
-      .filter(({ slot }) => isKnown(setup[slot]))
-      .map(({ slot, label }) => `${setupLabel(setup[slot])} (${label.toLowerCase()})`)
-      .join(", ") || "what is publicly known"}, with sources and dates.`,
+    title: pageTitle(loaderData),
+    description: pageDescription(loaderData),
     path,
     image: player.photo && { ...player.photo, alt: player.name },
     jsonLd: [
@@ -47,6 +127,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
         url: absolute(path),
+        dateModified: player.lastVerified,
         mainEntity: {
           "@type": "Person",
           name: player.name,
@@ -120,23 +201,24 @@ function HistoryEntry({ change }: { change: ResolvedSetupChange }) {
   );
 }
 
-type Data = Route.ComponentProps["loaderData"];
-
-/** The setup in one sentence. Slots nobody has confirmed are left out, and the verb follows the weakest confidence label. */
-function setupSentence(name: string, setup: Data["setup"]): string | null {
-  const known = slots.filter(({ slot }) => isKnown(setup[slot]));
-  if (!known.length) return null;
-  const bladeLabel = setupLabel(setup.blade);
-  // Some custom blades already have the word in their name.
-  const blade = `the ${bladeLabel}${/\bblade$/i.test(bladeLabel) ? "" : " blade"}`;
-  const sameRubber = setup.forehand.name === setup.backhand.name && known.length === 3;
-  const parts = sameRubber
-    ? [blade, `${setupLabel(setup.forehand)} rubber on both sides`]
-    : known.map(({ slot }) => (slot === "blade" ? blade : `${setupLabel(setup[slot])} on the ${slot}`));
-  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0];
-  const levels = known.map(({ slot }) => setup[slot].confidence);
-  const verb = levels.includes("unverified") ? "appears to use" : levels.includes("reported") ? "is reported to use" : "uses";
-  return `${name} ${verb} ${list}.`;
+/** "Latest change (2025): Butterfly Zyre 03 replaced Butterfly Dignics 05 (both sides)." */
+function LatestChangeNote({ change }: { change: NonNullable<Data["latestChange"]> }) {
+  return (
+    <>
+      Latest {change.items.length > 1 ? "changes" : "change"} (
+      <time dateTime={approxDateAttr(change.date, change.precision)}>{formatApproxDate(change.date, change.precision)}</time>):{" "}
+      {change.items
+        .map(
+          (c) =>
+            `${c.to} replaced ${/^unknown/i.test(c.from) ? "an unknown product" : c.from} (${slotsLabel(c.slots).toLowerCase()}${c.confidence === "unverified" ? ", unverified" : ""})`,
+        )
+        .join("; ")}
+      .{" "}
+      <a href="#history-heading" className="text-primary hover:underline">
+        Full history
+      </a>
+    </>
+  );
 }
 
 function Neighbour({ player, direction }: { player: Data["previous"]; direction: "previous" | "next" }) {
@@ -157,8 +239,8 @@ function Neighbour({ player, direction }: { player: Data["previous"]; direction:
 }
 
 export default function PlayerDetail({ loaderData }: Route.ComponentProps) {
-  const { player, setup, setupVisuals, specs, history, similar, news, previous, next } = loaderData;
-  const sentence = setupSentence(player.name, setup);
+  const { player, setup, setupVisuals, specs, history, latestChange, comparisons, similar, news, previous, next } = loaderData;
+  const sentence = setupSentence(loaderData, { links: true });
   const hasProfile = profileIds.includes(player.id);
   return (
     <article className="space-y-12">
@@ -202,7 +284,11 @@ export default function PlayerDetail({ loaderData }: Route.ComponentProps) {
               )}
             </p>
             <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">{player.name}'s equipment</h1>
-            {sentence && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{sentence}</p>}
+            {sentence && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{inline(sentence)}</p>}
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Last checked <time dateTime={player.lastVerified}>{formatDate(player.lastVerified)}</time>.{" "}
+              {latestChange && <LatestChangeNote change={latestChange} />}
+            </p>
             <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
               {hasProfile && (
                 <Link to={`/players/${player.id}`} className="rounded-full bg-primary px-4 py-2.5 text-primary-foreground hover:bg-primary/90">
@@ -222,19 +308,19 @@ export default function PlayerDetail({ loaderData }: Route.ComponentProps) {
           {slots.map(({ slot, label }) => {
             const visual = setupVisuals[slot];
             return (
-              <div key={slot} className="flex flex-col rounded-3xl border bg-card p-5">
-                <h2 className="font-sans text-sm font-semibold text-muted-foreground">{label}</h2>
+              <div key={slot} className="grid grid-cols-[5.5rem_minmax(0,1fr)] content-start gap-x-4 rounded-3xl border bg-card p-4 md:flex md:flex-col md:p-5">
+                <h2 className="col-start-2 font-sans text-sm font-semibold text-muted-foreground">{label}</h2>
                 {visual ? (
-                  <Link to={visual.href} tabIndex={-1} aria-hidden="true" className="mt-3 block">
-                    <ProductThumb photo={visual.photo} fallback={visual.illustration} className="h-40 w-full" />
+                  <Link to={visual.href} tabIndex={-1} aria-hidden="true" className="col-start-1 row-span-3 row-start-1 block md:mt-3">
+                    <ProductThumb photo={visual.photo} fallback={visual.illustration} className="h-24 w-full md:h-40" />
                   </Link>
                 ) : (
-                  <span className="mt-3 flex h-40 items-center justify-center rounded-xl border border-dashed bg-secondary/40 px-4 text-center text-sm text-muted-foreground">{isKnown(setup[slot]) ? "No shop version in our catalogue" : "No source names the model yet"}</span>
+                  <span className="col-start-1 row-span-3 row-start-1 flex h-24 items-center justify-center rounded-xl border border-dashed bg-secondary/40 px-1 text-center text-[11px] leading-tight text-muted-foreground md:mt-3 md:h-40 md:px-4 md:text-sm">{isKnown(setup[slot]) ? "No shop version in our catalogue" : "No source names the model yet"}</span>
                 )}
-                <div className="my-4 text-lg">
+                <div className="col-start-2 my-1 text-lg md:my-4">
                   <SetupCell item={setup[slot]} slot={slot} detailed />
                 </div>
-                {specs[slot] && <p className="mt-auto border-t pt-3 text-sm text-muted-foreground">{specs[slot]}</p>}
+                {specs[slot] && <p className="col-start-2 text-sm text-muted-foreground md:mt-auto md:border-t md:pt-3">{specs[slot]}</p>}
               </div>
             );
           })}
@@ -245,9 +331,13 @@ export default function PlayerDetail({ loaderData }: Route.ComponentProps) {
         />
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
           Professionals often use special versions and change equipment between events. If we know the version, the card shows it.
-          The specs belong to the linked shop product. Last checked {formatDate(player.lastVerified)}.
+          The specs belong to the linked shop product.
         </p>
       </section>
+
+      <ComparedWith title={`${player.name}'s equipment compared`} comparisons={comparisons}>
+        How these blades and rubbers differ from the products that players choose them against.
+      </ComparedWith>
 
       {similar.length > 0 && (
         <section aria-labelledby="similar-heading">
@@ -265,7 +355,7 @@ export default function PlayerDetail({ loaderData }: Route.ComponentProps) {
       )}
 
       <section aria-labelledby="history-heading">
-        <h2 id="history-heading" className="text-2xl font-bold tracking-tight">
+        <h2 id="history-heading" className="scroll-mt-24 text-2xl font-bold tracking-tight">
           {player.name}'s equipment history
         </h2>
         {history.length > 0 ? (

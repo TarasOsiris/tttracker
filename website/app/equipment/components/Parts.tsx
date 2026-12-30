@@ -2,8 +2,8 @@
 import { ArrowLeftRight, ExternalLink, Info } from "lucide-react";
 import { Link } from "react-router";
 import { formatDate } from "../labels";
-import type { BrandRef, PlayerRef } from "../store.server";
-import type { Fact, Image, ManufacturerRating, Source, Status } from "../models";
+import type { BrandRef, ComparisonLink, PlayerRef } from "../store.server";
+import type { Fact, Image, ManufacturerRating, SetupSlot, Source, Status } from "../models";
 import { BrandLogo, Credit, PlayerAvatar } from "./Media";
 import { cn } from "~/lib/utils";
 import { inline } from "~/components/site/legal-page";
@@ -108,7 +108,7 @@ export function Facts({ facts, sources }: { facts: Fact[]; sources: Source[] }) 
           return (
             <li key={f.text} className="rounded-2xl border bg-card p-4 text-sm leading-relaxed">
               {inline(f.text)}{" "}
-              <a href={f.source} target="_blank" rel="noopener noreferrer" className="text-xs whitespace-nowrap text-primary underline-offset-2 hover:underline">
+              <a href={f.source} target="_blank" rel="noopener noreferrer" className="text-xs text-primary underline-offset-2 hover:underline">
                 Source{s ? `: ${s.label}` : ""}
               </a>
             </li>
@@ -167,6 +167,9 @@ export function Sources({ sources, lastVerified }: { sources: Source[]; lastVeri
 
 const slotLabel = { blade: "Blade", forehand: "Forehand", backhand: "Backhand" } as const;
 
+/** Where a player uses an item: "Blade", "Forehand", "Backhand" or "Both sides". */
+export const slotsLabel = (slots: SetupSlot[]) => (slots.length > 1 ? "Both sides" : slotLabel[slots[0]]);
+
 export function UsedBy({ players }: { players: PlayerRef[] }) {
   if (players.length === 0) return null;
   return (
@@ -174,19 +177,47 @@ export function UsedBy({ players }: { players: PlayerRef[] }) {
       <h2 className="text-xl font-bold tracking-tight">Used by tracked pros</h2>
       <ul className="mt-3 flex flex-wrap gap-2">
         {players.map((p) => (
-          <li key={`${p.id}-${p.slot}`}>
-            <Link to={`/equipment/pros/${p.id}`} className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-sm hover:border-primary/40">
-              <PlayerAvatar photo={p.photo} name={p.name} country={p.country} className="size-6 text-xs" small />
-              {p.name}
-              <span className="text-xs text-muted-foreground">
-                {slotLabel[p.slot]}
-                {p.variant ? ` · ${p.variant}` : ""}
+          <li key={p.id}>
+            <Link to={`/equipment/pros/${p.id}`} className="inline-flex items-center gap-1.5 rounded-3xl border bg-card px-3 py-1.5 text-sm hover:border-primary/40">
+              <PlayerAvatar photo={p.photo} name={p.name} country={p.country} className="size-6 shrink-0 text-xs" small />
+              <span>
+                {p.name}{" "}
+                <span className="text-xs text-muted-foreground">
+                  {slotsLabel(p.slots)}
+                  {p.variant ? ` · ${p.variant}` : ""}
+                </span>
               </span>
             </Link>
           </li>
         ))}
       </ul>
       <p className="mt-2 text-xs text-muted-foreground">Pros often use custom or national-team versions; see each player's page for the details and source.</p>
+    </section>
+  );
+}
+
+/** Links to the articles that compare what the page is about; `ownId` puts that product first in each link. */
+export function ComparedWith({ title, comparisons, ownId, children }: { title: string; comparisons: ComparisonLink[]; ownId?: string; children?: React.ReactNode }) {
+  if (comparisons.length === 0) return null;
+  return (
+    <section>
+      <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
+      {children && <p className="mt-1 text-muted-foreground">{children}</p>}
+      <ul className="mt-3 flex flex-wrap gap-2">
+        {comparisons.map((c) => {
+          const [own, other] = c.b.id === ownId ? [c.b, c.a] : [c.a, c.b];
+          return (
+            <li key={c.slug}>
+              <Link
+                to={`/equipment/compare/${c.slug}`}
+                className="inline-flex rounded-full border bg-card px-4 py-2 text-sm font-medium hover:border-primary/40 hover:bg-secondary"
+              >
+                {own.name} vs {other.brandName === own.brandName ? other.name : `${other.brandName} ${other.name}`}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

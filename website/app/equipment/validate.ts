@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { smallImage } from "../lib/small-image";
 import { anchorId, versusPageAnchors } from "./labels";
-import type { Blade, BladeComparison, Brand, Guide, GlossaryTerm, Image, Player, Rubber, Source } from "./models";
+import type { Blade, Brand, Comparison, Guide, GlossaryTerm, Image, Player, Rubber, Source } from "./models";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 /** YYYY-MM-DD and a real calendar day (no 2025-02-30). */
@@ -29,7 +29,7 @@ export function validateEquipment(data: {
   players: Player[];
   guides: Guide[];
   glossary: GlossaryTerm[];
-  comparisons: BladeComparison[];
+  comparisons: Comparison[];
 }): void {
   // A day ahead of UTC, so a date written in a timezone east of UTC just after midnight isn't "in the future".
   const today = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
@@ -217,8 +217,9 @@ export function validateEquipment(data: {
       err(where, `slug must be "<end of a's id>-vs-<end of b's id>", e.g. "viscaria-vs-timo-boll-alc"`);
     if (comparisonSlugs.has(c.slug)) err(where, "duplicate slug");
     comparisonSlugs.add(c.slug);
-    for (const id of [c.a, c.b]) if (!bladeIds.has(id)) err(where, `points at unknown blade "${id}"`);
-    if (c.a === c.b) err(where, "compares a blade with itself");
+    const kind = c.kind ?? "blade";
+    for (const id of [c.a, c.b]) if (!(kind === "blade" ? bladeIds : rubberIds).has(id)) err(where, `points at unknown ${kind} "${id}"`);
+    if (c.a === c.b) err(where, `compares a ${kind} with itself`);
     const pair = [c.a, c.b].sort().join("|");
     if (pairs.has(pair)) err(where, "the same pair is compared twice");
     pairs.add(pair);
@@ -237,7 +238,8 @@ export function validateEquipment(data: {
       if (!id || anchors.has(id)) err(where, `section heading "${sec.heading}" is empty or repeats an anchor on the page`);
       anchors.add(id);
     }
-    const texts = [c.intro, c.verdict.a, c.verdict.b, ...c.sections.flatMap((s) => [s.heading, ...s.blocks.flatMap((b) => (typeof b === "string" ? [b] : b.list))]), ...c.faq.flatMap((f) => [f.q, f.a])];
+    for (const s of c.sections) if (s.table && (!s.table.caption.trim() || !s.table.rows.length)) err(where, `table in "${s.heading}" needs a caption and rows`);
+    const texts = [c.intro, c.verdict.a, c.verdict.b, ...c.sections.flatMap((s) => [s.heading, s.table?.caption ?? "", ...s.blocks.flatMap((b) => (typeof b === "string" ? [b] : b.list))]), ...c.faq.flatMap((f) => [f.q, f.a])];
     // FAQ text renders as plain text (and goes into FAQPage JSON-LD), so markdown would show literally.
     for (const f of c.faq) if (/\]\(|\*\*/.test(f.q + f.a)) err(where, `FAQ "${f.q}" uses markdown, which FAQ answers don't render`);
     const sourceUrls = new Set(c.sources.map((s) => s.url));

@@ -48,7 +48,7 @@ export function SetupCell({ item, slot, detailed }: { item: ResolvedSetupItem; s
   const variant = item.variant && !item.name.toLowerCase().includes(item.variant.toLowerCase()) ? item.variant : null;
   return (
     <div className="space-y-0.5">
-      <span className="flex items-center gap-1.5">
+      <span className={cn("flex items-center gap-1.5", detailed && "gap-y-0 max-md:flex-wrap")}>
         <BrandLogo logo={item.brandLogo} name={item.brandName ?? ""} className="h-4" />
         {href ? (
           <Link to={href} className="font-medium text-foreground hover:text-primary hover:underline">

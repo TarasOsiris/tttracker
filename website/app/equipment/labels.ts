@@ -1,5 +1,6 @@
 // Display names and formatting for equipment values. Unknown values render as an em dash, never a guess.
-import type { Blade, Confidence, Fiber, FiberPosition, Handle, Hardness, HardnessScale, Rubber, RubberType } from "./models";
+import { bandRange, hardnessBands } from "./hardness";
+import type { Blade, Confidence, Fiber, FiberPosition, Handle, Hardness, HardnessScale, ManufacturerRating, Rubber, RubberType } from "./models";
 
 export const DASH = "—";
 
@@ -92,6 +93,50 @@ export function formatThicknesses(r: Pick<Rubber, "spongeThicknesses">): string 
   return r.spongeThicknesses.length ? r.spongeThicknesses.join(", ") : DASH;
 }
 
+export const tackinessLabels: Record<NonNullable<Rubber["tackiness"]>, string> = {
+  "non-tacky": "Non-tacky",
+  "slightly-tacky": "Slightly tacky",
+  tacky: "Tacky",
+};
+
+type SpecRows<T> = { label: string; value: (item: T) => string }[];
+
+/** The blade rows of a comparison article. */
+export const bladeVersusRows: SpecRows<Blade> = [
+  { label: "Construction", value: construction },
+  { label: "Composition", value: (b) => b.layup ?? DASH },
+  { label: "Plies", value: (b) => (b.plies != null ? String(b.plies) : DASH) },
+  { label: "Composite", value: (b) => (b.fibers.length ? (b.fiberName ?? b.fibers.map((f) => fiberLabels[f]).join(", ")) : "None") },
+  { label: "Outer ply", value: (b) => b.outerWood ?? DASH },
+  { label: "Thickness", value: (b) => formatMm(b.thicknessMm) },
+  { label: "Weight", value: (b) => formatWeight(b.weightG) },
+  { label: "Handles", value: (b) => (b.handles.length ? b.handles.map((h) => handleLabels[h]).join(", ") : DASH) },
+  { label: "Maker's class", value: (b) => b.manufacturerClass ?? DASH },
+  { label: "Maker's ratings", value: (b) => formatRatings(b.manufacturerRatings) },
+  { label: "Made in", value: (b) => b.madeIn ?? DASH },
+];
+
+/** The rubber rows that the compare table and the comparison articles share. */
+export const rubberSpecRows: SpecRows<Pick<Rubber, "type" | "tackiness" | "hardness" | "spongeThicknesses" | "spongeColor" | "ittfApproved" | "madeIn" | "releaseYear" | "status">> = [
+  { label: "Type", value: (r) => rubberTypeLabels[r.type] },
+  { label: "Topsheet", value: (r) => (r.tackiness ? tackinessLabels[r.tackiness] : DASH) },
+  { label: "Sponge hardness", value: (r) => formatHardness(r.hardness) },
+  { label: "Approximate band", value: (r) => (r.hardness ? bandRange(hardnessBands(r.hardness)) || "Not banded" : DASH) },
+  { label: "Sponge thicknesses", value: formatThicknesses },
+  { label: "Sponge colour", value: (r) => r.spongeColor ?? DASH },
+  { label: "ITTF approved", value: (r) => (r.ittfApproved == null ? DASH : r.ittfApproved ? "Yes" : "No") },
+  { label: "Made in", value: (r) => r.madeIn ?? DASH },
+  { label: "Released", value: (r) => (r.releaseYear != null ? String(r.releaseYear) : DASH) },
+  { label: "Availability", value: (r) => (r.status === "current" ? "Current" : "Discontinued") },
+];
+
+/** The rubber rows of a comparison article. */
+export const rubberVersusRows: SpecRows<Rubber> = [...rubberSpecRows, { label: "Maker's ratings", value: (r) => formatRatings(r.manufacturerRatings) }];
+
+function formatRatings(ratings: ManufacturerRating[]): string {
+  return ratings.length ? ratings.map((r) => `${r.label} ${r.value}${r.max ? `/${r.max}` : ""}`).join(", ") : DASH;
+}
+
 /** One line of published specs for a setup card: "Inner composite · 5.8 mm · 86 g". Unknown values are left out. */
 export function bladeSpecLine(b: Pick<Blade, "fibers" | "fiberPosition" | "thicknessMm" | "weightG">): string {
   return [construction(b), b.thicknessMm != null && formatMm(b.thicknessMm), b.weightG && formatWeight(b.weightG)].filter(Boolean).join(" · ");
@@ -113,7 +158,7 @@ export function anchorId(heading: string): string {
     .replace(/^-|-$/g, "");
 }
 
-/** Anchors the blade-vs-blade page sets itself; article headings must not reuse them. */
+/** Anchors the comparison page sets itself; article headings must not reuse them. */
 export const versusPageAnchors = ["main", "verdict", "specs", "faq", "sources"];
 
 /** The machine-readable form of an approximate date, for `<time dateTime>`: "2024", "2024-10" or "2024-10-11". */
