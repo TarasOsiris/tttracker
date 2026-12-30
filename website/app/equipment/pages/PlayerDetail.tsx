@@ -229,7 +229,7 @@ export default function PlayerDetail({ loaderData }: Route.ComponentProps) {
                     <ProductThumb photo={visual.photo} fallback={visual.illustration} className="h-40 w-full" />
                   </Link>
                 ) : (
-                  <span className="mt-3 flex h-40 items-center justify-center rounded-xl border border-dashed bg-secondary/40 px-4 text-center text-sm text-muted-foreground">No shop version in our catalogue</span>
+                  <span className="mt-3 flex h-40 items-center justify-center rounded-xl border border-dashed bg-secondary/40 px-4 text-center text-sm text-muted-foreground">{isKnown(setup[slot]) ? "No shop version in our catalogue" : "No source names the model yet"}</span>
                 )}
                 <div className="my-4 text-lg">
                   <SetupCell item={setup[slot]} slot={slot} detailed />

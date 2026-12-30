@@ -3,7 +3,7 @@ name: pro-setups-update
 description: Weekly refresh of the pro player rankings and equipment setups on the website's equipment encyclopedia, with sources, then push to master. Used by the scheduled pro-setups routine.
 ---
 
-Run from `website/`. Player data is in `app/equipment/data/players.ts` (types in `app/equipment/models.ts`); the catalog is one
+Run from `website/`. Player data is in `app/equipment/data/players-men.ts`, `players-women.ts` and `players-notable.ts` (types in `app/equipment/models.ts`); the catalog is one
 file per brand in `app/equipment/data/brands/`. `npm run build` runs `app/equipment/validate.ts`, which fails on a slot
 without a source, an unknown catalog id or a bad date. Use today's date for every `accessed`, `asOf` and `lastVerified`
 you write.
@@ -47,6 +47,14 @@ reputable equipment coverage. Match photos alone are not enough to change a slot
 - Non-retail gear (national/provincial rubbers, custom or relabelled blades, special editions not on sale) goes in
   `variant`, with `itemId` pointing at the closest retail catalog item only if the source names that product; else `itemId: null`.
 - Re-checking a slot with no change: update `lastVerified` on the player only. Don't bump `asOf` unless a new source confirms it.
+
+## 2b. One new player page each week
+People search for "<player> equipment", so each run adds one or two well-known players who have no page to `players-notable.ts`.
+- Choose players that people search for: world and Olympic medalists, national number ones, players in the news. Candidates:
+  Chen Meng (sources disagree in December 2026: check again), Liu Shiwen, Xu Xin, Zhang Jike, Jun Mizutani, Mattias Falck, Kanak Jha,
+  Lily Zhang, Sharath Kamal, Hend Zaza, Dina Meshref, Marcos Freitas, Kristian Karlsson.
+- All rules of step 2 apply. A page needs at least one slot with a real source. If no source names an item, write "Not publicly
+  confirmed". If you find nothing solid, add nobody.
 
 ## 3. New catalog items
 If a pro switches to a retail blade or rubber that isn't in the catalog, add it to the brand's file under

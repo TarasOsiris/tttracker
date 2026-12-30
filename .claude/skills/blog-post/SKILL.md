@@ -5,6 +5,9 @@ description: Write and publish a table tennis news blog post on the website (res
 
 Run from `website/`. Posts live in `app/content/blog-posts.ts` (newest first); the page templates are `app/routes/blog.tsx` and `app/routes/blog-post.tsx`. Prerender list and `sitemap.xml` pick up new posts automatically.
 
+The routine publishes one post each week, on Thursday. One strong post is better than five thin ones: Google showed most of the
+daily posts of 2026 and sent almost no visits to them. Cover the full week, and publish nothing if there is no real news.
+
 ## 1. Research
 - WebSearch the latest table tennis news (WTT, ITTF, major events, upsets, rankings, equipment, rule changes). Use today's date, and do not repeat a story already in `blog-posts.ts`.
 - WebFetch the best sources for exact scores and names. Some sites (ittf.com, scmp.com) return 403; use search snippets only for facts and say so in the final report. Never state a score, date or name you did not see in a source.
@@ -14,7 +17,11 @@ Run from `website/`. Posts live in `app/content/blog-posts.ts` (newest first); t
 - Hook intro in 2-3 sentences with the most surprising fact. Conversational, active voice, short paragraphs.
 - `takeaways`: 4-5 "In short" bullets.
 - Sections with concrete scores, names and a "why it matters" line. End with a section that ties to the app: link to `/` (the log), `/serves`, `/spins`, `/drills`, `/quiz` where relevant.
-- Link generously: player names to their Wikipedia page, events to worldtabletennis.com / ittf.com / Wikipedia, results to a tracker. Only link URLs you saw in search results or know exist.
+- Link each main player to their own page on this website at least one time: `/players/<id>` if the page exists, else
+  `/equipment/pros/<id>` (ids in `app/equipment/data/players-men.ts`, `players-women.ts` and `players-notable.ts`). Names in the
+  text get this link automatically (`app/content/blog.server.ts`), so check that the spelling matches `name` or `aliases`.
+  If the story mentions equipment, add one sentence with the blade or rubbers of the player and link the setup page.
+- Link generously: other player names to their Wikipedia page, events to worldtabletennis.com / ittf.com / Wikipedia, results to a tracker. Only link URLs you saw in search results or know exist.
 - List every source under `sources`.
 
 ## 3. Images (required: hero plus 1-2 inline)
