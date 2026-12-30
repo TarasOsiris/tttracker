@@ -78,6 +78,89 @@ const ljubljanaArena = { ...hero, caption: "A packed arena at the 2026 World Tea
 export const blogPostsByLocale: Partial<Record<Locale, BlogPost[]>> & { en: BlogPost[] } = {
   en: [
   {
+    slug: "ettu-champions-league-women-2026-27-stage-2-tarnobrzeg-etival-unbeaten-han-ying",
+    topic: "results",
+    title: "ETTU Champions League Women: Tarnobrzeg Lead, Etival Unbeaten",
+    seoTitle: "ETTU Champions League Women 2026-27 Stage 2: Tarnobrzeg, Etival, Saint-Quentin",
+    description:
+      "ETTU Champions League Women Stage 2: Tarnobrzeg lead on 41 points, Etival are unbeaten on 39, Saint-Quentin climb to 4th. Plus JOOLA's 2029 deal and ETTU news.",
+    published: "2026-12-30",
+    readMinutes: 5,
+    keywords: [
+      "ETTU Champions League Women 2026-27",
+      "Tarnobrzeg table tennis",
+      "Etival ASRTT",
+      "Han Ying Tarnobrzeg",
+      "Champions League Women Final 4 Metz",
+      "JOOLA ETTU partnership 2029",
+      "table tennis news",
+    ],
+    hero: {
+      src: "/blog/han-ying-rio-2016.webp",
+      width: 1200,
+      height: 675,
+      alt: "Han Ying in a black Germany shirt crouching ready to receive at the table",
+      caption: "Han Ying playing for Germany at the 2016 Rio Olympics. Archive photo, not from the Champions League.",
+      credit: "Sander van Ginkel, CC BY-SA 2.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Han_Ying_(GER)_Rio2016.jpg",
+    },
+    intro:
+      "While the men's last eight is set, the women's Champions League is in the thick of Stage 2, and only one club is unbeaten: French side Etival ASRTT. They are second, two points behind the defending champions KTS Enea Siarkopol Tarnobrzeg, who lead on 41. Behind them, a rush of French clubs is chasing a Final 4 place.",
+    takeaways: [
+      "**Standings after Round 4:** Tarnobrzeg 41 points, Etival ASRTT 39, Metz TT 36, Saint-Quentin TT 33, per the ETTU.",
+      "**Etival:** beat Metz TT 10-5 on 20 December for a fourth straight Stage 2 win.",
+      "**Tarnobrzeg:** beat ttc berlin eastside 10-5 on 19 December, with Han Ying and Fu Yu winning.",
+      "**What's at stake:** the top two clubs after Stage 2 go straight to the Final 4; third to sixth play Stage 3 play-offs.",
+      "**Off the table:** JOOLA extended its ETTU deal to 2029, and the ETTU joined the new European Sports association.",
+    ],
+    sections: [
+      {
+        heading: "Tarnobrzeg stay on top, Berlin lose a player to injury",
+        blocks: [
+          "On Saturday 19 December, per the [ETTU report](https://www.ettu.org/kts-enea-siarkopol-tarnobrzeg-take-the-lead-as-ucam-cartagena-tm-edge-linz-ag-froschberg/), Tarnobrzeg beat ttc berlin eastside 10-5. [Han Ying](https://en.wikipedia.org/wiki/Han_Ying) beat Sabina Surjan 3-0 (11-5, 11-8, 11-5), and Xiaoxin Yang beat Surjan 2-1 (11-6, 11-5, 8-11). Berlin's [Shan Xiaona](https://en.wikipedia.org/wiki/Shan_Xiaona) won both of her matches, 2-1 over Yang and 2-1 over Han (6-11, 11-7, 6-11 from Han's side).",
+          "Fu Yu's 3-0 win over Natalia Bajor was recorded as 11-0, 11-0, 11-0: Bajor was injured and did not compete. **Why it matters:** the defending champions have won three straight in Stage 2 and top the table on 41 points.",
+          "In the same round UCAM Cartagena TM edged Linz AG Froschberg 8-7, with Maria Xiao and Tin-Tin Ho both winning twice. Linz are provisionally fourth on 28 points and Cartagena have 24, according to the ETTU.",
+        ],
+      },
+      {
+        heading: "Etival are the only unbeaten club",
+        blocks: [
+          "Sunday 20 December was Round 4. Per the [ETTU](https://www.ettu.org/etival-asrtt-remain-unbeaten/), Etival ASRTT beat fellow French club Metz TT 10-5. Yangzi Liu beat Charlotte Lutz 3-0 (11-5, 12-10, 11-5) and Hana Goda 2-1 (12-10, 6-11, 11-5), and Jieni Shao won her tie against Lutz 2-1 (11-4, 11-6, 9-11).",
+          "That leaves Etival on 39 points with four wins from four, second behind Tarnobrzeg. Metz are third on 36. A note on the sources: the ETTU page lists only five matches per tie, so I have not given every individual result.",
+        ],
+      },
+      {
+        heading: "Saint-Quentin make their move",
+        blocks: [
+          "Saint-Quentin TT crushed SKST Plus Hodonin 13-2, with Mo Zhang winning 3-0 (11-6, 12-10, 11-6) and Camille Lutz winning 3-0 (11-6, 11-3, 11-3) in the listed matches. They climb to fourth on 33 points. Hodonin have no win after four rounds.",
+          "The ETTU says the result strengthens Saint-Quentin's bid for the Final 4. The format is the point: the top two clubs of Stage 2 qualify directly, and clubs from third to sixth go into the Stage 3 play-offs. The ETTU Congress earlier approved a [new Women's Champions League model with a Final 4 in Metz](https://ettu.org/ettu-congress-in-ljubljana-charts-the-future-of-european-table-tennis), which gives Metz an extra reason to chase a top-two finish.",
+        ],
+      },
+      {
+        heading: "Off the table: JOOLA, a school, and a new European body",
+        blocks: [
+          "On 3 December the ETTU [announced](https://www.ettu.org/joola-renews-and-extends-ettu-partnership-2027-2029/) that JOOLA will remain title sponsor of the Europe Youth Series for 2027, 2028 and 2029. JOOLA also becomes title sponsor of the new JOOLA ETTU Competition Management School, which trains the people who run events. Its first edition starts on 15 December 2026 with online seminars, followed by practical training at an ETTU event.",
+          "On 1 December, per the [ETTU](https://www.ettu.org/european-sports-association-established/), thirteen European federations including the ETTU met in Baku and founded the European Sports association, a body meant to let federations share best practice and raise European sport's global voice.",
+          "In his [year-end message](https://www.ettu.org/presidents-year-end-message-together-towards-2027/) of 18 December, ETTU President Pedro Moura called 2026 a year of growth, modernisation and innovation and promised stronger competitions and more support for the 58 member associations in 2027.",
+        ],
+      },
+      {
+        heading: "What to watch, and your own game",
+        blocks: [
+          "Every one of these ties turns on several players, so depth beats one star, and club teams are the same. Take that to your own league nights. Log your own league ties in [Ping Pong & Table Tennis Log](/), add a new serve from the [serve library](/serves), study [spin](/spins), run the [drills](/drills) and test yourself with the [quiz](/quiz).",
+          "Related reading: the men's side of the competition in our [quarterfinal report](/blog/champions-league-men-quarterfinals-2026-27-saarbrucken-orlicz-priego-first-quarterfinal-nimes-lebrun), and the [Singles World Cup in Montpellier](/blog/ittf-singles-world-cup-montpellier-2027-galbot-robots-youth-series-news).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "ETTU: Tarnobrzeg take the lead as Cartagena edge Linz (19 Dec 2026)", url: "https://www.ettu.org/kts-enea-siarkopol-tarnobrzeg-take-the-lead-as-ucam-cartagena-tm-edge-linz-ag-froschberg/" },
+      { label: "ETTU: Etival ASRTT remain unbeaten (20 Dec 2026)", url: "https://www.ettu.org/etival-asrtt-remain-unbeaten/" },
+      { label: "ETTU: JOOLA renews and extends ETTU partnership 2027-2029", url: "https://www.ettu.org/joola-renews-and-extends-ettu-partnership-2027-2029/" },
+      { label: "ETTU: European Sports association established", url: "https://www.ettu.org/european-sports-association-established/" },
+      { label: "ETTU: President's year-end message", url: "https://www.ettu.org/presidents-year-end-message-together-towards-2027/" },
+    ],
+  },
+  {
     slug: "champions-league-men-quarterfinals-2026-27-saarbrucken-orlicz-priego-first-quarterfinal-nimes-lebrun",
     topic: "results",
     title: "Table Tennis Champions League Quarterfinals: Saarbrücken, Priego, Nîmes",
