@@ -1,1 +1,1 @@
-turnier,liga,verein,trainer,siegquote,aufschlag,doppel,übungen,bilanz,noppen,gegner,ergebnisse,ttr
+ping pong,zähler,punktezähler,turnier,liga,verein,trainer,siegquote,aufschlag,doppel,bilanz,gegner

@@ -1,61 +1,65 @@
-Följ din bordtennisträning som ett proffs
+Samla alla pass, matcher och motståndare i en enkel träningsdagbok för bordtennis och pingis.
 
-Table Tennis Training Tracker är träningskompisen för spelare på alla nivåer. Bygg upp regelbundna vanor, registrera varje match du spelar och se ditt spel bli bättre med tiden.
+Bordtennisdagboken visar hur mycket du tränar, vilka du slår och hur din vinstandel förändras. För klubbspelare, seriespelare, tränare och alla som spelar pingis för nöjes skull.
 
-LOGGA PASS PÅ NÅGRA SEKUNDER
+POÄNGTAVLA: RÄKNA BORDTENNISPOÄNG I DIN DAGBOK
 
-Registrera träningen med alla detaljer som spelar roll:
+- Två stora poängfält: tryck på en sida för att lägga till en poäng
+- Set till 11 eller 21 poäng, bäst av 1, 3, 5 eller 7 set
+- Appen visar vem som servar, även när setet går till förlängning
+- Ångra valfri poäng
+- Skärmen förblir tänd i både stående och liggande läge
+- Spara matchen i dagboken med resultatet för varje set
 
-- Längd – allt från 5 till 300 minuter
-- Typ av pass – Teknik, Matchspel, Tävling, Serveträning, Fysträning, Fritt spel eller Övrigt
-- RPE (Rate of Perceived Exertion) – skatta intensiteten från 1 till 10 för att följa träningsbelastningen
-- Anteckningar – övningar du körde, iakttagelser, saker att förbättra
-- Datum – logga dagens pass eller fyll i tidigare träningsdagar i efterhand
+LOGGA TRÄNINGEN PÅ NÅGRA SEKUNDER
 
-REGISTRERA MATCHER OCH MOTSTÅNDARE
+- Längd från 10 till 300 minuter
+- Typ av pass: Teknik, Matchspel, Tävling, Serveträning, Fysträning, Fritt spel eller Övrigt
+- Intensitet (RPE) från 1 till 10
+- Anteckningar om övningar, servar och det du vill förbättra
+- Logga dagens pass eller fyll i ett tidigare pass
 
-Varje pass kan innehålla matcherna du spelade:
+SPARA MATCHRESULTAT OCH MOTSTÅNDARE
 
-- Resultat set för set, singel eller dubbel
-- Tävlingsnivå – Träning, Serie eller Tävling
-- Markera vilka matcher som var rankade
-- För en lista över motståndare med klubb, ranking, spelhand och spelstil – Anfallare, Försvarare, Allround, Noppor eller Chopspelare
-- Anteckningar för varje match, så att du minns vad som faktiskt fungerade
+- Resultat i set för varje match, singel eller dubbel
+- Träning, Serie eller Tävling, med markering för rankade matcher
+- Motståndarlista med klubb, ranking, spelhand och spelstil: Anfallare, Försvarare, Allround, Noppor eller Chopspelare
+- Anteckningar om varje match så att du minns vad som fungerade
 
-STATISTIK SOM SVARAR PÅ VERKLIGA FRÅGOR
+BORDTENNISSTATISTIK SOM SVARAR PÅ DINA FRÅGOR
 
-- Vinstandel och vinster/förluster för alla matcher du loggar
+- Vinstandel och facit för vinster och förluster
 - Diagram över matchresultat
-- Träningstid per vecka, med totaler och snitt
-- En värmekarta över 12 månaders träning som visar hur regelbundet du tränar i en överblick
-- Välj vilka widgetar som ska visas på statistikskärmen
+- Träningstid per vecka med totaler och snitt
+- Värmekarta över 12 månaders träning
+- Du väljer vilka diagram som visas
 
-SMART KALENDERVY
+WIDGETAR, ICLOUD OCH APPLE HEALTH
 
-- Växla mellan månads- och veckovy
-- Tydliga markeringar visar hur många pass du har haft i en överblick
-- Tryck på ett datum för att se den dagens pass
-- Välj själv vilken dag veckan ska börja på
+- Widgetar på hem- och låsskärmen för träningsöversikten, värmekartan och senaste passet
+- Starta ett pass från Kontrollcenter, låsskärmen eller åtgärdsknappen
+- Gratis iCloud-synk för pass, matcher och motståndare
+- Importera ett bordtennispass från Apple Watch via Apple Health. Appen fyller i datum och längd
 
-WIDGETAR PÅ HEM- OCH LÅSSKÄRMEN
+SE DIN TRÄNINGSRYTM I KALENDERN
 
-- Widgetar på hemskärmen för din träningsöversikt, din värmekarta över 12 månader och ditt senaste pass
-- Widgetar på låsskärmen som håller veckans siffror inom synhåll
-- Logga ett nytt pass direkt från Kontrollcenter, låsskärmen eller åtgärdsknappen
+- Vecko- och månadsvy
+- Färgade prickar visar typen av pass
+- Välj själv veckans första dag
 
-BYGGD FÖR SPELARE
+TT TRACKER PRO: ENGÅNGSKÖP UTAN ABONNEMANG
 
-- Logga ett pass på under 30 sekunder
-- Fungerar helt offline, med valfri iCloud-synk mellan dina enheter
-- Inget konto behövs, ingen registrering
+- Träningssviter och träningsbelastning per vecka
+- Facit för inbördes möten mot varje motståndare
+- Veckodiagram för 6 månader, ett år eller hela historiken
+- Två extra widgetar, puls för kopplade pass, CSV-export och accentfärger
+
+ENKELT FRÅN BÖRJAN
+
+- Inget konto, ingen registrering
+- Fungerar offline
+- Ingen reklam
 - Ljust och mörkt tema
-- Finns på 22 språk
+- 22 språk
 
-PERFEKT FÖR
-
-- Tävlingsspelare som följer träningsvolym och matchresultat
-- Klubbspelare som vill bygga regelbundna vanor
-- Tränare som håller koll på spelarnas belastning
-- Motionsspelare som vill hålla motivationen uppe
-
-Börja följa din bordtennisresa redan i dag. Varje pass räknas.
+Logga nästa träningspass eller pingismatch redan i dag och se hur ditt spel utvecklas.

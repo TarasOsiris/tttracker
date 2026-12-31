@@ -1,1 +1,1 @@
-rival,cuaderno,entrenador,liga,torneo,victorias,ejercicios,saque,pala,raqueta,diario,estadísticas
+rival,cuaderno,entrenador,liga,torneo,victoria,ejercicio,saque,pala,raqueta,estadística,partido,set

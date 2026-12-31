@@ -2,6 +2,15 @@ Ghi lại mọi buổi tập, trận đấu và đối thủ bóng bàn hay ping
 
 Nhật ký Bóng bàn cho bạn biết mình tập bao nhiêu, từng thắng ai và tỷ lệ thắng thay đổi ra sao. Dành cho người chơi ở CLB, người chơi ở các giải theo mùa, huấn luyện viên và mọi người chơi ping pong giải trí.
 
+TỶ SỐ TRỰC TIẾP: BẢNG ĐIỂM BÓNG BÀN TRONG NHẬT KÝ
+
+- Hai vùng điểm lớn. Chạm vào một bên để thêm một điểm
+- Ván 11 hoặc 21 điểm. Ai thắng quá nửa trong 1, 3, 5 hoặc 7 ván thì thắng trận
+- Ứng dụng báo lượt giao bóng, kể cả khi hòa ở điểm quyết định
+- Hoàn tác bất kỳ điểm nào
+- Cầm điện thoại dọc hoặc ngang, màn hình vẫn sáng
+- Lưu trận vào nhật ký cùng tỷ số từng ván
+
 GHI BUỔI TẬP TRONG VÀI GIÂY
 
 - Thời lượng từ 10 đến 300 phút

@@ -2,6 +2,15 @@ Anota cada sesión, partido y rival de tenis de mesa o ping pong en un sencillo 
 
 Tu diario de tenis de mesa te muestra cuánto entrenas, a quién ganas y cómo cambia tu porcentaje de victorias. Para jugadores de club y de liga, entrenadores y quienes juegan por diversión.
 
+MARCADOR EN VIVO: EL TANTEO DE TENIS DE MESA EN TU DIARIO
+
+- Dos zonas grandes de tanteo: toca un lado para sumar un punto
+- Juegos a 11 o 21 puntos, al mejor de 1, 3, 5 o 7
+- La app indica quién saca, también en el empate a 10 o 20
+- Deshaz cualquier punto
+- Juega con el móvil en vertical u horizontal: la pantalla sigue encendida
+- Guarda el partido en tu diario con el tanteo de cada juego
+
 APUNTA TUS ENTRENOS EN SEGUNDOS
 
 - Duración: de 10 a 300 minutos

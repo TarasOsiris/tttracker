@@ -1,1 +1,1 @@
-Ping pong & table tennis tracker: log training, matches, opponents and win rate
+Ping pong & table tennis scoreboard and tracker: score matches, log training

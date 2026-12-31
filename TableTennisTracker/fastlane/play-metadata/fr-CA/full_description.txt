@@ -1,57 +1,63 @@
-Suivez votre entraînement au tennis de table comme un pro
+Notez chaque séance, partie et adversaire de tennis de table ou de ping-pong dans un simple journal d’entraînement.
 
-Ce journal de tennis de table accompagne les joueuses et les joueurs de tous les calibres. Prenez des habitudes régulières, notez chaque partie disputée et voyez votre jeu progresser d'une saison à l'autre.
+Votre journal de tennis de table indique combien vous vous entraînez, qui vous battez et comment évolue votre taux de victoire. Pour les joueurs de club et de ligue, les entraîneurs et les joueurs récréatifs.
 
-Que vous disiez tennis de table ou ping-pong, entraînements, parties et adversaires tiennent dans un seul journal.
+SCORE EN DIRECT : LE POINTAGE AU TENNIS DE TABLE DANS VOTRE JOURNAL
 
-INSCRIVEZ UNE SÉANCE EN QUELQUES SECONDES
+- Deux grandes zones : touchez un côté pour ajouter un point
+- Manches à 11 ou 21 points, au meilleur de 1, 3, 5 ou 7
+- L’app indique qui sert, même à 10 ou 20 partout
+- Annulez n’importe quel point
+- À la verticale ou à l’horizontale, l’écran reste allumé
+- Notez la partie dans votre journal avec le pointage de chaque manche
 
-Notez votre entraînement avec tout ce qui compte vraiment :
+NOTEZ VOS SÉANCES EN QUELQUES SECONDES
 
-- Durée - de 5 à 300 minutes
-- Type de séance - technique, parties, tournoi, travail du service, préparation physique, jeu libre ou autre
-- RPE (perception de l'effort) - donnez une intensité de 1 à 10 pour suivre votre charge de travail
-- Notes - exercices travaillés, observations, aspects à améliorer
-- Date - inscrivez la séance du jour ou rattrapez des journées passées
+- Durée : de 10 à 300 minutes
+- Type : technique, partie, tournoi, travail du service, préparation physique, jeu libre ou autre
+- Intensité (RPE) de 1 à 10
+- Notes sur les exercices, les services et les aspects à améliorer
+- Séance du jour ou d’une date passée
 
-VOS PARTIES ET VOS ADVERSAIRES
+NOTEZ LE POINTAGE ET VOS ADVERSAIRES
 
-Chaque séance peut contenir les parties que vous avez jouées :
+- Pointage en manches de chaque partie, en simple ou en double
+- Entraînement, ligue ou tournoi. Indiquez les parties qui comptent au classement
+- Liste d’adversaires : club, classement, main dominante et style (attaquant, défenseur, polyvalent, picots ou coupeur)
+- Notes par partie pour retenir ce qui a fonctionné
 
-- Pointage manche par manche, en simple ou en double
-- Niveau de compétition - entraînement, ligue ou tournoi
-- Indiquez les parties qui comptent au classement
-- Tenez une liste d'adversaires avec le club, le classement, la main dominante et le style de jeu - attaquant, défenseur, polyvalent, picots ou coupeur
-- Des notes pour chaque partie, pour vous rappeler ce qui a vraiment fonctionné
+VOS STATISTIQUES DE TENNIS DE TABLE
 
-DES STATISTIQUES QUI RÉPONDENT À DE VRAIES QUESTIONS
+- Taux de victoire et fiche victoires-défaites
+- Graphique des résultats des parties
+- Temps d’entraînement par semaine : totaux et moyennes
+- Carte thermique des séances sur 12 mois
+- Choisissez vos graphiques
 
-- Pourcentage de victoires et fiche victoires-défaites sur toutes vos parties
-- Graphique des résultats de parties
-- Temps d'entraînement par semaine, avec totaux et moyennes
-- Une carte thermique de 12 mois qui montre votre régularité d'un seul coup d'œil
-- Choisissez les modules affichés à votre écran de statistiques
+WIDGETS ET HEALTH CONNECT
 
-UN CALENDRIER CLAIR
+- Widgets d’accueil : résumé d’entraînement, carte thermique d’activité et dernière séance
+- Importez un entraînement de tennis de table de votre montre ou app de mise en forme via Health Connect. La date et la durée s’ajoutent automatiquement
 
-- Passez de la vue par mois à la vue par semaine
-- Des repères visuels montrent à quel point vos séances sont rapprochées
-- Touchez une date pour voir les séances de cette journée
-- Choisissez vous-même le premier jour de la semaine
+UN CALENDRIER POUR VOIR VOTRE RÉGULARITÉ
 
-CONÇU POUR LES JOUEURS
+- Vues par semaine et par mois
+- Points de couleur selon le type de séance
+- Premier jour de la semaine au choix
 
-- Une séance inscrite en moins de 30 secondes
-- Fonctionne entièrement hors ligne - vos données restent dans votre appareil
-- Aucun compte, aucune inscription
-- Thème clair et thème sombre
-- Disponible en 22 langues
+TT TRACKER PRO : UN ACHAT, SANS ABONNEMENT
 
-IDÉAL POUR
+- Séries et charge d’entraînement par semaine
+- Fiche en face-à-face avec chaque adversaire
+- Graphiques par semaine sur 6 mois, un an ou depuis le début
+- Deux widgets de plus, fréquence cardiaque des entraînements liés, export CSV et couleurs d’accent
 
-- Les joueurs de compétition qui suivent leur volume d'entraînement et leurs résultats
-- Les joueurs de club qui veulent rester réguliers
-- Les entraîneurs qui surveillent la charge de leurs athlètes
-- Les joueurs récréatifs qui veulent rester motivés
+LA SIMPLICITÉ AVANT TOUT
 
-Commencez dès aujourd'hui à écrire votre parcours au tennis de table. Chaque séance compte.
+- Sans compte ni inscription
+- Fonctionne hors ligne
+- Sans publicité
+- Thèmes clair et sombre
+- 22 langues
+
+Notez votre prochaine séance ou partie de ping-pong dès aujourd’hui et voyez votre jeu progresser.

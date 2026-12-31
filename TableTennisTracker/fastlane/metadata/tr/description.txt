@@ -1,61 +1,65 @@
-Masa tenisi çalışmalarını profesyoneller gibi takip et
+Masa tenisi ve pinpon antrenmanlarını, maçlarını ve rakiplerini tek bir sade antrenman günlüğünde tut.
 
-Bu uygulama her seviyeden oyuncu için hazırlanmış bir antrenman defteri. Düzenli çalışma alışkanlığı kur, oynadığın her maçı gir ve oyununun zamanla nasıl geliştiğini gör.
+Masa Tenisi Takipçisi ne kadar çalıştığını, kimi yendiğini ve galibiyet oranının nasıl değiştiğini gösterir. Kulüp ve lig oyuncuları, antrenörler ve keyif için pinpon oynayan herkes için.
 
-SANİYELER İÇİNDE ANTRENMAN EKLE
+CANLI SKOR: GÜNLÜĞÜNDE MASA TENİSİ SKOR TABLOSU
 
-Çalışmanı önemli olan tüm ayrıntılarıyla sakla:
+- İki büyük skor alanı. Sayı eklemek için ilgili tarafa dokun
+- 11 veya 21 sayılık setler. 1, 3, 5 ya da 7 setin çoğunu alan kazanır
+- Set uzatmaya gitse bile servis sırasını gör
+- İstediğin sayıyı geri al
+- Telefonu dik veya yatay tut. Ekran açık kalır
+- Maçı her setin skoruyla birlikte günlüğüne kaydet
 
-- Süre: 5 ile 300 dakika arası
-- Antrenman türü: teknik, maç çalışması, turnuva, servis çalışması, kondisyon, serbest oyun veya diğer
-- RPE (algılanan zorluk derecesi): şiddeti 1 ile 10 arasında puanla ve yüklenmeni izle
-- Notlar: çalıştığın alıştırmalar, gözlemler, geliştirilecek yönler
-- Tarih: bugünün antrenmanını gir ya da geçmiş günleri sonradan tamamla
+SANİYELER İÇİNDE ANTRENMAN KAYDET
 
-MAÇLAR VE RAKİPLER
+- 10 ile 300 dakika arası süre
+- Antrenman türleri: Teknik, Maç, Turnuva, Servis Antrenmanı, Kondisyon, Serbest Oyun veya Diğer
+- 1 ile 10 arası yoğunluk (RPE)
+- Alıştırmalar, servisler ve geliştireceğin noktalar için notlar
+- Bugünkü veya geçmişteki herhangi bir antrenman
 
-Her antrenmana o gün oynadığın maçları ekleyebilirsin:
+MAÇ SKORLARINI VE RAKİPLERİ KAYDET
 
-- Set set skorlar, tekler ya da çiftler
-- Müsabaka düzeyi: antrenman, lig ya da turnuva
-- Puan getiren maçları işaretle
-- Rakip listeni kulüp, puan, el kullanımı ve oyun stiliyle tut: atak, defans, çok yönlü, tırtıklı ya da kesici
-- Maç başına notlar, neyin gerçekten işe yaradığını hatırlaman için
+- Tekler ve çiftlerde her maçın set cinsinden skoru
+- Antrenman, Lig veya Turnuva. Sıralamaya sayılan maçlara işaret koy
+- Rakip listesi: kulüp, puan, baskın el ve oyun tarzı. Hücumcu, defansçı, çok yönlü, tırtıklı lastik oyuncusu veya kesici
+- Her maç için not tut, neyin işe yaradığını hatırla
 
-GERÇEK SORULARA CEVAP VEREN İSTATİSTİKLER
+SORULARINA YANIT VEREN MASA TENİSİ İSTATİSTİKLERİ
 
 - Galibiyet oranı ve galibiyet/mağlubiyet dökümü
-- Maç sonuçlarını gösteren grafik
-- Haftalık antrenman süresi, toplam ve ortalamalarıyla
-- 12 aylık ısı haritasıyla istikrarını tek bakışta gör
-- İstatistik ekranında hangi kartların görüneceğini sen seç
+- Maç sonuçları grafiği
+- Toplam ve ortalamalarla haftalık antrenman süresi
+- 12 aylık antrenman ısı haritası
+- Göreceğin grafikleri sen seç
 
-AKILLI TAKVİM
+WİDGET’LAR, iCloud VE APPLE HEALTH
 
-- Ay ve hafta görünümü arasında geçiş yap
-- Görsel işaretler her gün ne kadar çalıştığını gösterir
-- Herhangi bir güne dokun, o günün antrenmanlarını gör
-- Haftanın ilk gününü kendin belirle
+- Ana Ekran ve Kilitli Ekran widget’larında antrenman özeti, ısı haritası ve son antrenman
+- Denetim Merkezi, Kilitli Ekran veya Eylem düğmesinden yeni antrenmana başla
+- Antrenman, maç ve rakipler için ücretsiz iCloud eşzamanlama
+- Apple Watch’taki masa tenisi egzersizini Apple Health ile aktar. Uygulama tarih ve süreyi doldurur
 
-ANA EKRAN VE KİLİTLİ EKRANDA WİDGET'LAR
+ALIŞKANLIĞINI GÖSTEREN TAKVİM
 
-- Ana Ekran widget'ları: antrenman özetin, 12 aylık ısı haritan ve son antrenmanın
-- Kilitli ekran widget'ları: haftalık rakamlarını hep göz önünde tutar
-- Denetim Merkezi'nden, kilitli ekrandan ya da Eylem düğmesinden yeni antrenman ekle
+- Hafta ve ay görünümleri
+- Renkli noktalar her antrenmanın türünü gösterir
+- Haftanın ilk gününü sen belirle
 
-OYUNCULAR İÇİN TASARLANDI
+TT Tracker Pro: TEK ÖDEME, ABONELİK YOK
 
-- Bir antrenmanı 30 saniyeden kısa sürede kaydet
-- Tamamen çevrimdışı çalışır; istersen iCloud ile cihazların arasında eşitlenir
-- Hesap açmaya ve üye olmaya gerek yok
-- Açık ve koyu tema
-- 22 dilde kullanılabilir
+- Antrenman serileri ve haftalık antrenman yükü
+- Her rakibe karşı maç bilançosu
+- 6 ay, 1 yıl veya tüm zamanlar için haftalık grafikler
+- İki ek widget, bağlı egzersizlerde kalp atış hızı, CSV dışa aktarma ve vurgu renkleri
 
-ŞUNLAR İÇİN İDEAL
+SADE TASARIM
 
-- Antrenman hacmini ve maç sonuçlarını izleyen müsabık sporcular
-- Düzenli çalışmak isteyen kulüp oyuncuları
-- Sporcularının yükünü takip eden antrenörler
-- Motivasyonunu korumak isteyen amatör oyuncular
+- Hesap veya kayıt gerekmez
+- Çevrimdışı çalışır
+- Reklam yok
+- Açık ve koyu temalar
+- 22 dil
 
-Masa tenisi yolculuğunu bugün kaydetmeye başla. Her antrenman değerli.
+Bir sonraki antrenmanını veya pinpon maçını bugün kaydet. Oyununun nasıl geliştiğini gör.

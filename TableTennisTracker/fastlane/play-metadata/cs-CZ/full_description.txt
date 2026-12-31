@@ -2,6 +2,15 @@ Zapisuj si každý trénink, zápas i soupeře do jednoho přehledného deníku 
 
 Deník stolního tenisu ukáže, kolik trénuješ, koho porážíš a jak se mění tvoje úspěšnost. Je pro klubové a ligové hráče, trenéry i všechny, kdo hrají ping pong pro radost.
 
+POČÍTADLO SKÓRE: VÝSLEDKOVÁ TABULE V DENÍKU STOLNÍHO TENISU
+
+- Dvě velká pole se skóre: klepnutím na stranu přidáš bod
+- Sety do 11 nebo 21 bodů, nejvýš 1, 3, 5 nebo 7 setů
+- Aplikace ukáže, kdo podává, i při hře na rozdíl dvou bodů
+- Kterýkoli bod můžeš vrátit zpět
+- Displej zůstane zapnutý na výšku i na šířku
+- Ulož zápas se skóre každého setu do deníku
+
 ZAPIŠ TRÉNINK ZA PÁR SEKUND
 
 - Délka od 10 do 300 minut

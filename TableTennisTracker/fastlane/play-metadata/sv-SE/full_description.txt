@@ -2,6 +2,15 @@ Samla alla pass, matcher och motståndare i en enkel träningsdagbok för bordte
 
 Bordtennisdagboken visar hur mycket du tränar, vilka du slår och hur din vinstandel förändras. För klubbspelare, seriespelare, tränare och alla som spelar pingis för nöjes skull.
 
+POÄNGTAVLA: RÄKNA BORDTENNISPOÄNG I DIN DAGBOK
+
+- Två stora poängfält: tryck på en sida för att lägga till en poäng
+- Set till 11 eller 21 poäng, bäst av 1, 3, 5 eller 7 set
+- Appen visar vem som servar, även när setet går till förlängning
+- Ångra valfri poäng
+- Skärmen förblir tänd i både stående och liggande läge
+- Spara matchen i dagboken med resultatet för varje set
+
 LOGGA TRÄNINGEN PÅ NÅGRA SEKUNDER
 
 - Längd från 10 till 300 minuter

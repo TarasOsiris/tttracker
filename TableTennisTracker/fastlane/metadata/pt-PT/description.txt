@@ -1,61 +1,65 @@
-Regista os teus treinos de ténis de mesa como um profissional
+Regista cada sessão, jogo e adversário de ténis de mesa ou ping pong num diário de treino simples.
 
-Esta aplicação é a companheira de treino para jogadores de todos os níveis. Cria rotinas consistentes, aponta cada jogo que disputas e vê a tua evolução ao longo da época.
+O teu diário de ténis de mesa mostra quanto treinas, a quem ganhas e como varia a tua percentagem de vitórias. Para jogadores de clube e de liga, treinadores e quem joga ping pong por diversão.
 
-APONTA UM TREINO EM SEGUNDOS
+PLACAR AO VIVO: O MARCADOR DE TÉNIS DE MESA NO TEU DIÁRIO
 
-Guarda a sessão com tudo o que interessa:
+- Duas zonas grandes: toca num lado para somar um ponto
+- Sets a 11 ou 21 pontos, à melhor de 1, 3, 5 ou 7
+- A aplicação mostra quem serve, mesmo a 10 ou 20 iguais
+- Anula qualquer ponto
+- Na vertical ou na horizontal, o ecrã fica ligado
+- Guarda o jogo no diário com o resultado de cada set
 
-- Duração: de 5 a 300 minutos
-- Tipo de sessão: técnica, jogos, torneio, treino de serviço, físico, jogo livre ou outro
-- RPE (esforço percebido): classifica a intensidade de 1 a 10 e controla a carga
-- Notas: exercícios trabalhados, observações, aspetos a melhorar
-- Data: aponta o treino de hoje ou preenche dias anteriores
+REGISTA OS TEUS TREINOS EM SEGUNDOS
 
-JOGOS E ADVERSÁRIOS
+- Duração: de 10 a 300 minutos
+- Tipo de sessão: técnica, jogo, torneio, treino de serviço, físico, jogo livre ou outro
+- Intensidade (RPE) de 1 a 10
+- Notas sobre exercícios, serviços e aspetos a melhorar
+- Sessão de hoje ou de qualquer dia anterior
 
-Cada sessão pode guardar os jogos que disputaste:
+REGISTA RESULTADOS E ADVERSÁRIOS
 
-- Marcador set a set, em singulares ou pares
-- Nível de competição: treino, liga ou torneio
-- Assinala os jogos que contaram para o ranking
-- Mantém a lista de adversários com clube, ranking, mão e estilo de jogo: atacante, defensor, completo, pinos ou cortador
-- Notas por jogo, para te lembrares do que resultou mesmo
+- Resultado em sets de cada jogo, em singulares ou pares
+- Treino, liga ou torneio. Assinala os jogos que contam para o ranking
+- Lista de adversários: clube, ranking, mão dominante e estilo (atacante, defensor, completo, pinos ou cortador)
+- Notas por jogo para te lembrares do que resultou
 
-ESTATÍSTICAS QUE RESPONDEM A PERGUNTAS REAIS
+AS TUAS ESTATÍSTICAS DE TÉNIS DE MESA
 
 - Percentagem de vitórias e balanço de vitórias e derrotas
-- Gráfico com os resultados dos teus jogos
+- Gráfico de resultados dos jogos
 - Tempo de treino semanal, com totais e médias
-- Mapa de calor de 12 meses que mostra a tua consistência num instante
-- Escolhe que cartões aparecem no ecrã de estatísticas
+- Mapa de calor de 12 meses de treino
+- Escolhe os gráficos que vês
 
-CALENDÁRIO INTELIGENTE
+WIDGETS, ICLOUD E APPLE HEALTH
 
-- Alterna entre a vista de mês e a de semana
-- Os indicadores mostram o quanto treinaste em cada dia
-- Toca numa data para veres as sessões desse dia
-- Define qual é o primeiro dia da tua semana
+- Widgets do ecrã principal e do ecrã bloqueado com resumo de treino, mapa de calor e última sessão
+- Inicia uma sessão pela Central de controlo, pelo ecrã bloqueado ou pelo botão Ação
+- Sincronização iCloud gratuita de sessões, jogos e adversários
+- Importa um treino de ténis de mesa do Apple Watch com Apple Health. A aplicação preenche a data e a duração
 
-WIDGETS NO ECRÃ PRINCIPAL E NO ECRÃ BLOQUEADO
+UM CALENDÁRIO PARA VER A TUA REGULARIDADE
 
-- Widgets do ecrã principal com o resumo dos teus treinos, o teu mapa de calor de 12 meses e a tua última sessão
-- Widgets do ecrã bloqueado que mantêm os teus números semanais sempre à vista
-- Regista uma nova sessão diretamente a partir da Central de controlo, do ecrã bloqueado ou do botão Ação
+- Vistas de semana e de mês
+- Pontos de cor conforme o tipo de sessão
+- Escolhe o primeiro dia da semana
 
-FEITA PARA JOGADORES
+TT TRACKER PRO: PAGAMENTO ÚNICO, SEM SUBSCRIÇÃO
 
-- Aponta uma sessão em menos de 30 segundos
-- Funciona totalmente offline, com sincronização opcional por iCloud entre os teus dispositivos
-- Sem conta e sem inscrição
-- Tema claro e tema escuro
-- Disponível em 22 idiomas
+- Séries de treino e carga semanal
+- Histórico de confrontos com cada adversário
+- Gráficos semanais de 6 meses, um ano ou desde o início
+- Mais dois widgets, frequência cardíaca dos treinos associados, exportação CSV e cores de destaque
 
-IDEAL PARA
+SIMPLES POR OPÇÃO
 
-- Jogadores de competição que controlam volume de treino e resultados
-- Jogadores de clube que querem treinar com constância
-- Treinadores que acompanham a carga dos seus atletas
-- Jogadores recreativos que se querem manter motivados
+- Sem conta nem inscrição
+- Funciona offline
+- Sem anúncios
+- Temas claro e escuro
+- 22 idiomas
 
-Começa hoje a registar o teu percurso no ténis de mesa. Cada treino conta.
+Regista hoje o teu próximo treino ou jogo de ping pong e vê como evolui o teu jogo.

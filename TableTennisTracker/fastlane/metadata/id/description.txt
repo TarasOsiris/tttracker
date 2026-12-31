@@ -1,61 +1,65 @@
-Catat Latihan Tenis Mejamu Seperti Pemain Profesional
+Catat setiap sesi latihan, pertandingan, dan lawan di tenis meja atau pingpong dalam satu jurnal latihan yang praktis.
 
-Pendamping latihan untuk pemain di semua level. Bangun kebiasaan yang konsisten, catat setiap pertandingan yang kamu mainkan, dan lihat permainanmu terus berkembang.
+Pencatat Tenis Meja menunjukkan seberapa banyak kamu berlatih, siapa yang kamu kalahkan, dan perubahan persentase menangmu. Untuk pemain klub, pemain liga, pelatih, dan siapa pun yang main pingpong untuk hiburan.
 
-CATAT SESI DALAM HITUNGAN DETIK
+SKOR LANGSUNG: PAPAN SKOR TENIS MEJA DI JURNALMU
 
-Simpan semua detail latihan yang penting:
+- Dua area skor besar. Ketuk salah satu sisi untuk menambah satu poin
+- Gim hingga 11 atau 21 poin. Menang dengan mayoritas dari 1, 3, 5, atau 7 gim
+- Aplikasi menunjukkan giliran servis, termasuk saat deuce
+- Urungkan poin mana pun
+- Layar tetap menyala saat ponsel tegak atau mendatar
+- Simpan laga ke jurnal dengan skor tiap gim
 
-- Durasi — mulai dari 5 sampai 300 menit
-- Jenis sesi — Teknik, Main Pertandingan, Turnamen, Latihan Servis, Fisik, Main Bebas, atau Lainnya
-- RPE (tingkat kelelahan yang dirasakan) — nilai intensitas dari 1 sampai 10 untuk memantau beban latihan
-- Catatan — drill yang dikerjakan, hasil pengamatan, hal yang perlu diperbaiki
-- Tanggal — catat sesi hari ini atau isi hari latihan yang terlewat
+CATAT LATIHAN DALAM HITUNGAN DETIK
 
-PERTANDINGAN DAN LAWAN
+- Durasi 10 hingga 300 menit
+- Jenis sesi: Teknik, Pertandingan, Turnamen, Latihan Servis, Fisik, Bermain Bebas, atau Lainnya
+- Intensitas (RPE) 1 hingga 10
+- Catatan tentang drill, servis, dan hal yang perlu diperbaiki
+- Catat latihan hari ini atau dari tanggal sebelumnya
 
-Setiap sesi bisa memuat pertandingan yang kamu mainkan:
+CATAT SKOR PERTANDINGAN DAN LAWAN
 
-- Skor per game, tunggal atau ganda
-- Level kompetisi — Latihan, Liga, atau Turnamen
-- Tandai pertandingan yang dihitung peringkat
-- Simpan daftar lawan lengkap dengan klub, rating, tangan yang dipakai, dan gaya main — Penyerang, Bertahan, All-round, Bintik, atau Chopper
-- Catatan untuk tiap pertandingan, supaya kamu ingat apa yang benar-benar berhasil
+- Skor setiap laga dalam jumlah gim yang dimenangi, tunggal atau ganda
+- Latihan, Liga, atau Turnamen, dengan penanda laga yang dihitung untuk peringkat
+- Daftar lawan dengan klub, rating, tangan dominan, dan gaya main: Penyerang, Bertahan, Serba Bisa, Pips, atau Chopper
+- Catatan tiap laga agar kamu ingat apa yang berhasil
 
-ANALITIK YANG MENJAWAB PERTANYAAN NYATA
+STATISTIK TENIS MEJA YANG MENJAWAB PERTANYAANMU
 
-- Persentase menang serta rekor menang-kalah dari seluruh pertandingan
+- Persentase menang dan rekor menang-kalah
 - Grafik hasil pertandingan
-- Waktu latihan mingguan, lengkap dengan total dan rata-rata
-- Heatmap latihan 12 bulan yang memperlihatkan konsistensimu sekali lihat
-- Pilih sendiri widget mana yang muncul di layar analitik
+- Waktu latihan mingguan, dengan total dan rata-rata
+- Heatmap latihan 12 bulan
+- Pilih grafik yang ingin kamu lihat
 
-KALENDER YANG PRAKTIS
+WIDGET, iCloud, DAN APPLE HEALTH
 
-- Berpindah antara tampilan bulan dan minggu
-- Penanda visual menunjukkan kepadatan sesi
-- Ketuk tanggal mana pun untuk melihat sesi hari itu
-- Tentukan sendiri hari pertama dalam seminggu
+- Widget Layar Utama dan Layar Terkunci untuk ringkasan latihan, heatmap, dan sesi terakhirmu
+- Mulai sesi baru dari Pusat Kontrol, Layar Terkunci, atau Tombol Tindakan
+- Sinkronkan sesi, laga, dan lawan gratis lewat iCloud
+- Impor aktivitas tenis meja dari Apple Watch lewat Apple Health. Aplikasi mengisi tanggal dan durasi
 
-WIDGET DI LAYAR UTAMA DAN LAYAR TERKUNCI
+KALENDER UNTUK MELIHAT RUTINITASMU
 
-- Widget Layar Utama untuk ringkasan latihanmu, heatmap 12 bulan, dan sesi terakhirmu
-- Widget Layar Terkunci yang selalu menampilkan angka mingguanmu
-- Catat sesi baru langsung dari Pusat Kontrol, Layar Terkunci, atau Tombol Tindakan
+- Tampilan minggu dan bulan
+- Titik berwarna menunjukkan jenis tiap sesi
+- Pilih hari pertama dalam seminggu
 
-DIBUAT UNTUK PEMAIN
+TT Tracker Pro: SEKALI BAYAR, TANPA LANGGANAN
 
-- Catat satu sesi dalam kurang dari 30 detik
-- Bekerja sepenuhnya offline, dengan sinkronisasi iCloud opsional antarperangkat
-- Tanpa akun, tanpa pendaftaran
+- Rekor latihan beruntun dan beban latihan mingguan
+- Rekor head-to-head untuk tiap lawan
+- Grafik mingguan untuk 6 bulan, setahun, atau semua waktu
+- Dua widget tambahan, detak jantung untuk aktivitas tertaut, ekspor CSV, dan warna aksen
+
+SENGAJA DIBUAT SEDERHANA
+
+- Tanpa akun atau pendaftaran
+- Berfungsi offline
+- Tanpa iklan
 - Tema terang dan gelap
-- Tersedia dalam 22 bahasa
+- 22 bahasa
 
-COCOK UNTUK
-
-- Pemain kompetitif yang memantau volume latihan dan hasil pertandingan
-- Pemain klub yang ingin membangun kebiasaan konsisten
-- Pelatih yang memantau beban latihan atletnya
-- Pemain rekreasional yang ingin tetap termotivasi
-
-Mulai catat perjalanan tenis mejamu hari ini. Setiap sesi berarti.
+Catat latihan atau laga pingpong berikutnya hari ini dan lihat permainanmu berkembang.

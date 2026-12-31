@@ -2,6 +2,15 @@ Houd elke training, wedstrijd en tegenstander bij in één overzichtelijk logboe
 
 Het tafeltennislogboek laat zien hoeveel je traint, van wie je wint en hoe je winstpercentage verandert. Voor clubspelers, competitiespelers, trainers en iedereen die voor de lol pingpongt.
 
+LIVESCORE: EEN TAFELTENNISSCOREBORD IN JE LOGBOEK
+
+- Twee grote scorevlakken: tik op een kant om een punt te tellen
+- Games tot 11 of 21 punten, maximaal 1, 3, 5 of 7 games
+- Zie wie opslaat, ook na 10–10 of 20–20
+- Maak elk punt ongedaan
+- Houd je telefoon rechtop of zijwaarts. Het scherm blijft aan
+- Bewaar de wedstrijd met de score van elke game in je logboek
+
 LEG TRAININGEN IN SECONDEN VAST
 
 - Duur van 10 tot 300 minuten

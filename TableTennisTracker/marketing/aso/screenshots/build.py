@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[3]
+ROOT = HERE.parents[2]
 FONTS = ROOT / "androidApp/src/main/res/font"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 FRAMES = [

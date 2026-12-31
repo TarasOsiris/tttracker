@@ -1,61 +1,65 @@
-Houd je tafeltennistraining bij als een prof
+Houd elke training, wedstrijd en tegenstander bij in één overzichtelijk logboek voor tafeltennis en pingpong.
 
-Table Tennis Training Tracker is het trainingsmaatje voor spelers van elk niveau. Bouw een vaste routine op, leg elke wedstrijd vast en zie je spel met de tijd beter worden.
+Het tafeltennislogboek laat zien hoeveel je traint, van wie je wint en hoe je winstpercentage verandert. Voor clubspelers, competitiespelers, trainers en iedereen die voor de lol pingpongt.
 
-TRAININGEN IN SECONDEN VASTLEGGEN
+LIVESCORE: EEN TAFELTENNISSCOREBORD IN JE LOGBOEK
 
-Leg je training vast met alle details die ertoe doen:
+- Twee grote scorevlakken: tik op een kant om een punt te tellen
+- Games tot 11 of 21 punten, maximaal 1, 3, 5 of 7 games
+- Zie wie opslaat, ook na 10–10 of 20–20
+- Maak elk punt ongedaan
+- Houd je telefoon rechtop of zijwaarts. Het scherm blijft aan
+- Bewaar de wedstrijd met de score van elke game in je logboek
 
-- Duur - van 5 tot 300 minuten
-- Soort training - Techniek, Wedstrijdspel, Toernooi, Opslagtraining, Conditie, Vrij spel of Overig
-- RPE (Rate of Perceived Exertion) - beoordeel de intensiteit van 1 tot 10 om je trainingsbelasting te volgen
-- Notities - geoefende drills, observaties, verbeterpunten
-- Datum - leg de training van vandaag vast of vul eerdere trainingsdagen aan
+LEG TRAININGEN IN SECONDEN VAST
 
-WEDSTRIJDEN EN TEGENSTANDERS VASTLEGGEN
+- Duur van 10 tot 300 minuten
+- Soort training: Techniek, Wedstrijdspel, Toernooi, Opslagtraining, Conditie, Vrij spel of Overig
+- Intensiteit (RPE) van 1 tot 10
+- Notities over oefeningen, opslag en verbeterpunten
+- Leg de training van vandaag vast of vul een eerdere dag aan
 
-Bij elke training kun je de gespeelde wedstrijden opslaan:
+HOUD UITSLAGEN EN TEGENSTANDERS BIJ
 
-- Scores per game, enkel of dubbel
-- Niveau - Oefenwedstrijd, Competitie of Toernooi
-- Markeer wedstrijden die voor de ranking telden
-- Houd een lijst met tegenstanders bij, met club, rating, speelhand en speelstijl - Aanvaller, Verdediger, Allround, Noppen of Chopper
-- Notities per wedstrijd, zodat je weet wat echt werkte
+- De uitslag van elke wedstrijd in games, enkel of dubbel
+- Oefenwedstrijd, Competitie of Toernooi, met een markering voor rankingwedstrijden
+- Tegenstanderslijst met club, rating, speelhand en speelstijl: Aanvaller, Verdediger, Allround, Noppen of Chopper
+- Notities per wedstrijd, zodat je weet wat werkte
 
-STATISTIEKEN DIE ECHTE VRAGEN BEANTWOORDEN
+TAFELTENNISSTATISTIEKEN DIE JE VRAGEN BEANTWOORDEN
 
-- Winstpercentage en winst/verlies-balans over al je wedstrijden
+- Winstpercentage en winst-verliesbalans
 - Grafiek met wedstrijduitslagen
-- Trainingstijd per week, met totalen en gemiddelden
-- Een heatmap van 12 maanden die je regelmaat in één oogopslag laat zien
-- Kies zelf welke widgets op je statistiekenscherm staan
+- Trainingstijd per week met totalen en gemiddelden
+- Trainingsheatmap van 12 maanden
+- Jij kiest welke grafieken je ziet
 
-SLIMME KALENDERWEERGAVE
+WIDGETS, ICLOUD EN APPLE HEALTH
 
-- Wissel tussen maand- en weekweergave
-- Visuele markeringen tonen in één oogopslag hoe vaak je traint
-- Tik op een datum om de trainingen van die dag te zien
+- Widgets op het begin- en toegangsscherm voor je trainingsoverzicht, heatmap en laatste training
+- Start een training via het bedieningspaneel, toegangsscherm of de actieknop
+- Gratis iCloud-synchronisatie voor trainingen, wedstrijden en tegenstanders
+- Importeer een tafeltennisworkout van je Apple Watch via Apple Health. De app vult de datum en duur in
+
+JE TRAININGSRITME IN DE KALENDER
+
+- Week- en maandweergave
+- Gekleurde stippen tonen het soort training
 - Kies zelf de eerste dag van de week
 
-WIDGETS OP JE BEGINSCHERM EN TOEGANGSSCHERM
+TT TRACKER PRO: ÉÉN KEER BETALEN, GEEN ABONNEMENT
 
-- Widgets op je beginscherm voor je trainingsoverzicht, je heatmap van 12 maanden en je laatste training
-- Widgets op het toegangsscherm die je weekcijfers altijd in beeld houden
-- Leg direct een nieuwe training vast vanuit het bedieningspaneel, het toegangsscherm of de actieknop
+- Trainingsreeksen en trainingsbelasting per week
+- Onderlinge resultaten tegen elke tegenstander
+- Weekgrafieken over 6 maanden, een jaar of de hele periode
+- Twee extra widgets, hartslag bij gekoppelde workouts, CSV-export en accentkleuren
 
-GEMAAKT VOOR SPELERS
+BEWUST EENVOUDIG
 
-- Leg een training vast in minder dan 30 seconden
-- Werkt volledig offline, met optionele iCloud-synchronisatie tussen je apparaten
-- Geen account nodig, geen registratie
+- Geen account of registratie
+- Werkt offline
+- Geen advertenties
 - Licht en donker thema
-- Beschikbaar in 22 talen
+- 22 talen
 
-PERFECT VOOR
-
-- Competitiespelers die trainingsvolume en wedstrijduitslagen bijhouden
-- Clubspelers die een vaste routine opbouwen
-- Trainers die de belasting van hun spelers volgen
-- Recreatieve spelers die gemotiveerd willen blijven
-
-Begin vandaag met het bijhouden van je tafeltennisreis. Elke training telt.
+Leg vandaag je volgende training of pingpongwedstrijd vast en zie hoe je spel zich ontwikkelt.

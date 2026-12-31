@@ -1,1 +1,0 @@
-Nowość: Licznik punktów. Licz punkty w tenisie stołowym i ping pongu, sprawdzaj, kto serwuje, cofaj punkty i zapisuj mecze w dzienniku.

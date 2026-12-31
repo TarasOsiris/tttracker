@@ -1,61 +1,65 @@
-Verfolge dein Tischtennis-Training wie ein Profi
+Erfasse jede Einheit, jedes Spiel und jeden Gegner beim Tischtennis oder Ping Pong in einem übersichtlichen Trainingstagebuch.
 
-Das Tischtennis Trainingstagebuch ist der Begleiter für Spielerinnen und Spieler aller Leistungsklassen. Baue feste Gewohnheiten auf, halte jedes Spiel fest und sieh zu, wie dein Niveau über die Saison wächst.
+Der Tischtennis-Tracker zeigt dir, wie viel du trainierst, wen du besiegst und wie sich deine Siegquote entwickelt. Für Vereins- und Ligaspieler, Trainer und alle, die zum Spaß Ping Pong spielen.
 
-EINHEITEN IN SEKUNDEN ERFASSEN
+LIVE-SPIELSTAND: DIE ANZEIGETAFEL IM TISCHTENNIS-TAGEBUCH
 
-Halte jede Einheit mit allen wichtigen Details fest:
+- Zwei große Punktefelder: Tippe auf eine Seite, um einen Punkt zu zählen
+- Sätze bis 11 oder 21 Punkte, maximal 1, 3, 5 oder 7 Sätze
+- Die App zeigt, wer Aufschlag hat, auch in der Satzverlängerung
+- Mach jeden Punkt rückgängig
+- Ob hochkant oder quer, der Bildschirm bleibt an
+- Speichere das Spiel mit allen Satzergebnissen im Tagebuch
 
-- Dauer - von 5 bis 300 Minuten
-- Art der Einheit - Technik, Spielpraxis, Turnier, Aufschlagtraining, Athletik, freies Spiel oder Sonstiges
-- RPE (subjektives Belastungsempfinden) - Intensität von 1 bis 10 bewerten und die Belastung im Blick behalten
-- Notizen - geübte Übungen, Beobachtungen, offene Baustellen
-- Datum - die heutige Einheit eintragen oder vergangene Tage nachtragen
+TRAINING IN SEKUNDEN ERFASSEN
 
-SPIELE UND GEGNER FESTHALTEN
+- Dauer von 10 bis 300 Minuten
+- Einheitstyp: Technik, Wettkampfspiel, Turnier, Aufschlagtraining, Athletik, Freies Spiel oder Sonstiges
+- Intensität (RPE) von 1 bis 10
+- Notizen zu Übungen, Aufschlägen und Verbesserungen
+- Erfasse heutige Einheiten oder trage frühere nach
 
-Zu jeder Einheit gehören die Spiele, die du bestritten hast:
+ERGEBNISSE UND GEGNER FESTHALTEN
 
-- Satzergebnisse, Einzel oder Doppel
-- Wettbewerbsebene - Training, Liga oder Turnier
-- Gewertete Spiele markieren
-- Gegnerliste mit Verein, Wertung, Schlaghand und Spielsystem - Angriff, Abwehr, Allround, Noppen oder Chopper
-- Notizen zu jedem Spiel, damit du weißt, was wirklich funktioniert hat
+- Satzergebnis jedes Spiels im Einzel oder Doppel
+- Training, Liga oder Turnier, mit Markierung für gewertete Spiele
+- Gegnerliste mit Verein, Rating, Schlaghand und Spielstil: Angreifer, Verteidiger, Allround, Noppen oder Abwehrspieler
+- Spielnotizen, damit du weißt, was funktioniert hat
 
-AUSWERTUNGEN, DIE ANTWORTEN GEBEN
+TISCHTENNIS-STATISTIKEN, FÜR DEINE FRAGEN
 
-- Siegquote und Sieg-Niederlagen-Bilanz über alle erfassten Spiele
+- Siegquote und Bilanz aus Siegen und Niederlagen
 - Diagramm der Spielergebnisse
 - Wöchentliche Trainingszeit mit Summen und Durchschnitten
-- Eine Heatmap über 12 Monate, die deine Konstanz sofort sichtbar macht
-- Du wählst selbst, welche Widgets auf der Auswertungsseite erscheinen
+- Trainings-Heatmap über 12 Monate
+- Du wählst die Diagramme aus
 
-ÜBERSICHTLICHER KALENDER
+WIDGETS, ICLOUD UND APPLE HEALTH
 
-- Zwischen Monats- und Wochenansicht wechseln
-- Farbige Marker zeigen, wie dicht deine Einheiten liegen
-- Auf ein Datum tippen und die Einheiten des Tages sehen
-- Den ersten Wochentag selbst festlegen
+- Widgets auf Home- und Sperrbildschirm für Trainingsübersicht, Heatmap und letzte Einheit
+- Starte eine Einheit im Kontrollzentrum, auf dem Sperrbildschirm oder über die Aktionstaste
+- Kostenlose iCloud-Synchronisierung für Einheiten, Spiele und Gegner
+- Importiere ein Tischtennis-Training von der Apple Watch über Apple Health. Die App übernimmt Datum und Dauer
 
-WIDGETS AUF DEINEM HOME-BILDSCHIRM UND SPERRBILDSCHIRM
+DEIN TRAININGSRHYTHMUS IM KALENDER
 
-- Home-Bildschirm-Widgets für deine Trainingsübersicht, deine Heatmap über 12 Monate und deine letzte Einheit
-- Sperrbildschirm-Widgets, die deine Wochenzahlen im Blick behalten
-- Neue Einheit direkt aus dem Kontrollzentrum, vom Sperrbildschirm oder über die Aktionstaste erfassen
+- Wochen- und Monatsansicht
+- Farbige Punkte zeigen den Einheitstyp
+- Wähle den ersten Wochentag selbst
 
-FÜR SPIELER GEMACHT
+TT TRACKER PRO: EINMAL ZAHLEN, KEIN ABO
 
-- Eine Einheit in unter 30 Sekunden eintragen
-- Funktioniert vollständig offline, mit optionaler iCloud-Synchronisierung zwischen deinen Geräten
-- Kein Konto, keine Anmeldung nötig
+- Trainingsserien und wöchentliche Trainingsbelastung
+- Direkter Vergleich mit jedem Gegner
+- Wochendiagramme über 6 Monate, ein Jahr oder den gesamten Zeitraum
+- Zwei weitere Widgets, Herzfrequenz bei verknüpften Trainings, CSV-Export und Akzentfarben
+
+BEWUSST EINFACH
+
+- Kein Konto, keine Anmeldung
+- Funktioniert offline
+- Keine Werbung
 - Helles und dunkles Design
-- In 22 Sprachen verfügbar
+- 22 Sprachen
 
-PERFEKT FÜR
-
-- Wettkampfspieler, die Trainingsumfang und Ergebnisse im Blick behalten
-- Vereinsspieler, die dauerhaft dranbleiben wollen
-- Trainer, die die Belastung ihrer Athleten steuern
-- Hobbyspieler, die motiviert bleiben möchten
-
-Fang heute an, deinen Weg im Tischtennis festzuhalten. Jede Einheit zählt.
+Erfasse noch heute dein nächstes Training oder Ping-Pong-Spiel und sieh, wie sich dein Spiel entwickelt.

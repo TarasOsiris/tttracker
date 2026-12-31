@@ -2,6 +2,15 @@ Masa tenisi ve pinpon antrenmanlarını, maçlarını ve rakiplerini tek bir sad
 
 Masa Tenisi Takipçisi ne kadar çalıştığını, kimi yendiğini ve galibiyet oranının nasıl değiştiğini gösterir. Kulüp ve lig oyuncuları, antrenörler ve keyif için pinpon oynayan herkes için.
 
+CANLI SKOR: GÜNLÜĞÜNDE MASA TENİSİ SKOR TABLOSU
+
+- İki büyük skor alanı. Sayı eklemek için ilgili tarafa dokun
+- 11 veya 21 sayılık setler. 1, 3, 5 ya da 7 setin çoğunu alan kazanır
+- Set uzatmaya gitse bile servis sırasını gör
+- İstediğin sayıyı geri al
+- Telefonu dik veya yatay tut. Ekran açık kalır
+- Maçı her setin skoruyla birlikte günlüğüne kaydet
+
 SANİYELER İÇİNDE ANTRENMAN KAYDET
 
 - 10 ile 300 dakika arası süre

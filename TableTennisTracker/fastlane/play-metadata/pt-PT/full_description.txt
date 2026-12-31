@@ -2,6 +2,15 @@ Regista cada sessão, jogo e adversário de ténis de mesa ou ping pong num diá
 
 O teu diário de ténis de mesa mostra quanto treinas, a quem ganhas e como varia a tua percentagem de vitórias. Para jogadores de clube e de liga, treinadores e quem joga ping pong por diversão.
 
+PLACAR AO VIVO: O MARCADOR DE TÉNIS DE MESA NO TEU DIÁRIO
+
+- Duas zonas grandes: toca num lado para somar um ponto
+- Sets a 11 ou 21 pontos, à melhor de 1, 3, 5 ou 7
+- A aplicação mostra quem serve, mesmo a 10 ou 20 iguais
+- Anula qualquer ponto
+- Na vertical ou na horizontal, o ecrã fica ligado
+- Guarda o jogo no diário com o resultado de cada set
+
 REGISTA OS TEUS TREINOS EM SEGUNDOS
 
 - Duração: de 10 a 300 minutos

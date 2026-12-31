@@ -1,1 +1,0 @@
-Novinka: Počítadlo skóre. Počítej body ve stolním tenise i ping pongu, sleduj, kdo podává, vracej body zpět a ulož zápas do deníku.

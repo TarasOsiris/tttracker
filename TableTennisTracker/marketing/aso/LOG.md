@@ -18,17 +18,18 @@ The live text is in `fastlane/metadata/<locale>/` (App Store) and `fastlane/play
 
 ---
 
-## 2026-12-31: version 1.4.0 with Live Score submitted, new Google Play price
+## 2026-12-31: version 1.4.0 with Live Score, new Google Play price
 
-### Submitted, not live yet
+### The release
 
 | Where | What |
 |---|---|
 | App Store, version 1.4.0 (32) | All texts of `next-release/ios` in 28 locales, 7 new iPhone images for each locale, release notes. State: waiting for review |
-| Google Play, version code 32 | The release for all users, with release notes in 33 languages. State: sent for review |
+| Google Play, version code 32 | The release for all users, with release notes in 33 languages. Live since December 31, 21:49 (Kyiv) |
+| Google Play texts | Short and full description with Live Score in 33 languages. Live, 0 differences to `fastlane/play-metadata/` |
 
-- The Google Play texts and images of `next-release/play` wait until version code 32 is live. After that, move all
-  texts into `fastlane/` and delete `next-release/`.
+- All texts are now in `fastlane/`. The App Store texts there are the texts of version 1.4.0, which waits for review. The
+  screenshot script is in `screenshots/`. The folder `next-release/` is deleted.
 - The iPad images did not change.
 
 ### Live now: Google Play price of Pro

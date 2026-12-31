@@ -2,6 +2,15 @@ Rekod setiap sesi, perlawanan dan lawan tenis meja dan ping pong dalam satu jurn
 
 Penjejak Tenis Meja menunjukkan jumlah latihan anda, siapa yang anda kalahkan dan perubahan kadar menang anda. Untuk pemain kelab, pemain liga, jurulatih dan sesiapa yang bermain ping pong untuk suka-suka.
 
+SKOR LANGSUNG: PAPAN SKOR TENIS MEJA DALAM JURNAL ANDA
+
+- Dua ruang skor yang besar. Ketik sisi untuk tambah satu mata
+- Set hingga 11 atau 21 mata. Menang dengan majoriti dalam 1, 3, 5 atau 7 set
+- Apl menunjukkan giliran servis, walaupun ketika deuce
+- Buat asal sebarang mata
+- Skrin kekal menyala dengan telefon menegak atau melintang
+- Simpan perlawanan ke jurnal dengan skor setiap set
+
 REKOD LATIHAN DALAM BEBERAPA SAAT
 
 - Tempoh 10 hingga 300 minit

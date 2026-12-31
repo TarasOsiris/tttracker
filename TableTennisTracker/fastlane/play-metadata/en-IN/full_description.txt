@@ -2,6 +2,15 @@ Track every ping pong and table tennis session, match and opponent in one simple
 
 Table Tennis Tracker shows how much you train, who you beat and how your win rate changes. It is for club players, league players, coaches and everyone who plays ping pong for fun.
 
+LIVE SCORE: A TABLE TENNIS SCOREBOARD IN YOUR JOURNAL
+
+- Two large score areas: tap a side to add a point
+- Games to 11 or 21 points, best of 1, 3, 5 or 7
+- The app shows who serves, also at deuce
+- Undo any point
+- Hold the phone upright or sideways; the screen stays on
+- Save the match to your journal with the score of every game
+
 LOG TRAINING IN SECONDS
 
 - Duration, from 10 to 300 minutes

@@ -2,6 +2,15 @@ Registre cada sessão, partida e oponente de tênis de mesa ou ping pong em um d
 
 Seu diário de tênis de mesa mostra quanto você treina, de quem ganha e como sua taxa de vitórias muda. Para jogadores de clube e de liga, treinadores e quem joga ping pong por diversão.
 
+PLACAR AO VIVO: MARQUE OS PONTOS DO TÊNIS DE MESA NO SEU DIÁRIO
+
+- Duas áreas grandes: toque de um lado para somar um ponto
+- Sets de 11 ou 21 pontos, em melhor de 1, 3, 5 ou 7
+- O app mostra quem saca, inclusive no 10 a 10 ou 20 a 20
+- Desfaça qualquer ponto
+- Na vertical ou na horizontal, a tela fica acesa
+- Salve a partida no diário com o placar de cada set
+
 REGISTRE SEUS TREINOS EM SEGUNDOS
 
 - Duração: de 10 a 300 minutos
