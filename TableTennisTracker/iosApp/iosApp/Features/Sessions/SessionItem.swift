@@ -14,6 +14,11 @@ struct SessionItem: Identifiable, Hashable {
     let healthWorkoutId: String?
 
     var title: String { kind?.label ?? L.sessionDefaultTitle }
+
+    /// "Alex 3 - 1 · Maria 0 - 3", or `nil` for a session without matches.
+    var matchResults: String? {
+        matches.map { "\($0.opponentName) \($0.scoreText)" }.joined(separator: " · ").nilIfBlank
+    }
 }
 
 extension SessionItem {

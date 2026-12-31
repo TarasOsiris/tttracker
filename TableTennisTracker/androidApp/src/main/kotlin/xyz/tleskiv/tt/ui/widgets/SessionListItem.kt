@@ -58,6 +58,16 @@ fun SessionListItem(
 					style = MaterialTheme.typography.bodySmall,
 					color = MaterialTheme.colorScheme.onSurfaceVariant
 				)
+				if (session.matches.isNotEmpty()) {
+					Spacer(modifier = Modifier.height(2.dp))
+					Text(
+						text = session.matches.joinToString(" · ") { "${it.opponentName} ${it.scoreDisplay}" },
+						style = MaterialTheme.typography.bodySmall,
+						color = MaterialTheme.colorScheme.onSurface,
+						maxLines = 1,
+						overflow = TextOverflow.Ellipsis
+					)
+				}
 				val sessionNotes = session.notes
 				if (!sessionNotes.isNullOrBlank()) {
 					Spacer(modifier = Modifier.height(2.dp))

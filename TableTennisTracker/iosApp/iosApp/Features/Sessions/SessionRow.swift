@@ -15,6 +15,9 @@ struct SessionRow: View {
                 Text(session.durationMinutes.trainingDuration, format: .trainingDuration)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                if let results = session.matchResults {
+                    Text(results).font(.caption).lineLimit(1)
+                }
                 if let notes = session.notes {
                     // `.caption2` at `.tertiary` was small and faint enough to be hard to read
                     // before Dynamic Type entered into it.

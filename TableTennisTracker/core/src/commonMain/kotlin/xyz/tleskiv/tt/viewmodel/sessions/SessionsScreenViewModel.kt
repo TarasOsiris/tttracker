@@ -13,6 +13,7 @@ import xyz.tleskiv.tt.data.model.enums.SessionType
 import xyz.tleskiv.tt.livematch.LiveMatch
 import xyz.tleskiv.tt.util.today
 import xyz.tleskiv.tt.viewmodel.ViewModelBase
+import xyz.tleskiv.tt.viewmodel.sessions.SessionDetailsScreenViewModel.MatchUiModel
 import kotlin.uuid.Uuid
 
 private const val CALENDAR_RANGE_MONTHS = 12
@@ -32,7 +33,8 @@ abstract class SessionsScreenViewModel : ViewModelBase() {
 		val durationMinutes: Int,
 		val sessionType: SessionType?,
 		val rpe: Int,
-		val notes: String?
+		val notes: String?,
+		val matches: List<MatchUiModel> = emptyList()
 	)
 	abstract val firstDayOfWeek: StateFlow<DayOfWeek>
 	abstract val highlightCurrentDay: StateFlow<Boolean>

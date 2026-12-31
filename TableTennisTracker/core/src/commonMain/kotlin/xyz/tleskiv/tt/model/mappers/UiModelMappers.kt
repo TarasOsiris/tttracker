@@ -17,7 +17,8 @@ fun TrainingSession.toSessionUiModel(): SessionUiModel = SessionUiModel(
 	durationMinutes = durationMinutes,
 	sessionType = sessionType,
 	rpe = rpe,
-	notes = notes
+	notes = notes,
+	matches = matches.map { it.toMatchUiModel() }
 )
 
 fun Match.toMatchUiModel(): MatchUiModel = MatchUiModel(

@@ -12,6 +12,7 @@ import xyz.tleskiv.tt.data.model.enums.SessionType
 import xyz.tleskiv.tt.ui.theme.AppTheme
 import xyz.tleskiv.tt.ui.widgets.SessionListItem
 import xyz.tleskiv.tt.util.today
+import xyz.tleskiv.tt.viewmodel.sessions.SessionDetailsScreenViewModel.MatchUiModel
 import xyz.tleskiv.tt.viewmodel.sessions.SessionsScreenViewModel.SessionUiModel
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -35,7 +36,20 @@ fun SessionListItemPreview() {
 			durationMinutes = 60,
 			sessionType = SessionType.MATCH_PLAY,
 			rpe = 8,
-			notes = null
+			notes = null,
+			matches = listOf(
+				MatchUiModel(
+					id = Uuid.random(),
+					opponentName = "Maria Schmidt",
+					myGamesWon = 3,
+					opponentGamesWon = 1,
+					isDoubles = false,
+					isRanked = false,
+					competitionLevel = null,
+					rpe = null,
+					notes = null
+				)
+			)
 		),
 		SessionUiModel(
 			id = Uuid.random(),
