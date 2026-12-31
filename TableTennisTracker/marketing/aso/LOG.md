@@ -28,6 +28,9 @@ The live text is in `fastlane/metadata/<locale>/` (App Store) and `fastlane/play
 | Google Play, version code 32 | The release for all users, with release notes in 33 languages. Live since December 31, 21:49 (Kyiv) |
 | Google Play texts | Short and full description with Live Score in 33 languages. Live, 0 differences to `fastlane/play-metadata/` |
 
+- **Google Play phone screenshots, published:** 7 images in each of the 33 locales: score, stats, opponents, journal, calendar, dark
+  theme, settings. Count, order and checksum are correct in each locale. The old images are on the Mac mini, in
+  `~/Documents/table-tennis-tracker-store-backup/1.4.0`.
 - All texts are now in `fastlane/`. The App Store texts there are the texts of version 1.4.0, which waits for review. The
   screenshot script is in `screenshots/`. The folder `next-release/` is deleted.
 - The iPad images did not change.
