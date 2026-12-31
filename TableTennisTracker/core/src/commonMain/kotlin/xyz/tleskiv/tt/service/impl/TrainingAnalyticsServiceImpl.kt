@@ -14,7 +14,7 @@ import xyz.tleskiv.tt.data.model.TrainingSession
 import xyz.tleskiv.tt.repo.AnalyticsRepository
 import xyz.tleskiv.tt.service.TrainingAnalyticsService
 import xyz.tleskiv.tt.service.TrainingSessionService
-import xyz.tleskiv.tt.util.ext.toLocalDate
+import xyz.tleskiv.tt.util.ext.day
 
 class TrainingAnalyticsServiceImpl(
 	sessionService: TrainingSessionService,
@@ -41,7 +41,7 @@ class TrainingAnalyticsServiceImpl(
 	 */
 	override val sessionsByDay: Flow<Map<LocalDate, List<TrainingSession>>> =
 		sessionService.allSessions
-			.map { sessions -> sessions.groupBy { it.date.toLocalDate() } }
+			.map { sessions -> sessions.groupBy { it.day } }
 			.shareIn(scope, SharingStarted.WhileSubscribed(SHARE_TIMEOUT_MS), replay = 1)
 
 	override val dailyLoad: Flow<List<DailyTrainingLoad>> = sessionsByDay.map { byDay ->

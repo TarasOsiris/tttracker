@@ -14,7 +14,7 @@ import xyz.tleskiv.tt.data.model.TrainingSession
 import xyz.tleskiv.tt.data.model.enums.SessionType
 import xyz.tleskiv.tt.model.AppAccent
 import xyz.tleskiv.tt.model.AppLocale
-import xyz.tleskiv.tt.util.ext.toLocalDate
+import xyz.tleskiv.tt.util.ext.day
 
 /// Everything the home-screen widgets draw — the Android counterpart of iOS's `WidgetSnapshot`.
 /// Android widgets render in the app's own process, so this is read straight from `:core` rather
@@ -87,7 +87,7 @@ fun List<TrainingSession>.latestForWidget(): WidgetLastSession? {
 	val newest = maxWithOrNull(compareBy<TrainingSession>({ it.date }, { it.createdAt })) ?: return null
 	return WidgetLastSession(
 		id = newest.id.toString(),
-		date = newest.date.toLocalDate(),
+		date = newest.day,
 		minutes = newest.durationMinutes,
 		rpe = newest.rpe,
 		type = newest.sessionType,

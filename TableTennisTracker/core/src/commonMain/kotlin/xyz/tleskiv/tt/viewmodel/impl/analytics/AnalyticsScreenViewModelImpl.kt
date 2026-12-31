@@ -22,7 +22,7 @@ import xyz.tleskiv.tt.analytics.WeeklyChartRange
 import xyz.tleskiv.tt.model.AnalyticsWidget
 import xyz.tleskiv.tt.model.AnalyticsWidgetSetting
 import xyz.tleskiv.tt.model.defaultAnalyticsWidgets
-import xyz.tleskiv.tt.model.mappers.toSessionUiModelUtc
+import xyz.tleskiv.tt.model.mappers.toSessionUiModel
 import xyz.tleskiv.tt.model.moving
 import xyz.tleskiv.tt.repo.UserPreferencesRepository
 import xyz.tleskiv.tt.service.InsightsService
@@ -47,7 +47,7 @@ class AnalyticsScreenViewModelImpl(
 		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DayOfWeek.MONDAY)
 
 	override val sessionsListByDate = analyticsService.sessionsByDay
-		.map { byDay -> byDay.mapValues { (_, sessions) -> sessions.map { it.toSessionUiModelUtc() } } }
+		.map { byDay -> byDay.mapValues { (_, sessions) -> sessions.map { it.toSessionUiModel() } } }
 		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
 
 	override val sessionsByDate: StateFlow<Map<LocalDate, Int>> = analyticsService.sessionsByDay

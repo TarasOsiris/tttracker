@@ -2,7 +2,7 @@ package xyz.tleskiv.tt.export
 
 import xyz.tleskiv.tt.data.model.Match
 import xyz.tleskiv.tt.data.model.TrainingSession
-import xyz.tleskiv.tt.util.ext.toLocalDate
+import xyz.tleskiv.tt.util.ext.day
 
 /*
  * The user's log as CSV, for a spreadsheet. Column names and enum values are stable English
@@ -16,7 +16,7 @@ fun sessionsCsv(sessions: List<TrainingSession>): String = csv(
 	),
 	rows = sessions.sortedWith(compareBy({ it.date }, { it.createdAt })).map { session ->
 		listOf(
-			session.date.toLocalDate().toString(),
+			session.day.toString(),
 			session.durationMinutes.toString(),
 			session.rpe.toString(),
 			session.sessionType?.dbValue.orEmpty(),
@@ -35,7 +35,7 @@ fun matchesCsv(sessions: List<TrainingSession>): String = csv(
 	rows = sessions.sortedWith(compareBy({ it.date }, { it.createdAt })).flatMap { session ->
 		session.matches.sortedBy { it.createdAt }.map { match ->
 			listOf(
-				session.date.toLocalDate().toString(),
+				session.day.toString(),
 				match.opponent.name,
 				match.myGamesWon.toString(),
 				match.opponentGamesWon.toString(),

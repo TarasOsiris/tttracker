@@ -17,7 +17,7 @@ import xyz.tleskiv.tt.data.model.enums.CompetitionLevel
 import xyz.tleskiv.tt.data.model.enums.SessionType
 import xyz.tleskiv.tt.service.MatchInput
 import xyz.tleskiv.tt.service.TrainingSessionService
-import xyz.tleskiv.tt.util.ext.toLocalDate
+import xyz.tleskiv.tt.util.ext.day
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid.Companion.random
 
@@ -98,7 +98,7 @@ class TrainingSessionServiceTest {
 
 		val session = allSessions.first()
 		assertEquals(sessionId, session.id)
-		assertEquals(testDate, session.date.toLocalDate())
+		assertEquals(testDate, session.day)
 		assertEquals(testDuration, session.durationMinutes)
 		assertEquals(testRpe, session.rpe)
 		assertEquals(testSessionType, session.sessionType)
@@ -167,7 +167,7 @@ class TrainingSessionServiceTest {
 		assertNotNull(session)
 		session!!
 		assertEquals(sessionId, session.id)
-		assertEquals(testDate, session.date.toLocalDate())
+		assertEquals(testDate, session.day)
 		assertEquals(testDuration, session.durationMinutes)
 		assertEquals(testRpe, session.rpe)
 		assertEquals(testSessionType, session.sessionType)
@@ -201,7 +201,7 @@ class TrainingSessionServiceTest {
 		assertNotNull(session)
 		session!!
 		assertEquals(sessionId, session.id)
-		assertEquals(testDate, session.date.toLocalDate())
+		assertEquals(testDate, session.day)
 		assertEquals(testDuration, session.durationMinutes)
 		assertEquals(testRpe, session.rpe)
 		assertNull(session.sessionType)
@@ -251,7 +251,7 @@ class TrainingSessionServiceTest {
 		assertNotNull(session)
 		session!!
 		assertEquals(sessionId, session.id)
-		assertEquals(updatedDate, session.date.toLocalDate())
+		assertEquals(updatedDate, session.day)
 		assertEquals(updatedDuration, session.durationMinutes)
 		assertEquals(updatedRpe, session.rpe)
 		assertEquals(updatedSessionType, session.sessionType)
@@ -366,13 +366,13 @@ class TrainingSessionServiceTest {
 		assertNotNull(retrievedSession2)
 		assertNotNull(retrievedSession3)
 
-		assertEquals(date1, retrievedSession1!!.date.toLocalDate())
+		assertEquals(date1, retrievedSession1!!.day)
 		assertEquals(duration1, retrievedSession1.durationMinutes)
 
-		assertEquals(date2, retrievedSession2!!.date.toLocalDate())
+		assertEquals(date2, retrievedSession2!!.day)
 		assertEquals(duration2, retrievedSession2.durationMinutes)
 
-		assertEquals(date3, retrievedSession3!!.date.toLocalDate())
+		assertEquals(date3, retrievedSession3!!.day)
 		assertEquals(duration3, retrievedSession3.durationMinutes)
 	}
 }

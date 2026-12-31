@@ -20,7 +20,7 @@ import xyz.tleskiv.tt.repo.UserPreferencesRepository
 import xyz.tleskiv.tt.service.InsightsService
 import xyz.tleskiv.tt.service.TrainingAnalyticsService
 import xyz.tleskiv.tt.service.TrainingSessionService
-import xyz.tleskiv.tt.util.ext.toLocalDate
+import xyz.tleskiv.tt.util.ext.day
 import xyz.tleskiv.tt.util.today
 
 class InsightsServiceImpl(
@@ -40,7 +40,7 @@ class InsightsServiceImpl(
 
 	override val insights: Flow<TrainingInsights> = input.map {
 		TrainingInsights(
-			streak = trainingStreak(it.sessions.map { session -> session.date.toLocalDate() }, it.firstDayOfWeek, today()),
+			streak = trainingStreak(it.sessions.map { session -> session.day }, it.firstDayOfWeek, today()),
 			sessionTypes = sessionTypeBreakdown(it.sessions),
 			opponents = opponentRecords(it.sessions)
 		)

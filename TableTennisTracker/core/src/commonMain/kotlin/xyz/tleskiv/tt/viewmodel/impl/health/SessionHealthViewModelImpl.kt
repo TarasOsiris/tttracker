@@ -14,7 +14,7 @@ import xyz.tleskiv.tt.di.components.HealthDataSource
 import xyz.tleskiv.tt.health.HealthWorkout
 import xyz.tleskiv.tt.health.HealthWorkoutMatching
 import xyz.tleskiv.tt.service.TrainingSessionService
-import xyz.tleskiv.tt.util.ext.toLocalDateUtc
+import xyz.tleskiv.tt.util.ext.day
 import xyz.tleskiv.tt.viewmodel.health.SessionHealthViewModel
 import kotlin.uuid.Uuid
 
@@ -86,7 +86,7 @@ class SessionHealthViewModelImpl(
 		val recent = runCatching { health.recentWorkouts() }.getOrDefault(emptyList())
 		val linked = sessions.getAllSessions().mapNotNull { it.healthWorkoutId }.toSet()
 		val match = HealthWorkoutMatching.suggestion(
-			current.date.toLocalDateUtc(), current.durationMinutes, recent.map { it.toCandidate() }, linked
+			current.day, current.durationMinutes, recent.map { it.toCandidate() }, linked
 		)
 		return recent.find { it.id == match?.id }
 	}

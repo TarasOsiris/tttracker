@@ -3,8 +3,7 @@ package xyz.tleskiv.tt.model.mappers
 import xyz.tleskiv.tt.data.model.Match
 import xyz.tleskiv.tt.data.model.TrainingSession
 import xyz.tleskiv.tt.service.MatchInput
-import xyz.tleskiv.tt.util.ext.toLocalDate
-import xyz.tleskiv.tt.util.ext.toLocalDateTime
+import xyz.tleskiv.tt.util.ext.day
 import xyz.tleskiv.tt.viewmodel.sessions.PendingMatch
 import xyz.tleskiv.tt.viewmodel.sessions.SessionDetailsScreenViewModel.MatchUiModel
 import xyz.tleskiv.tt.viewmodel.sessions.SessionsScreenViewModel.SessionUiModel
@@ -12,16 +11,7 @@ import kotlin.uuid.Uuid
 
 fun TrainingSession.toSessionUiModel(): SessionUiModel = SessionUiModel(
 	id = id,
-	date = date.toLocalDateTime().date,
-	durationMinutes = durationMinutes,
-	sessionType = sessionType,
-	rpe = rpe,
-	notes = notes
-)
-
-fun TrainingSession.toSessionUiModelUtc(): SessionUiModel = SessionUiModel(
-	id = id,
-	date = date.toLocalDate(),
+	date = day,
 	durationMinutes = durationMinutes,
 	sessionType = sessionType,
 	rpe = rpe,

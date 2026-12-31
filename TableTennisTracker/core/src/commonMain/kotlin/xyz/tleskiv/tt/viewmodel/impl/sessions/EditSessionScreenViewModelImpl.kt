@@ -13,7 +13,7 @@ import xyz.tleskiv.tt.di.components.AnalyticsService
 import xyz.tleskiv.tt.model.mappers.toMatchInput
 import xyz.tleskiv.tt.model.mappers.toPendingMatch
 import xyz.tleskiv.tt.service.TrainingSessionService
-import xyz.tleskiv.tt.util.ext.toLocalDateTime
+import xyz.tleskiv.tt.util.ext.day
 import xyz.tleskiv.tt.util.today
 import xyz.tleskiv.tt.viewmodel.sessions.CreateSessionScreenViewModel
 import xyz.tleskiv.tt.viewmodel.sessions.EditSessionScreenViewModel
@@ -31,7 +31,6 @@ class EditSessionScreenViewModelImpl(
 
 	override val inputData = CreateSessionScreenViewModel.InputData(viewModelScope, today())
 	private lateinit var sessionUuid: Uuid
-	private var sessionTime: LocalTime = LocalTime(12, 0)
 	private var isLinkedToHealth = false
 
 	init {
@@ -46,9 +45,7 @@ class EditSessionScreenViewModelImpl(
 				"Session not found"
 			}
 
-			val dateTime = session.date.toLocalDateTime()
-			sessionTime = dateTime.time
-			inputData.selectedDate.value = dateTime.date
+			inputData.selectedDate.value = session.day
 			inputData.durationMinutes.value = session.durationMinutes
 			inputData.rpeValue.value = session.rpe
 			inputData.selectedSessionType.value = session.sessionType ?: SessionType.TECHNIQUE
@@ -65,7 +62,7 @@ class EditSessionScreenViewModelImpl(
 		viewModelScope.launch {
 			sessionService.editSession(
 				id = sessionUuid,
-				dateTime = LocalDateTime(inputData.selectedDate.value, sessionTime),
+				dateTime = LocalDateTime(inputData.selectedDate.value, LocalTime(12, 0)),
 				durationMinutes = inputData.durationMinutes.value,
 				rpe = inputData.rpeValue.value,
 				sessionType = inputData.selectedSessionType.value,

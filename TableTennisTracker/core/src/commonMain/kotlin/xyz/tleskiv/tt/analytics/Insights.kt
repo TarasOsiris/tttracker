@@ -8,7 +8,7 @@ import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import xyz.tleskiv.tt.data.model.TrainingSession
-import xyz.tleskiv.tt.util.ext.toLocalDate
+import xyz.tleskiv.tt.util.ext.day
 
 /*
  * The arithmetic behind the insights, as pure functions of the session list so it can be tested
@@ -32,7 +32,7 @@ fun trainingWeeks(
 	weeks: Int,
 	minWeeks: Int = 1
 ): List<TrainingWeek> {
-	val byWeek = sessions.groupBy { weekStart(it.date.toLocalDate(), firstDayOfWeek) }
+	val byWeek = sessions.groupBy { weekStart(it.day, firstDayOfWeek) }
 	val currentWeek = weekStart(today, firstDayOfWeek)
 	val count = if (weeks > 0) weeks else {
 		val first = byWeek.keys.minOrNull()?.takeIf { it <= currentWeek }
@@ -94,7 +94,7 @@ fun sessionTypeBreakdown(sessions: List<TrainingSession>): List<SessionTypeShare
  */
 fun opponentRecords(sessions: List<TrainingSession>): List<OpponentRecord> {
 	val played = sessions
-		.flatMap { session -> session.matches.map { match -> session.date.toLocalDate() to match } }
+		.flatMap { session -> session.matches.map { match -> session.day to match } }
 		.sortedWith(compareBy({ it.first }, { it.second.createdAt }))
 
 	return played.groupBy { (_, match) -> match.opponent.id }
