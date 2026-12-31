@@ -14,6 +14,9 @@ final class NavigationUITests: XCTestCase {
 
     private let timeout: TimeInterval = 10
 
+    /// Longer than the pause the app makes before it asks for a rating.
+    private let ratingPromptTimeout: TimeInterval = 4
+
     override func setUp() {
         continueAfterFailure = false
         app = XCUIApplication()
@@ -42,9 +45,7 @@ final class NavigationUITests: XCTestCase {
     }
 
     func testSavedSession_rowOpensDetails() {
-        tap("sessions.add")
-        assertVisible("screen.sessionForm")
-        tap("sessionForm.save")
+        saveNewSession()
 
         tap("session.row")
         assertVisible("screen.sessionDetails")
@@ -127,12 +128,26 @@ final class NavigationUITests: XCTestCase {
         button.tap()
     }
 
-    /// The simulator keeps its database between runs, so a scroll test cannot assume an empty list —
-    /// it can only assume that saving the form puts a row on today.
-    private func addSessionAndWaitForItsRow(file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+    /// The app asks for a rating after the second saved session, and the prompt covers the list. The
+    /// count stays in the database between tests, so any test that saves can be the one that gets it.
+    private func saveNewSession() {
         tap("sessions.add")
         assertVisible("screen.sessionForm")
         tap("sessionForm.save")
+        assertGone("screen.sessionForm")
+
+        let notNow = app.buttons["Not Now"]
+        guard notNow.waitForExistence(timeout: ratingPromptTimeout) else { return }
+        // The prompt slides in, and a tap that lands on the way misses the button.
+        _ = stillFrame(of: notNow)
+        notNow.tap()
+        XCTAssertTrue(notNow.waitForNonExistence(timeout: timeout), "the rating prompt never went away")
+    }
+
+    /// The simulator keeps its database between runs, so a scroll test cannot assume an empty list —
+    /// it can only assume that saving the form puts a row on today.
+    private func addSessionAndWaitForItsRow(file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        saveNewSession()
 
         let row = app.descendants(matching: .any).matching(identifier: "session.row").firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: timeout), "the saved session was never listed", file: file, line: line)
