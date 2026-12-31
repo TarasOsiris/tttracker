@@ -11,9 +11,8 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.atTime
+import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.minus
-import kotlinx.datetime.toInstant
 import xyz.tleskiv.tt.analytics.DailyTrainingLoad
 import xyz.tleskiv.tt.analytics.SummaryStats
 import xyz.tleskiv.tt.data.model.Match
@@ -29,8 +28,7 @@ class WidgetDataTest : FunSpec({
 	// A Wednesday.
 	val today = LocalDate(2026, 10, 7)
 
-	fun millis(date: LocalDate, hour: Int = 12) =
-		date.atTime(hour, 0).toInstant(TimeZone.currentSystemDefault()).toEpochMilliseconds()
+	fun millis(date: LocalDate) = date.atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds()
 
 	val opponentName = "Ana"
 

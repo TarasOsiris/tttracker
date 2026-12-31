@@ -3,8 +3,7 @@ package xyz.tleskiv.tt.export
 import io.kotest.matchers.shouldBe
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.atTime
-import kotlinx.datetime.toInstant
+import kotlinx.datetime.atStartOfDayIn
 import xyz.tleskiv.tt.data.model.Match
 import xyz.tleskiv.tt.data.model.Opponent
 import xyz.tleskiv.tt.data.model.TrainingSession
@@ -15,7 +14,7 @@ import kotlin.uuid.Uuid
 class CsvExportTest {
 
 	private fun millis(date: LocalDate) =
-		date.atTime(12, 0).toInstant(TimeZone.currentSystemDefault()).toEpochMilliseconds()
+		date.atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds()
 
 	private val opponent = Opponent(
 		id = Uuid.random(), name = "Smith, Jo", club = null, rating = null, handedness = null,
