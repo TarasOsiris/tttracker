@@ -27,6 +27,12 @@ class ProViewModel(
 
 	fun onPurchased(source: PaywallSource) = capture("pro_purchased", source)
 
+	fun onPurchaseCancelled(source: PaywallSource) = capture("purchase_cancelled", source)
+
+	fun onPurchaseFailed(source: PaywallSource, reason: String) = analytics.capture(
+		"purchase_failed", mapOf("source" to source.value, "reason" to reason)
+	)
+
 	fun onRestored(source: PaywallSource) = capture("pro_restored", source)
 
 	private fun capture(event: String, source: PaywallSource) {

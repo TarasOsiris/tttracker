@@ -34,6 +34,11 @@ struct ProPaywallSheet: View {
                 capture("pro_purchased")
                 dismiss()
             }
+            .onPurchaseCancelled { capture("purchase_cancelled") }
+            .onPurchaseFailure { error in
+                let reason = (error as? RevenueCat.ErrorCode)?.description ?? "\(error.domain) \(error.code)"
+                capture("purchase_failed", ["reason": reason])
+            }
             .onRestoreCompleted { info in
                 // Fires for every restore attempt, including one that found nothing to restore.
                 guard info.hasProAccess else { return }
@@ -43,7 +48,8 @@ struct ProPaywallSheet: View {
             .task { capture("paywall_shown") }
     }
 
-    private func capture(_ event: String) {
-        Services.analytics.capture(event: event, properties: ["source": source.rawValue])
+    private func capture(_ event: String, _ properties: [String: Any] = [:]) {
+        let all = properties.merging(["source": source.rawValue]) { value, _ in value }
+        Services.analytics.capture(event: event, properties: all)
     }
 }

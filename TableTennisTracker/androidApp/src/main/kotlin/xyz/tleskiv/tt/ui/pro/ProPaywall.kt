@@ -13,6 +13,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.Purchases
+import com.revenuecat.purchases.PurchasesError
 import com.revenuecat.purchases.models.StoreTransaction
 import com.revenuecat.purchases.ui.revenuecatui.PaywallDialog
 import com.revenuecat.purchases.ui.revenuecatui.PaywallDialogOptions
@@ -90,6 +91,10 @@ private fun ProPaywallDialog(source: PaywallSource, viewModel: ProViewModel, onD
 					viewModel.onPurchased(source)
 					onDismiss()
 				}
+
+				override fun onPurchaseCancelled() = viewModel.onPurchaseCancelled(source)
+
+				override fun onPurchaseError(error: PurchasesError) = viewModel.onPurchaseFailed(source, error.code.name)
 
 				// Fires for every restore attempt, including one that found nothing to restore.
 				override fun onRestoreCompleted(customerInfo: CustomerInfo) {
