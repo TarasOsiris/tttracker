@@ -64,6 +64,7 @@ class EditSessionScreenViewModelImpl(
 
 	override fun saveSession(onSuccess: () -> Unit) {
 		viewModelScope.launch {
+			val matches = inputData.pendingMatches.value
 			sessionService.editSession(
 				id = sessionUuid,
 				dateTime = LocalDateTime(inputData.selectedDate.value, LocalTime(12, 0)),
@@ -71,18 +72,18 @@ class EditSessionScreenViewModelImpl(
 				rpe = inputData.rpeValue.value,
 				sessionType = inputData.selectedSessionType.value,
 				notes = inputData.notes.value.takeIf { it.isNotBlank() },
-				matches = inputData.pendingMatches.value.map { it.toMatchInput() }
+				matches = matches.map { it.toMatchInput() }
 			)
 			analyticsService.capture(
 				"session_edited", sessionEventProperties(
 					sessionType = inputData.selectedSessionType.value,
 					durationMinutes = inputData.durationMinutes.value,
 					rpe = inputData.rpeValue.value,
-					matchCount = inputData.pendingMatches.value.size,
+					matchCount = matches.size,
 					isLinkedToHealth = isLinkedToHealth
 				)
 			)
-			liveMatchService.sessionSaved(inputData.pendingMatches.value.map { it.id })
+			liveMatchService.sessionSaved(matches.map { it.id })
 			onSuccess()
 		}
 	}

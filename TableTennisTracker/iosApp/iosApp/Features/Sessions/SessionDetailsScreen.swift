@@ -1,17 +1,20 @@
 import SwiftUI
 
 struct SessionDetailsScreen: View {
+    /// Opens the form for the session, which the container presents so that a rotation keeps it.
+    private let onEdit: (_ day: Date) -> Void
+
     /// Clears the container's selection, which pops the pushed copy and empties the detail column.
     private let onDelete: () -> Void
 
     @StateModel private var model: SessionDetailsModel
     @StateModel private var health = SessionHealthModel()
 
-    @State private var isEditing = false
     @State private var confirmsDelete = false
 
-    init(sessionId: String, onDelete: @escaping () -> Void) {
+    init(sessionId: String, onEdit: @escaping (_ day: Date) -> Void, onDelete: @escaping () -> Void) {
         _model = StateModel(wrappedValue: SessionDetailsModel(sessionId: sessionId))
+        self.onEdit = onEdit
         self.onDelete = onDelete
     }
 
@@ -29,9 +32,9 @@ struct SessionDetailsScreen: View {
         .navigationTitle(model.session?.title ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if model.session != nil {
+            if let session = model.session {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L.actionEdit) { isEditing = true }
+                    Button(L.actionEdit) { onEdit(session.day) }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(L.actionDelete, systemImage: "trash", role: .destructive) {
@@ -51,9 +54,6 @@ struct SessionDetailsScreen: View {
                     }
                 }
             }
-        }
-        .sheet(isPresented: $isEditing) {
-            SessionFormScreen(sessionId: model.sessionId, day: model.session?.day ?? .now)
         }
         .failureAlert($model.failure)
         .failureAlert($health.failure)

@@ -11,7 +11,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,20 +26,16 @@ import xyz.tleskiv.tt.livematch.LiveMatch
 import xyz.tleskiv.tt.livematch.MatchSide
 import xyz.tleskiv.tt.ui.TestTags
 import xyz.tleskiv.tt.ui.widgets.ContentCard
-
-/** The small button's 48 dp touch target, which a list under it must leave free above the main button. */
-val ScoreMatchFabHeight = 48.dp
+import xyz.tleskiv.tt.ui.widgets.SecondaryFab
 
 @Composable
 fun ScoreMatchFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
-	SmallFloatingActionButton(
+	SecondaryFab(
 		onClick = onClick,
-		modifier = modifier.testTag(TestTags.SESSIONS_SCORE_MATCH),
-		containerColor = MaterialTheme.colorScheme.secondaryContainer,
-		contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-	) {
-		Icon(Icons.Outlined.Scoreboard, contentDescription = stringResource(R.string.live_score_action))
-	}
+		icon = Icons.Outlined.Scoreboard,
+		contentDescription = R.string.live_score_action,
+		modifier = modifier.testTag(TestTags.SESSIONS_SCORE_MATCH)
+	)
 }
 
 /** [endPadding] keeps the text clear of a button that floats over the end of the banner. */

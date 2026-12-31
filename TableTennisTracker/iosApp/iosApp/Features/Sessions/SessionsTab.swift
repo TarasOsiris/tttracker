@@ -13,6 +13,10 @@ struct SessionsTab: View {
     /// can raise it, and so it survives the size-class branch below like the selection does.
     @Binding var newSession: NewSessionTarget?
 
+    /// Owned above for the same reasons, and so a link can close the scoreboard before it opens.
+    @Binding var showsLiveScore: Bool
+    let onLiveScoreDismiss: () -> Void
+
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     /// Owned here rather than by the screen: the two layouts are branches of an `if`, so crossing
@@ -20,7 +24,7 @@ struct SessionsTab: View {
     /// screen's state. Keeping the model above the branch spares it re-opening its Kotlin flows.
     @StateModel private var model = SessionsModel()
 
-    @State private var showsLiveScore = false
+    @State private var editedSession: EditedSession?
 
     /// Set once a session is stored; turned into `asksForReview` only after its form has fully gone,
     /// so a cancelled form never asks.
@@ -35,7 +39,8 @@ struct SessionsTab: View {
             .sheet(item: $newSession, onDismiss: formDidDismiss) { target in
                 SessionFormScreen(day: target.day) { didCreateSession = true }
             }
-            .fullScreenCover(isPresented: $showsLiveScore, onDismiss: formDidDismiss) {
+            .sheet(item: $editedSession) { SessionFormScreen(sessionId: $0.id, day: $0.day) }
+            .fullScreenCover(isPresented: $showsLiveScore, onDismiss: liveScoreDidDismiss) {
                 LiveScoreScreen(
                     onClose: { showsLiveScore = false },
                     onSaved: { isNewSession in
@@ -44,6 +49,11 @@ struct SessionsTab: View {
                     }
                 )
             }
+    }
+
+    private func liveScoreDidDismiss() {
+        formDidDismiss()
+        onLiveScoreDismiss()
     }
 
     private func formDidDismiss() {
@@ -90,10 +100,20 @@ struct SessionsTab: View {
         }
     }
 
-    /// Captures the binding rather than `self`, so the closure the details screen holds for its
-    /// lifetime does not keep a copy of this view alive with it.
+    /// Captures the bindings rather than `self`, so the closures the details screen holds for its
+    /// lifetime do not keep a copy of this view alive with it.
     private func details(for id: String) -> some View {
         let selection = $selectedSession
-        return SessionDetailsScreen(sessionId: id) { selection.wrappedValue = nil }
+        let edited = $editedSession
+        return SessionDetailsScreen(
+            sessionId: id,
+            onEdit: { edited.wrappedValue = EditedSession(id: id, day: $0) },
+            onDelete: { selection.wrappedValue = nil }
+        )
     }
+}
+
+private struct EditedSession: Identifiable {
+    let id: String
+    let day: Date
 }

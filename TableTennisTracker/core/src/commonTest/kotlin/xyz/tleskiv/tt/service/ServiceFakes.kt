@@ -8,9 +8,13 @@ import kotlin.time.Instant
 
 internal class InMemoryMetadataRepository : MetadataRepository {
 	val stored = mutableMapOf<String, String>()
+	var failsToRead = false
 
 	override suspend fun getValue(key: String): String? = stored[key]
-	override suspend fun getValues(keys: Collection<String>): Map<String, String> = stored.filterKeys { it in keys }
+	override suspend fun getValues(keys: Collection<String>): Map<String, String> {
+		if (failsToRead) error("The database is locked")
+		return stored.filterKeys { it in keys }
+	}
 	override suspend fun setValue(key: String, value: String) {
 		stored[key] = value
 	}

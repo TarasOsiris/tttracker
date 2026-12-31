@@ -13,6 +13,7 @@ import xyz.tleskiv.tt.service.LiveMatchDraft
 import xyz.tleskiv.tt.service.LiveMatchService
 import xyz.tleskiv.tt.service.OpponentService
 import xyz.tleskiv.tt.viewmodel.livematch.LiveScoreScreenViewModel
+import kotlin.uuid.Uuid
 
 class LiveScoreScreenViewModelImpl(
 	private val liveMatchService: LiveMatchService,
@@ -24,14 +25,16 @@ class LiveScoreScreenViewModelImpl(
 	override val opponents: StateFlow<List<Opponent>> = opponentService.allOpponents
 		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-	override fun start(opponentName: String, format: LiveMatchFormat, firstServer: MatchSide) =
-		liveMatchService.start(opponentName, format, firstServer)
+	override fun start(opponentName: String, opponentId: Uuid?, format: LiveMatchFormat, firstServer: MatchSide) =
+		liveMatchService.start(opponentName, opponentId, format, firstServer)
 
 	override fun addPoint(side: MatchSide) = liveMatchService.addPoint(side)
 
 	override fun undo() = liveMatchService.undo()
 
-	override fun setOpponentName(name: String) = liveMatchService.setOpponentName(name)
+	override fun swapSides() = liveMatchService.swapSides()
+
+	override fun setOpponent(name: String, id: Uuid?) = liveMatchService.setOpponent(name, id)
 
 	override fun discard() = liveMatchService.discard()
 

@@ -5,7 +5,7 @@ import SwiftUI
 struct LiveMatchResult: View {
     let match: LiveMatch
     let opponents: [Opponent]
-    let onNameChange: (String) -> Void
+    let onOpponentChange: (String, Opponent?) -> Void
     let onSave: () -> Void
     let onKeepPlaying: () -> Void
     let onDiscard: () -> Void
@@ -23,7 +23,9 @@ struct LiveMatchResult: View {
         }
     }
 
-    private var name: Binding<String> { Binding(get: { match.opponentName }, set: onNameChange) }
+    private var name: Binding<String> {
+        Binding(get: { match.opponentName }, set: { onOpponentChange($0, nil) })
+    }
 
     var body: some View {
         Form {
@@ -42,7 +44,7 @@ struct LiveMatchResult: View {
 
             Section {
                 OpponentNameRows(name: name, suggestions: opponents.suggestions(for: match.opponentName)) {
-                    onNameChange($0.name)
+                    onOpponentChange($0.name, $0)
                 }
             } footer: {
                 if let hint { Text(hint) }

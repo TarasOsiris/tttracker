@@ -6,9 +6,9 @@ struct LiveScoreboard: View {
     let match: LiveMatch
     let onPoint: (MatchSide) -> Void
     let onUndo: () -> Void
+    let onSwap: () -> Void
 
-    @State private var isSwapped = false
-
+    private var isSwapped: Bool { match.isSwapped }
     private var sides: [MatchSide] { isSwapped ? [.opponent, .me] : [.me, .opponent] }
 
     var body: some View {
@@ -68,7 +68,7 @@ struct LiveScoreboard: View {
     }
 
     private func swapButton(systemImage: String) -> some View {
-        Button(L.liveScoreSwapSides, systemImage: systemImage) { isSwapped.toggle() }
+        Button(L.liveScoreSwapSides, systemImage: systemImage, action: onSwap)
             .labelStyle(.iconOnly)
             .buttonStyle(.bordered)
             .controlSize(.large)

@@ -9,15 +9,17 @@ import xyz.tleskiv.tt.livematch.MatchSide
 import xyz.tleskiv.tt.service.LiveMatchDraft
 import xyz.tleskiv.tt.viewmodel.livematch.LiveScoreScreenViewModel
 import kotlin.time.Clock
+import kotlin.uuid.Uuid
 
 class FakeLiveScoreScreenViewModel(match: LiveMatch? = sampleMatch()) : LiveScoreScreenViewModel() {
 	override val match: StateFlow<LiveMatch?> = MutableStateFlow(match)
 	override val opponents: StateFlow<List<Opponent>> = MutableStateFlow(emptyList())
 
-	override fun start(opponentName: String, format: LiveMatchFormat, firstServer: MatchSide) {}
+	override fun start(opponentName: String, opponentId: Uuid?, format: LiveMatchFormat, firstServer: MatchSide) {}
 	override fun addPoint(side: MatchSide) {}
 	override fun undo() {}
-	override fun setOpponentName(name: String) {}
+	override fun swapSides() = Unit
+	override fun setOpponent(name: String, id: Uuid?) = Unit
 	override fun discard() {}
 	override fun prepareSave(onReady: (LiveMatchDraft) -> Unit) {}
 

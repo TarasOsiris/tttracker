@@ -24,6 +24,8 @@ class LiveMatchTest {
 		return "MO".repeat(shared) + rest
 	}
 
+	private fun game(points: GamePoints): String = game(points.mine, points.opponents)
+
 	private fun serversWhilePlaying(points: String, pointsPerGame: Int = 11): String =
 		points.indices.map { match(points.take(it), pointsPerGame = pointsPerGame).score.server.code }.joinToString("")
 
@@ -39,44 +41,58 @@ class LiveMatchTest {
 
 	@Test
 	fun score_atElevenSeven_finishesTheGameAndStartsTheNext() {
-		val score = match(game(mine = 11, opponents = 7)).score
+		val won = GamePoints(mine = 11, opponents = 7)
+		val expectedMyGames = 1
+		val expectedOpponentGames = 0
 
-		score.finishedGames shouldContainExactly listOf(GamePoints(11, 7))
+		val score = match(game(won)).score
+
+		score.finishedGames shouldContainExactly listOf(won)
 		score.currentGame shouldBe GamePoints()
-		score.myGames shouldBe 1
-		score.opponentGames shouldBe 0
+		score.myGames shouldBe expectedMyGames
+		score.opponentGames shouldBe expectedOpponentGames
 	}
 
 	@Test
 	fun score_atElevenTen_keepsTheGameOpen() {
-		val score = match(game(mine = 11, opponents = 10)).score
+		val open = GamePoints(mine = 11, opponents = 10)
+
+		val score = match(game(open)).score
 
 		score.finishedGames shouldBe emptyList()
-		score.currentGame shouldBe GamePoints(11, 10)
+		score.currentGame shouldBe open
 	}
 
 	@Test
 	fun score_withTwoPointLeadAfterDeuce_finishesTheGame() {
-		val score = match(game(mine = 12, opponents = 14)).score
+		val lost = GamePoints(mine = 12, opponents = 14)
+		val expectedOpponentGames = 1
 
-		score.finishedGames shouldContainExactly listOf(GamePoints(12, 14))
-		score.opponentGames shouldBe 1
+		val score = match(game(lost)).score
+
+		score.finishedGames shouldContainExactly listOf(lost)
+		score.opponentGames shouldBe expectedOpponentGames
 	}
 
 	@Test
 	fun score_inGameToTwentyOne_staysOpenAtEleven() {
-		val score = match(game(mine = 11, opponents = 3), pointsPerGame = 21).score
+		val open = GamePoints(mine = 11, opponents = 3)
 
-		score.currentGame shouldBe GamePoints(11, 3)
+		val score = match(game(open), pointsPerGame = LiveMatchFormat.LONG_GAME_POINTS).score
+
+		score.currentGame shouldBe open
 	}
 
 	@Test
 	fun score_afterThreeGamesOfFive_hasWinner() {
+		val expectedMyGames = 3
+		val expectedOpponentGames = 1
+
 		val score = match(game(11, 7) + game(9, 11) + game(11, 5) + game(11, 8)).score
 
 		score.winner shouldBe MatchSide.ME
-		score.myGames shouldBe 3
-		score.opponentGames shouldBe 1
+		score.myGames shouldBe expectedMyGames
+		score.opponentGames shouldBe expectedOpponentGames
 	}
 
 	@Test
@@ -101,7 +117,7 @@ class LiveMatchTest {
 		val points = "MOMOMOMOMOM"
 		val expectedServers = "MMMMMOOOOOM"
 
-		serversWhilePlaying(points, pointsPerGame = 21) shouldBe expectedServers
+		serversWhilePlaying(points, pointsPerGame = LiveMatchFormat.LONG_GAME_POINTS) shouldBe expectedServers
 	}
 
 	@Test
@@ -118,10 +134,12 @@ class LiveMatchTest {
 
 	@Test
 	fun withoutLastPoint_afterAGameEnds_reopensThatGame() {
+		val expectedGame = GamePoints(mine = 10, opponents = 7)
+
 		val score = match(game(11, 7)).withoutLastPoint().score
 
 		score.finishedGames shouldBe emptyList()
-		score.currentGame shouldBe GamePoints(10, 7)
+		score.currentGame shouldBe expectedGame
 	}
 
 	@Test
@@ -131,7 +149,7 @@ class LiveMatchTest {
 
 	@Test
 	fun gameScoresText_listsFinishedGamesWithMyPointsFirst() {
-		val expectedText = "11-7, 9-11"
+		val expectedText = "11–7, 9–11"
 
 		match(game(11, 7) + game(9, 11) + "MM").gameScoresText() shouldBe expectedText
 	}

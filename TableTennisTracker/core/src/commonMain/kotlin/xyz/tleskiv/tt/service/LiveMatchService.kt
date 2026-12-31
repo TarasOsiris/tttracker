@@ -15,13 +15,16 @@ import kotlin.uuid.Uuid
 interface LiveMatchService {
 	val match: StateFlow<LiveMatch?>
 
-	fun start(opponentName: String, format: LiveMatchFormat, firstServer: MatchSide)
+	/** [opponentId] is the opponent picked from the list, or null for a typed name. */
+	fun start(opponentName: String, opponentId: Uuid?, format: LiveMatchFormat, firstServer: MatchSide)
 
 	fun addPoint(side: MatchSide)
 
 	fun undo()
 
-	fun setOpponentName(name: String)
+	fun swapSides()
+
+	fun setOpponent(name: String, id: Uuid?)
 
 	fun discard()
 

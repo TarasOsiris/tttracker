@@ -3,11 +3,16 @@ package xyz.tleskiv.tt.ui.widgets.livescore
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.displayCutoutPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -35,13 +40,16 @@ import xyz.tleskiv.tt.ui.TestTags
 import xyz.tleskiv.tt.ui.widgets.FieldLabel
 import xyz.tleskiv.tt.ui.widgets.fields.OpponentField
 import xyz.tleskiv.tt.util.ui.clearFocusOnTap
+import kotlin.uuid.Uuid
 
 @Composable
 fun LiveMatchSetup(
 	opponents: List<Opponent>,
-	onStart: (opponentName: String, format: LiveMatchFormat, firstServer: MatchSide) -> Unit
+	onStart: (opponentName: String, opponentId: Uuid?, format: LiveMatchFormat, firstServer: MatchSide) -> Unit
 ) {
 	var opponentName by rememberSaveable { mutableStateOf("") }
+	var opponentId by rememberSaveable { mutableStateOf<String?>(null) }
+	val selectedOpponentId = opponentId?.let(Uuid::parse)
 	var bestOf by rememberSaveable { mutableIntStateOf(LiveMatchFormat.DEFAULT_BEST_OF) }
 	var pointsPerGame by rememberSaveable { mutableIntStateOf(LiveMatchFormat.DEFAULT_POINTS_PER_GAME) }
 	var firstServer by rememberSaveable { mutableStateOf(MatchSide.ME) }
@@ -50,17 +58,21 @@ fun LiveMatchSetup(
 		modifier = Modifier
 			.fillMaxSize()
 			.clearFocusOnTap(LocalFocusManager.current)
+			.imePadding()
 			.verticalScroll(rememberScrollState())
 			.navigationBarsPadding()
-			.displayCutoutPadding()
+			.windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))
 			.padding(16.dp),
 		verticalArrangement = Arrangement.spacedBy(24.dp)
 	) {
 		OpponentField(
 			opponentName = opponentName,
-			selectedOpponentId = null,
+			selectedOpponentId = selectedOpponentId,
 			opponents = opponents,
-			onOpponentSelected = { name, _ -> opponentName = name },
+			onOpponentSelected = { name, id ->
+				opponentName = name
+				opponentId = id?.toString()
+			},
 			labelRes = R.string.live_score_opponent_optional
 		)
 		ChoiceField(R.string.live_score_first_serve, MatchSide.entries, firstServer, { firstServer = it }) {
@@ -71,7 +83,7 @@ fun LiveMatchSetup(
 			R.string.live_score_points_per_game, LiveMatchFormat.POINTS_CHOICES, pointsPerGame, { pointsPerGame = it }
 		) { "$it" }
 		Button(
-			onClick = { onStart(opponentName, LiveMatchFormat(bestOf, pointsPerGame), firstServer) },
+			onClick = { onStart(opponentName, selectedOpponentId, LiveMatchFormat(bestOf, pointsPerGame), firstServer) },
 			modifier = Modifier.fillMaxWidth().testTag(TestTags.LIVE_SCORE_START)
 		) {
 			Text(stringResource(R.string.live_score_start))

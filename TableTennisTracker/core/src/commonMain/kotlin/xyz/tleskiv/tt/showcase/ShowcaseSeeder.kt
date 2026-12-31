@@ -75,7 +75,7 @@ class ShowcaseSeeder(
 	/// Leaves the match of the listing's scoreboard under way: two games to one, eight points to six.
 	/// Separate from [seed], because its banner would show over every other screenshot.
 	fun startLiveMatch(liveMatchService: LiveMatchService) {
-		liveMatchService.start(ShowcaseData.opponents.first().name, LiveMatchFormat(), MatchSide.ME)
+		liveMatchService.start(ShowcaseData.opponents.first().name, null, LiveMatchFormat(), MatchSide.ME)
 		ShowcaseData.liveMatchGames.forEach { game ->
 			val (leader, trailing) = if (game.mine > game.opponents) MatchSide.ME to game.opponents else MatchSide.OPPONENT to game.mine
 			repeat(trailing) { MatchSide.entries.forEach(liveMatchService::addPoint) }

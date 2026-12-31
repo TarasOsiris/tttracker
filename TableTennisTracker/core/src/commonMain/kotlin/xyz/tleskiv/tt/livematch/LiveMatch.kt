@@ -1,7 +1,9 @@
 package xyz.tleskiv.tt.livematch
 
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
+import kotlin.uuid.Uuid
 
 enum class MatchSide(val code: Char) {
 	ME('M'),
@@ -63,28 +65,39 @@ data class LiveScore(
 
 /**
  * A match scored point by point. [points] holds the winner of every point in order, and [score] follows from it
- * alone, so undo only drops the last point.
+ * alone, so undo only drops the last point. [pointSeconds] holds the time of each point after [startedAt], so undo
+ * also gives back the time of the point before.
  */
 data class LiveMatch(
 	val id: String,
 	val opponentName: String,
+	val opponentId: Uuid? = null,
 	val format: LiveMatchFormat,
 	val firstServer: MatchSide,
 	val startedAt: Instant,
-	val lastPointAt: Instant = startedAt,
-	val points: String = ""
+	val points: String = "",
+	val pointSeconds: List<Long> = emptyList(),
+	val isSwapped: Boolean = false
 ) {
 	val score: LiveScore = scoreOf(points, format, firstServer)
 
-	val playedTime: Duration get() = lastPointAt - startedAt
+	val playedTime: Duration get() = (pointSeconds.lastOrNull() ?: 0).seconds
 
-	fun withPoint(side: MatchSide, at: Instant): LiveMatch =
-		if (score.winner != null) this else copy(points = points + side.code, lastPointAt = at)
+	val lastPointAt: Instant get() = startedAt + playedTime
 
-	fun withoutLastPoint(): LiveMatch = copy(points = points.dropLast(1))
+	fun withPoint(side: MatchSide, at: Instant): LiveMatch {
+		if (score.winner != null) return this
+		return copy(points = points + side.code, pointSeconds = pointSeconds + (at - startedAt).inWholeSeconds)
+	}
 
-	/** "11-7, 9-11, 11-5", with my points first. */
-	fun gameScoresText(): String = score.finishedGames.joinToString { "${it.mine}-${it.opponents}" }
+	fun withoutLastPoint(): LiveMatch = copy(points = points.dropLast(1), pointSeconds = pointSeconds.dropLast(1))
+
+	/** Keeps the chosen opponent while the name stays the same, and forgets it once another name is typed. */
+	fun withOpponent(name: String, id: Uuid?): LiveMatch =
+		copy(opponentName = name, opponentId = id ?: opponentId.takeIf { name == opponentName })
+
+	/** "11–7, 9–11, 11–5", with my points first. A hyphen would turn the numbers around in Arabic. */
+	fun gameScoresText(): String = score.finishedGames.joinToString { "${it.mine}–${it.opponents}" }
 }
 
 private fun scoreOf(points: String, format: LiveMatchFormat, firstServer: MatchSide): LiveScore {

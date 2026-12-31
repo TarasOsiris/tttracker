@@ -28,9 +28,10 @@ final class LiveScoreModel {
         )
     }
 
-    func start(opponentName: String, bestOf: Int, pointsPerGame: Int, firstServer: MatchSide) {
+    func start(opponentName: String, opponent: Opponent?, bestOf: Int, pointsPerGame: Int, firstServer: MatchSide) {
         service.start(
             opponentName: opponentName,
+            opponentId: opponent?.id.kotlinUuid,
             format: LiveMatchFormat(bestOf: Int32(bestOf), pointsPerGame: Int32(pointsPerGame)),
             firstServer: firstServer
         )
@@ -38,7 +39,8 @@ final class LiveScoreModel {
 
     func addPoint(_ side: MatchSide) { service.addPoint(side: side) }
     func undo() { service.undo() }
-    func setOpponentName(_ name: String) { service.setOpponentName(name: name) }
+    func swapSides() { service.swapSides() }
+    func setOpponent(_ name: String, _ opponent: Opponent?) { service.setOpponent(name: name, id: opponent?.id.kotlinUuid) }
     func discard() { service.discard() }
 
     /// The form to save the match with: a new session, or the match session already logged that day.

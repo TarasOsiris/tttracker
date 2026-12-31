@@ -15,6 +15,7 @@ struct RootTabView: View {
     @State private var selection: AppTab = .sessions
     @State private var selectedSession: String?
     @State private var newSession: NewSessionTarget?
+    @State private var showsLiveScore = false
     @State private var analyticsPath = NavigationPath()
     @State private var showsPaywall = false
     @State private var showsSettings = false
@@ -33,7 +34,12 @@ struct RootTabView: View {
     var body: some View {
         TabView(selection: tabSelection) {
             Tab(L.navSessions, systemImage: "figure.table.tennis", value: AppTab.sessions) {
-                SessionsTab(selectedSession: $selectedSession, newSession: $newSession)
+                SessionsTab(
+                    selectedSession: $selectedSession,
+                    newSession: $newSession,
+                    showsLiveScore: $showsLiveScore,
+                    onLiveScoreDismiss: openPendingLink
+                )
             }
             .accessibilityIdentifier("tab.sessions")
             Tab(L.navAnalytics, systemImage: "chart.bar.xaxis", value: AppTab.analytics) {
@@ -55,20 +61,25 @@ struct RootTabView: View {
         }
     }
 
-    /// A widget tapped while Settings is up: the sheet would cover whatever the link changes and
-    /// block any sheet it presents, so it closes first and the link follows once it has gone.
+    /// A widget tapped while Settings or the scoreboard is up: it would cover whatever the link changes and
+    /// block any sheet it presents, so it closes first and the link follows once it has gone. A match in
+    /// progress stays stored.
     private func handle(_ url: URL) {
-        guard showsSettings else { return open(url) }
+        guard showsSettings || showsLiveScore else { return open(url) }
         pendingLink = url
         showsSettings = false
+        showsLiveScore = false
     }
 
     private func settingsDidDismiss() {
         settingsPath = NavigationPath()
-        if let pendingLink {
-            self.pendingLink = nil
-            open(pendingLink)
-        }
+        openPendingLink()
+    }
+
+    private func openPendingLink() {
+        guard let pendingLink else { return }
+        self.pendingLink = nil
+        open(pendingLink)
     }
 
     /// What every screen draws with — and the `.id` that rebuilds them when the language changes,

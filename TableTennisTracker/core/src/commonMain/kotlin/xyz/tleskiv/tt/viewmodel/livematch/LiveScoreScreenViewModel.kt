@@ -7,18 +7,21 @@ import xyz.tleskiv.tt.livematch.LiveMatchFormat
 import xyz.tleskiv.tt.livematch.MatchSide
 import xyz.tleskiv.tt.service.LiveMatchDraft
 import xyz.tleskiv.tt.viewmodel.ViewModelBase
+import kotlin.uuid.Uuid
 
 abstract class LiveScoreScreenViewModel : ViewModelBase() {
 	abstract val match: StateFlow<LiveMatch?>
 	abstract val opponents: StateFlow<List<Opponent>>
 
-	abstract fun start(opponentName: String, format: LiveMatchFormat, firstServer: MatchSide)
+	abstract fun start(opponentName: String, opponentId: Uuid?, format: LiveMatchFormat, firstServer: MatchSide)
 
 	abstract fun addPoint(side: MatchSide)
 
 	abstract fun undo()
 
-	abstract fun setOpponentName(name: String)
+	abstract fun swapSides()
+
+	abstract fun setOpponent(name: String, id: Uuid?)
 
 	abstract fun discard()
 

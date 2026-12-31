@@ -60,7 +60,7 @@ private fun LiveMatchContent(
 		LiveMatchResult(
 			match = match,
 			opponents = opponents,
-			onOpponentNameChange = viewModel::setOpponentName,
+			onOpponentChange = viewModel::setOpponent,
 			onSave = { viewModel.prepareSave(onSave) },
 			onKeepPlaying = {
 				isEnded = false
@@ -74,6 +74,7 @@ private fun LiveMatchContent(
 			match = match,
 			onPoint = viewModel::addPoint,
 			onUndo = viewModel::undo,
+			onSwap = viewModel::swapSides,
 			onEnd = { isEnded = true },
 			onClose = onClose
 		)

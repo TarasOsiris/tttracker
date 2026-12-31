@@ -32,6 +32,23 @@ final class WidgetDeepLinkUITests: XCTestCase {
         assertVisible("screen.sessionForm")
     }
 
+    /// The scoreboard covers the whole screen, so a link closes it first. The match itself must stay.
+    func testAddSessionLink_withAMatchInProgress_opensTheSessionFormAndKeepsTheMatch() {
+        tap("sessions.scoreMatch")
+        tap("liveScore.start")
+        tap("liveScore.mySide")
+
+        open("tttracker://sessions/new")
+        assertVisible("screen.sessionForm")
+        tap("sessionForm.cancel")
+
+        tap("sessions.liveMatch")
+        tap("liveScore.end")
+        tap("liveScore.discard")
+        tap("liveScore.discardConfirm")
+        assertVisible("sessions.scoreMatch")
+    }
+
     func testAnalyticsLink_opensTheAnalyticsTab() {
         open("tttracker://analytics")
         assertVisible("screen.analytics")
@@ -61,6 +78,12 @@ final class WidgetDeepLinkUITests: XCTestCase {
         // actually the app on screen.
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: timeout),
                       "the app never came forward", file: file, line: line)
+    }
+
+    private func tap(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) {
+        let element = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+        XCTAssertTrue(element.waitForExistence(timeout: timeout), "\(identifier) never appeared", file: file, line: line)
+        element.tap()
     }
 
     private func assertVisible(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) {

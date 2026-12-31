@@ -35,15 +35,14 @@ class CreateSessionScreenViewModelImpl(
 	override val inputData = InputData(viewModelScope, _startDate)
 	override val canImportFromHealth: Boolean get() = healthDataSource.isAvailable && !isFromLiveMatch
 
-	init {
-		viewModelScope.launch {
-			val prefs = preferencesService.getAllPreferences()
-			inputData.durationMinutes.value = prefs.defaultSessionDurationMinutes
-			inputData.rpeValue.value = prefs.defaultRpe
-			inputData.selectedSessionType.value = prefs.defaultSessionType
-			inputData.notes.value = prefs.defaultNotes
-			if (isFromLiveMatch) fillFromLiveMatch()
-		}
+	/** Save waits for it, so a quick tap cannot store the form before the scored match is in it. */
+	private val prefill = viewModelScope.launch {
+		val prefs = preferencesService.getAllPreferences()
+		inputData.durationMinutes.value = prefs.defaultSessionDurationMinutes
+		inputData.rpeValue.value = prefs.defaultRpe
+		inputData.selectedSessionType.value = prefs.defaultSessionType
+		inputData.notes.value = prefs.defaultNotes
+		if (isFromLiveMatch) fillFromLiveMatch()
 	}
 
 	private suspend fun fillFromLiveMatch() {
@@ -61,13 +60,15 @@ class CreateSessionScreenViewModelImpl(
 		if (isSaving) return
 		isSaving = true
 		viewModelScope.launch {
+			prefill.join()
+			val matches = inputData.pendingMatches.value
 			sessionService.addSession(
 				dateTime = LocalDateTime(inputData.selectedDate.value, LocalTime(12, 0)),
 				durationMinutes = inputData.durationMinutes.value,
 				rpe = inputData.rpeValue.value,
 				sessionType = inputData.selectedSessionType.value,
 				notes = inputData.notes.value.takeIf { it.isNotBlank() },
-				matches = inputData.pendingMatches.value.map { it.toMatchInput() },
+				matches = matches.map { it.toMatchInput() },
 				healthWorkoutId = inputData.healthWorkout.value?.id
 			)
 			analyticsService.capture(
@@ -75,12 +76,12 @@ class CreateSessionScreenViewModelImpl(
 					sessionType = inputData.selectedSessionType.value,
 					durationMinutes = inputData.durationMinutes.value,
 					rpe = inputData.rpeValue.value,
-					matchCount = inputData.pendingMatches.value.size,
+					matchCount = matches.size,
 					isLinkedToHealth = inputData.healthWorkout.value != null
 				)
 			)
 			if (inputData.healthWorkout.value != null) analyticsService.capture("health_workout_imported")
-			liveMatchService.sessionSaved(inputData.pendingMatches.value.map { it.id })
+			liveMatchService.sessionSaved(matches.map { it.id })
 			reviewPromptService.recordSessionCreated()
 			onSuccess()
 		}

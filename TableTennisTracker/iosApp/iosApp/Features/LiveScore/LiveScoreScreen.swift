@@ -47,14 +47,14 @@ struct LiveScoreScreen: View {
                 LiveMatchResult(
                     match: match,
                     opponents: model.opponents,
-                    onNameChange: model.setOpponentName,
+                    onOpponentChange: model.setOpponent,
                     onSave: save,
                     onKeepPlaying: keepPlaying,
                     onDiscard: { isDiscarding = true }
                 )
                 .navigationTitle(L.liveScoreTitle)
             } else {
-                LiveScoreboard(match: match, onPoint: model.addPoint, onUndo: model.undo)
+                LiveScoreboard(match: match, onPoint: model.addPoint, onUndo: model.undo, onSwap: model.swapSides)
                     .navigationTitle(L.liveScoreGameFormat(match.score.finishedGames.count + 1))
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {

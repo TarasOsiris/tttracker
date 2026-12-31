@@ -3,9 +3,12 @@ import SwiftUI
 
 struct LiveMatchSetup: View {
     let opponents: [Opponent]
-    let onStart: (_ opponentName: String, _ bestOf: Int, _ pointsPerGame: Int, _ firstServer: MatchSide) -> Void
+    let onStart: (
+        _ opponentName: String, _ opponent: Opponent?, _ bestOf: Int, _ pointsPerGame: Int, _ firstServer: MatchSide
+    ) -> Void
 
     @State private var opponentName = ""
+    @State private var chosenOpponent: Opponent?
     @State private var bestOf = Int(LiveMatchFormat.companion.DEFAULT_BEST_OF)
     @State private var pointsPerGame = Int(LiveMatchFormat.companion.DEFAULT_POINTS_PER_GAME)
     @State private var firstServer = MatchSide.me
@@ -17,7 +20,10 @@ struct LiveMatchSetup: View {
                     title: L.liveScoreOpponentOptional,
                     name: $opponentName,
                     suggestions: opponents.suggestions(for: opponentName)
-                ) { opponentName = $0.name }
+                ) { opponent in
+                    opponentName = opponent.name
+                    chosenOpponent = opponent
+                }
             }
             choiceSection(L.liveScoreFirstServe, selection: $firstServer, choices: [.me, .opponent]) { side in
                 side == .me ? L.labelMe : opponentName.nilIfBlank ?? L.labelOpponent
@@ -35,7 +41,8 @@ struct LiveMatchSetup: View {
         }
         .safeAreaInset(edge: .bottom) {
             Button {
-                onStart(opponentName, bestOf, pointsPerGame, firstServer)
+                let opponent = chosenOpponent?.name == opponentName ? chosenOpponent : nil
+                onStart(opponentName, opponent, bestOf, pointsPerGame, firstServer)
             } label: {
                 Text(L.liveScoreStart).frame(maxWidth: .infinity)
             }

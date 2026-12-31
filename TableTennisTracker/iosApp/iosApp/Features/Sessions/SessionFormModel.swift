@@ -78,7 +78,7 @@ final class SessionFormModel {
         // a second session instead of editing the one that was tapped.
         editing = sessionId?.kotlinUuid
         isEditing = sessionId != nil
-        isLoading = sessionId != nil
+        isLoading = sessionId != nil || isFromLiveMatch
         self.day = day
         self.sessions = sessions
         self.defaults = defaults
@@ -90,6 +90,7 @@ final class SessionFormModel {
     }
 
     func load() async {
+        defer { isLoading = false }
         await loadSession()
         guard isFromLiveMatch, let draft = try? await liveMatch.draft() else { return }
         if !isEditing {
@@ -110,7 +111,6 @@ final class SessionFormModel {
             matches = item.matches.map(PendingMatch.init)
             isLinkedToHealth = item.healthWorkoutId != nil
         }
-        isLoading = false
     }
 
     /// Returns `true` when the session was stored, so the sheet only dismisses on success.
@@ -120,6 +120,7 @@ final class SessionFormModel {
             return false
         }
         isSaving = true
+        let matches = matches
         do {
             if let editing {
                 // Always the full list: `editSession` updates the matches it is given by id, adds the
@@ -133,7 +134,7 @@ final class SessionFormModel {
                     notes: notes.nilIfBlank,
                     matches: matches.map(\.input)
                 )
-                analytics.capture(event: "session_edited", properties: eventProperties)
+                analytics.capture(event: "session_edited", properties: eventProperties(matchCount: matches.count))
             } else {
                 _ = try await sessions.addSession(
                     dateTime: dateTime,
@@ -144,7 +145,7 @@ final class SessionFormModel {
                     matches: matches.map(\.input),
                     healthWorkoutId: healthWorkout?.id
                 )
-                analytics.capture(event: "session_created", properties: eventProperties)
+                analytics.capture(event: "session_created", properties: eventProperties(matchCount: matches.count))
                 if healthWorkout != nil { analytics.capture(event: "health_workout_imported", properties: nil) }
                 try? await reviewPrompt.recordSessionCreated()
             }
@@ -193,12 +194,12 @@ final class SessionFormModel {
 
     /// Built by `:core`, the same as the Kotlin ViewModels, so the PostHog funnels stay comparable
     /// and a linked session's health-derived duration and RPE never reach analytics on either.
-    private var eventProperties: [String: Any] {
+    private func eventProperties(matchCount: Int) -> [String: Any] {
         SessionEventsKt.sessionEventProperties(
             sessionType: kind.kotlin,
             durationMinutes: Int32(durationMinutes),
             rpe: Int32(rpe),
-            matchCount: Int32(matches.count),
+            matchCount: Int32(matchCount),
             isLinkedToHealth: healthWorkout != nil || isLinkedToHealth
         )
     }

@@ -27,10 +27,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,11 +53,11 @@ fun LiveScoreboard(
 	match: LiveMatch,
 	onPoint: (MatchSide) -> Unit,
 	onUndo: () -> Unit,
+	onSwap: () -> Unit,
 	onEnd: () -> Unit,
 	onClose: () -> Unit
 ) {
-	var isSwapped by rememberSaveable(match.id) { mutableStateOf(false) }
-	val sides = if (isSwapped) MatchSide.entries.reversed() else MatchSide.entries
+	val sides = if (match.isSwapped) MatchSide.entries.reversed() else MatchSide.entries
 
 	Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
 		ScoreboardTopBar(gameNumber = match.score.finishedGames.size + 1, onEnd = onEnd, onClose = onClose)
@@ -70,11 +66,11 @@ fun LiveScoreboard(
 			val controls: @Composable (Modifier) -> Unit = { modifier ->
 				ScoreboardControls(
 					games = match.score.finishedGames,
-					isSwapped = isSwapped,
+					isSwapped = match.isSwapped,
 					isLandscape = isLandscape,
 					canUndo = match.points.isNotEmpty(),
 					onUndo = onUndo,
-					onSwap = { isSwapped = !isSwapped },
+					onSwap = onSwap,
 					modifier = modifier
 				)
 			}

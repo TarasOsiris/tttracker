@@ -94,11 +94,11 @@ import xyz.tleskiv.tt.ui.TestTags
 import xyz.tleskiv.tt.ui.nav.navdisplay.TopAppBarState
 import xyz.tleskiv.tt.ui.widgets.AddFab
 import xyz.tleskiv.tt.ui.widgets.FabListBottomPadding
+import xyz.tleskiv.tt.ui.widgets.SecondaryFabHeight
 import xyz.tleskiv.tt.ui.widgets.SessionListItem
 import xyz.tleskiv.tt.ui.widgets.livescore.FirstRunCard
 import xyz.tleskiv.tt.ui.widgets.livescore.LiveMatchBanner
 import xyz.tleskiv.tt.ui.widgets.livescore.ScoreMatchFab
-import xyz.tleskiv.tt.ui.widgets.livescore.ScoreMatchFabHeight
 import xyz.tleskiv.tt.util.ext.displayText
 import xyz.tleskiv.tt.util.ext.formatDateHeader
 import xyz.tleskiv.tt.util.ext.formatMonthYear
@@ -604,7 +604,7 @@ private fun SessionsListContent(
 	LazyColumn(
 		state = listState,
 		modifier = Modifier.fillMaxSize(),
-		contentPadding = PaddingValues(bottom = FabListBottomPadding + ScoreMatchFabHeight)
+		contentPadding = PaddingValues(bottom = FabListBottomPadding + SecondaryFabHeight)
 	) {
 		for (dayOffset in 0 until totalDays) {
 			val date = startDate.plus(DatePeriod(days = dayOffset))
