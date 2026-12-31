@@ -15,10 +15,13 @@ struct SessionItem: Identifiable, Hashable {
 
     var title: String { kind?.label ?? L.sessionDefaultTitle }
 
-    /// "Alex 3 - 1 · Maria 0 - 3", or `nil` for a session without matches.
+    /// "Alex 3 - 1 · Maria 0 - 3", or `nil` for a session without matches. Each part is isolated, because
+    /// Arabic digits beside a Latin name would otherwise swap the two sides of a score.
     var matchResults: String? {
-        matches.map { "\($0.opponentName) \($0.scoreText)" }.joined(separator: " · ").nilIfBlank
+        matches.map { "\(isolated($0.opponentName)) \(isolated($0.scoreText))" }.joined(separator: " · ").nilIfBlank
     }
+
+    private func isolated(_ text: String) -> String { "\u{2068}\(text)\u{2069}" }
 }
 
 extension SessionItem {

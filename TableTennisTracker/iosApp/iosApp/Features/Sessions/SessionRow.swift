@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SessionRow: View {
+    @Environment(\.layoutDirection) private var layoutDirection
     let session: SessionItem
     var isSelected = false
 
@@ -16,7 +17,7 @@ struct SessionRow: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 if let results = session.matchResults {
-                    Text(results).font(.caption).lineLimit(1)
+                    Text(layoutDirection == .rightToLeft ? "\u{200F}\(results)" : results).font(.caption).lineLimit(1)
                 }
                 if let notes = session.notes {
                     // `.caption2` at `.tertiary` was small and faint enough to be hard to read
