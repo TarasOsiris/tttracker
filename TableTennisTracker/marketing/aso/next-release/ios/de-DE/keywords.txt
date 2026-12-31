@@ -1,0 +1,1 @@
+ping pong,zähler,punktezähler,turnier,liga,verein,trainer,siegquote,aufschlag,doppel,bilanz,gegner

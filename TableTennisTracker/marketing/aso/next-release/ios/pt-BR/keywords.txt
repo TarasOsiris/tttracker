@@ -1,0 +1,1 @@
+marcador,ponto,adversário,treinador,liga,torneio,vitória,saque,raquete,exercício,set,estatística

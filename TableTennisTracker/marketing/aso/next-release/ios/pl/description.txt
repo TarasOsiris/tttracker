@@ -1,0 +1,65 @@
+Zapisuj każdy trening, mecz i przeciwnika w jednym prostym dzienniku tenisa stołowego i ping ponga.
+
+Dziennik tenisa stołowego pokazuje, ile trenujesz, z kim wygrywasz i jak zmienia się procent wygranych. Dla graczy klubowych i ligowych, trenerów i wszystkich, którzy grają w ping ponga dla przyjemności.
+
+LICZNIK PUNKTÓW: TABLICA WYNIKÓW TENISA STOŁOWEGO W TWOIM DZIENNIKU
+
+- Dwa duże pola wyniku: stuknij pole gracza, aby dodać mu punkt
+- Sety do 11 lub 21 punktów, mecz na maksymalnie 1, 3, 5 lub 7 setów
+- Aplikacja pokazuje, kto serwuje, także przy grze na przewagi
+- Cofnij dowolny punkt
+- Ekran pozostaje włączony w pionie i w poziomie
+- Zapisz mecz w dzienniku z wynikiem każdego seta
+
+ZAPISUJ TRENINGI W KILKA SEKUND
+
+- Czas trwania od 10 do 300 minut
+- Rodzaj treningu: technika, gra meczowa, turniej, trening serwisu, trening fizyczny, gra swobodna lub inne
+- Intensywność (RPE) od 1 do 10
+- Notatki o ćwiczeniach, serwisach i elementach do poprawy
+- Zapis dzisiejszego treningu lub treningu z wcześniejszego dnia
+
+ZAPISUJ WYNIKI MECZÓW I PRZECIWNIKÓW
+
+- Wynik każdego meczu w setach, w singlu lub deblu
+- Sparing, liga lub turniej oraz oznaczenie meczów rankingowych
+- Lista przeciwników z klubem, rankingiem, ręką grającą i stylem gry: atakujący, obrońca, wszechstronny, czopy lub defensor z podcięciem
+- Notatki do każdego meczu, żeby pamiętać, co się sprawdziło
+
+STATYSTYKI TENISA STOŁOWEGO, W PRAKTYCE
+
+- Procent wygranych oraz bilans wygranych i porażek
+- Wykres wyników meczów
+- Tygodniowy czas treningu z sumami i średnimi
+- Mapa aktywności treningowej z 12 miesięcy
+- Ty wybierasz, które wykresy zobaczysz
+
+WIDŻETY, ICLOUD I APPLE HEALTH
+
+- Widżety na ekranie początkowym i blokady: podsumowanie treningów, mapa aktywności i ostatni trening
+- Rozpocznij trening z centrum sterowania, ekranu blokady lub przyciskiem czynności
+- Bezpłatna synchronizacja treningów, meczów i przeciwników z iCloud
+- Importuj trening tenisa stołowego z Apple Watch przez Apple Health. Aplikacja uzupełni datę i czas trwania
+
+ZOBACZ W KALENDARZU, JAK REGULARNIE TRENUJESZ
+
+- Widok tygodnia i miesiąca
+- Kolorowe kropki oznaczają rodzaje treningów
+- Ustaw własny pierwszy dzień tygodnia
+
+TT TRACKER PRO: JEDNA OPŁATA, BEZ ABONAMENTU
+
+- Serie treningów i tygodniowe obciążenie treningowe
+- Bilans bezpośredni z każdym przeciwnikiem
+- Wykresy tygodniowe z 6 miesięcy, roku lub całego okresu
+- Dwa dodatkowe widżety, tętno z połączonych treningów, eksport do CSV i kolory akcentów
+
+PROSTA W OBSŁUDZE
+
+- Bez konta i rejestracji
+- Działa offline
+- Bez reklam
+- Jasny i ciemny motyw
+- 22 języki
+
+Zapisz kolejny trening lub mecz ping ponga już dziś i zobacz, jak rozwija się twoja gra.

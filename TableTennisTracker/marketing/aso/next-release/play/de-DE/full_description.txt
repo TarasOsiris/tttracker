@@ -1,0 +1,63 @@
+Erfasse jede Einheit, jedes Spiel und jeden Gegner beim Tischtennis oder Ping Pong in einem übersichtlichen Trainingstagebuch.
+
+Der Tischtennis-Tracker zeigt dir, wie viel du trainierst, wen du besiegst und wie sich deine Siegquote entwickelt. Für Vereins- und Ligaspieler, Trainer und alle, die zum Spaß Ping Pong spielen.
+
+LIVE-SPIELSTAND: DIE ANZEIGETAFEL IM TISCHTENNIS-TAGEBUCH
+
+- Zwei große Punktefelder: Tippe auf eine Seite, um einen Punkt zu zählen
+- Sätze bis 11 oder 21 Punkte, maximal 1, 3, 5 oder 7 Sätze
+- Die App zeigt, wer Aufschlag hat, auch in der Satzverlängerung
+- Mach jeden Punkt rückgängig
+- Ob hochkant oder quer, der Bildschirm bleibt an
+- Speichere das Spiel mit allen Satzergebnissen im Tagebuch
+
+TRAINING IN SEKUNDEN ERFASSEN
+
+- Dauer von 10 bis 300 Minuten
+- Einheitstyp: Technik, Wettkampfspiel, Turnier, Aufschlagtraining, Athletik, Freies Spiel oder Sonstiges
+- Intensität (RPE) von 1 bis 10
+- Notizen zu Übungen, Aufschlägen und Verbesserungen
+- Erfasse heutige Einheiten oder trage frühere nach
+
+ERGEBNISSE UND GEGNER FESTHALTEN
+
+- Satzergebnis jedes Spiels im Einzel oder Doppel
+- Training, Liga oder Turnier, mit Markierung für gewertete Spiele
+- Gegnerliste mit Verein, Rating, Schlaghand und Spielstil: Angreifer, Verteidiger, Allround, Noppen oder Abwehrspieler
+- Spielnotizen, damit du weißt, was funktioniert hat
+
+TISCHTENNIS-STATISTIKEN, FÜR DEINE FRAGEN
+
+- Siegquote und Bilanz aus Siegen und Niederlagen
+- Diagramm der Spielergebnisse
+- Wöchentliche Trainingszeit mit Summen und Durchschnitten
+- Trainings-Heatmap über 12 Monate
+- Du wählst die Diagramme aus
+
+WIDGETS UND HEALTH CONNECT
+
+- Widgets auf dem Startbildschirm für Trainingsübersicht, Aktivitäts-Heatmap und letzte Einheit
+- Importiere ein Tischtennis-Training von deiner Uhr oder Fitness-App über Health Connect. Die App übernimmt Datum und Dauer
+
+DEIN TRAININGSRHYTHMUS IM KALENDER
+
+- Wochen- und Monatsansicht
+- Farbige Punkte zeigen den Einheitstyp
+- Wähle den ersten Wochentag selbst
+
+TT TRACKER PRO: EINMAL ZAHLEN, KEIN ABO
+
+- Trainingsserien und wöchentliche Trainingsbelastung
+- Direkter Vergleich mit jedem Gegner
+- Wochendiagramme über 6 Monate, ein Jahr oder den gesamten Zeitraum
+- Zwei weitere Widgets, Herzfrequenz bei verknüpften Trainings, CSV-Export und Akzentfarben
+
+BEWUSST EINFACH
+
+- Kein Konto, keine Anmeldung
+- Funktioniert offline
+- Keine Werbung
+- Helles und dunkles Design
+- 22 Sprachen
+
+Erfasse noch heute dein nächstes Training oder Ping-Pong-Spiel und sieh, wie sich dein Spiel entwickelt.

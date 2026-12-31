@@ -1,0 +1,1 @@
+Yeni: Canlı Skor. Masa tenisi veya pinpon maçında sayı sayı skor tut, servis sırasını gör, sayıyı geri al ve maçı günlüğüne kaydet.

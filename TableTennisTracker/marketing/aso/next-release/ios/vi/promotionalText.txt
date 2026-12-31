@@ -1,0 +1,1 @@
+Mới: Tỷ số trực tiếp. Ghi từng điểm khi đánh bóng bàn hay ping pong, xem lượt giao bóng, hoàn tác điểm rồi lưu trận vào nhật ký.

@@ -1,0 +1,1 @@
+New: Live Score. Keep the score of a table tennis or ping pong match point by point, with serve and undo, then save the match to your journal.

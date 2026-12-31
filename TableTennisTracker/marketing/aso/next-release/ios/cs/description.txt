@@ -1,0 +1,65 @@
+Zapisuj si každý trénink, zápas i soupeře do jednoho přehledného deníku stolního tenisu a ping pongu.
+
+Deník stolního tenisu ukáže, kolik trénuješ, koho porážíš a jak se mění tvoje úspěšnost. Je pro klubové a ligové hráče, trenéry i všechny, kdo hrají ping pong pro radost.
+
+POČÍTADLO SKÓRE: VÝSLEDKOVÁ TABULE V DENÍKU STOLNÍHO TENISU
+
+- Dvě velká pole se skóre: klepnutím na stranu přidáš bod
+- Sety do 11 nebo 21 bodů, nejvýš 1, 3, 5 nebo 7 setů
+- Aplikace ukáže, kdo podává, i při hře na rozdíl dvou bodů
+- Kterýkoli bod můžeš vrátit zpět
+- Displej zůstane zapnutý na výšku i na šířku
+- Ulož zápas se skóre každého setu do deníku
+
+ZAPIŠ TRÉNINK ZA PÁR SEKUND
+
+- Délka od 10 do 300 minut
+- Typ tréninku: technika, zápasová hra, turnaj, trénink podání, kondice, volná hra nebo jiné
+- Intenzita (RPE) od 1 do 10
+- Poznámky ke cvičením, podání i tomu, co zlepšit
+- Zapiš dnešní trénink nebo doplň trénink z dřívějška
+
+ZAPISUJ VÝSLEDKY ZÁPASŮ A SOUPEŘE
+
+- Výsledek každého zápasu po setech, ve dvouhře i čtyřhře
+- Trénink, liga nebo turnaj a označení zápasů do žebříčku
+- Seznam soupeřů s klubem, hodnocením, hrající rukou a herním stylem: útočník, obránce, univerzál, čepy nebo čopař
+- Poznámky ke každému zápasu, ať víš, co se osvědčilo
+
+STATISTIKY STOLNÍHO TENISU, KTERÉ ODPOVÍDAJÍ NA TVÉ OTÁZKY
+
+- Úspěšnost a bilance výher a proher
+- Graf výsledků zápasů
+- Týdenní čas tréninku se součty a průměry
+- Teplotní mapa tréninků za 12 měsíců
+- Vyber si, které grafy se zobrazí
+
+WIDGETY, ICLOUD A APPLE HEALTH
+
+- Widgety na ploše i zamčené obrazovce se souhrnem tréninků, teplotní mapou a posledním tréninkem
+- Začni nový trénink z Ovládacího centra, ze zamčené obrazovky nebo tlačítkem Akce
+- Bezplatná synchronizace tréninků, zápasů a soupeřů přes iCloud
+- Importuj cvičení stolního tenisu z Apple Watch přes Apple Health. Aplikace doplní datum a délku
+
+V KALENDÁŘI VIDÍŠ, JAK PRAVIDELNĚ TRÉNUJEŠ
+
+- Týdenní a měsíční zobrazení
+- Barevné tečky rozlišují typy tréninků
+- Zvol si první den týdne
+
+TT TRACKER PRO: JEDNA PLATBA, ŽÁDNÉ PŘEDPLATNÉ
+
+- Tréninkové série a týdenní tréninková zátěž
+- Vzájemná bilance s každým soupeřem
+- Týdenní grafy za 6 měsíců, rok nebo celou dobu
+- Dva další widgety, tepová frekvence u propojených cvičení, export do CSV a barvy zvýraznění
+
+V JEDNODUCHOSTI JE SÍLA
+
+- Bez účtu a bez registrace
+- Funguje offline
+- Bez reklam
+- Světlý a tmavý motiv
+- 22 jazyků
+
+Zapiš si další trénink nebo zápas v ping pongu ještě dnes a sleduj, jak se tvoje hra zlepšuje.
