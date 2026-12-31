@@ -1,57 +1,54 @@
-Följ din bordtennisträning som ett proffs
+Samla alla pass, matcher och motståndare i en enkel träningsdagbok för bordtennis och pingis.
 
-Table Tennis Training Tracker är träningskompisen för spelare på alla nivåer. Bygg upp regelbundna vanor, registrera varje match du spelar och se ditt spel bli bättre med tiden.
+Bordtennisdagboken visar hur mycket du tränar, vilka du slår och hur din vinstandel förändras. För klubbspelare, seriespelare, tränare och alla som spelar pingis för nöjes skull.
 
-Oavsett om du kallar det bordtennis, pingis eller pingpong samlas alla pass, matcher och motståndare i en enkel träningsdagbok.
+LOGGA TRÄNINGEN PÅ NÅGRA SEKUNDER
 
-LOGGA PASS PÅ NÅGRA SEKUNDER
+- Längd från 10 till 300 minuter
+- Typ av pass: Teknik, Matchspel, Tävling, Serveträning, Fysträning, Fritt spel eller Övrigt
+- Intensitet (RPE) från 1 till 10
+- Anteckningar om övningar, servar och det du vill förbättra
+- Logga dagens pass eller fyll i ett tidigare pass
 
-Registrera träningen med alla detaljer som spelar roll:
+SPARA MATCHRESULTAT OCH MOTSTÅNDARE
 
-- Längd – allt från 5 till 300 minuter
-- Typ av pass – Teknik, Matchspel, Tävling, Serveträning, Fysträning, Fritt spel eller Övrigt
-- RPE (Rate of Perceived Exertion) – skatta intensiteten från 1 till 10 för att följa träningsbelastningen
-- Anteckningar – övningar du körde, iakttagelser, saker att förbättra
-- Datum – logga dagens pass eller fyll i tidigare träningsdagar i efterhand
+- Resultat i set för varje match, singel eller dubbel
+- Träning, Serie eller Tävling, med markering för rankade matcher
+- Motståndarlista med klubb, ranking, spelhand och spelstil: Anfallare, Försvarare, Allround, Noppor eller Chopspelare
+- Anteckningar om varje match så att du minns vad som fungerade
 
-REGISTRERA MATCHER OCH MOTSTÅNDARE
+BORDTENNISSTATISTIK SOM SVARAR PÅ DINA FRÅGOR
 
-Varje pass kan innehålla matcherna du spelade:
-
-- Resultat set för set, singel eller dubbel
-- Tävlingsnivå – Träning, Serie eller Tävling
-- Markera vilka matcher som var rankade
-- För en lista över motståndare med klubb, ranking, spelhand och spelstil – Anfallare, Försvarare, Allround, Noppor eller Chopspelare
-- Anteckningar för varje match, så att du minns vad som faktiskt fungerade
-
-STATISTIK SOM SVARAR PÅ VERKLIGA FRÅGOR
-
-- Vinstandel och vinster/förluster för alla matcher du loggar
+- Vinstandel och facit för vinster och förluster
 - Diagram över matchresultat
-- Träningstid per vecka, med totaler och snitt
-- En värmekarta över 12 månaders träning som visar hur regelbundet du tränar i en överblick
-- Välj vilka widgetar som ska visas på statistikskärmen
+- Träningstid per vecka med totaler och snitt
+- Värmekarta över 12 månaders träning
+- Du väljer vilka diagram som visas
 
-SMART KALENDERVY
+WIDGETAR OCH HEALTH CONNECT
 
-- Växla mellan månads- och veckovy
-- Tydliga markeringar visar hur många pass du har haft i en överblick
-- Tryck på ett datum för att se den dagens pass
-- Välj själv vilken dag veckan ska börja på
+- Widgetar på hemskärmen för träningsöversikten, värmekartan över aktivitet och senaste passet
+- Importera ett bordtennispass från din klocka eller träningsapp med Health Connect. Appen fyller i datum och längd
 
-BYGGD FÖR SPELARE
+SE DIN TRÄNINGSRYTM I KALENDERN
 
-- Logga ett pass på under 30 sekunder
-- Fungerar helt offline – dina data stannar på din enhet
-- Inget konto behövs, ingen registrering
+- Vecko- och månadsvy
+- Färgade prickar visar typen av pass
+- Välj själv veckans första dag
+
+TT TRACKER PRO: ENGÅNGSKÖP UTAN ABONNEMANG
+
+- Träningssviter och träningsbelastning per vecka
+- Facit för inbördes möten mot varje motståndare
+- Veckodiagram för 6 månader, ett år eller hela historiken
+- Två extra widgetar, puls för kopplade pass, CSV-export och accentfärger
+
+ENKELT FRÅN BÖRJAN
+
+- Inget konto, ingen registrering
+- Fungerar offline
+- Ingen reklam
 - Ljust och mörkt tema
-- Finns på 22 språk
+- 22 språk
 
-PERFEKT FÖR
-
-- Tävlingsspelare som följer träningsvolym och matchresultat
-- Klubbspelare som vill bygga regelbundna vanor
-- Tränare som håller koll på spelarnas belastning
-- Motionsspelare som vill hålla motivationen uppe
-
-Börja följa din bordtennisresa redan i dag. Varje pass räknas.
+Logga nästa träningspass eller pingismatch redan i dag och se hur ditt spel utvecklas.

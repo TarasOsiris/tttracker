@@ -1,57 +1,54 @@
-Masa tenisi çalışmalarını profesyoneller gibi takip et
+Masa tenisi ve pinpon antrenmanlarını, maçlarını ve rakiplerini tek bir sade antrenman günlüğünde tut.
 
-Bu uygulama her seviyeden oyuncu için hazırlanmış bir antrenman defteri. Düzenli çalışma alışkanlığı kur, oynadığın her maçı gir ve oyununun zamanla nasıl geliştiğini gör.
+Masa Tenisi Takipçisi ne kadar çalıştığını, kimi yendiğini ve galibiyet oranının nasıl değiştiğini gösterir. Kulüp ve lig oyuncuları, antrenörler ve keyif için pinpon oynayan herkes için.
 
-İster masa tenisi de ister ping pong, antrenmanların, maçların ve rakiplerin tek bir defterde.
+SANİYELER İÇİNDE ANTRENMAN KAYDET
 
-SANİYELER İÇİNDE ANTRENMAN EKLE
+- 10 ile 300 dakika arası süre
+- Antrenman türleri: Teknik, Maç, Turnuva, Servis Antrenmanı, Kondisyon, Serbest Oyun veya Diğer
+- 1 ile 10 arası yoğunluk (RPE)
+- Alıştırmalar, servisler ve geliştireceğin noktalar için notlar
+- Bugünkü veya geçmişteki herhangi bir antrenman
 
-Çalışmanı önemli olan tüm ayrıntılarıyla sakla:
+MAÇ SKORLARINI VE RAKİPLERİ KAYDET
 
-- Süre: 5 ile 300 dakika arası
-- Antrenman türü: teknik, maç çalışması, turnuva, servis çalışması, kondisyon, serbest oyun veya diğer
-- RPE (algılanan zorluk derecesi): şiddeti 1 ile 10 arasında puanla ve yüklenmeni izle
-- Notlar: çalıştığın alıştırmalar, gözlemler, geliştirilecek yönler
-- Tarih: bugünün antrenmanını gir ya da geçmiş günleri sonradan tamamla
+- Tekler ve çiftlerde her maçın set cinsinden skoru
+- Antrenman, Lig veya Turnuva. Sıralamaya sayılan maçlara işaret koy
+- Rakip listesi: kulüp, puan, baskın el ve oyun tarzı. Hücumcu, defansçı, çok yönlü, tırtıklı lastik oyuncusu veya kesici
+- Her maç için not tut, neyin işe yaradığını hatırla
 
-MAÇLAR VE RAKİPLER
-
-Her antrenmana o gün oynadığın maçları ekleyebilirsin:
-
-- Set set skorlar, tekler ya da çiftler
-- Müsabaka düzeyi: antrenman, lig ya da turnuva
-- Puan getiren maçları işaretle
-- Rakip listeni kulüp, puan, el kullanımı ve oyun stiliyle tut: atak, defans, çok yönlü, tırtıklı ya da kesici
-- Maç başına notlar, neyin gerçekten işe yaradığını hatırlaman için
-
-GERÇEK SORULARA CEVAP VEREN İSTATİSTİKLER
+SORULARINA YANIT VEREN MASA TENİSİ İSTATİSTİKLERİ
 
 - Galibiyet oranı ve galibiyet/mağlubiyet dökümü
-- Maç sonuçlarını gösteren grafik
-- Haftalık antrenman süresi, toplam ve ortalamalarıyla
-- 12 aylık ısı haritasıyla istikrarını tek bakışta gör
-- İstatistik ekranında hangi kartların görüneceğini sen seç
+- Maç sonuçları grafiği
+- Toplam ve ortalamalarla haftalık antrenman süresi
+- 12 aylık antrenman ısı haritası
+- Göreceğin grafikleri sen seç
 
-AKILLI TAKVİM
+WİDGET’LAR VE HEALTH CONNECT
 
-- Ay ve hafta görünümü arasında geçiş yap
-- Görsel işaretler her gün ne kadar çalıştığını gösterir
-- Herhangi bir güne dokun, o günün antrenmanlarını gör
-- Haftanın ilk gününü kendin belirle
+- Ana Ekran widget’larında antrenman özeti, etkinlik ısı haritası ve son antrenman
+- Saatinden veya fitness uygulamandan masa tenisi egzersizini Health Connect ile aktar. Uygulama tarih ve süreyi doldurur
 
-OYUNCULAR İÇİN TASARLANDI
+ALIŞKANLIĞINI GÖSTEREN TAKVİM
 
-- Bir antrenmanı 30 saniyeden kısa sürede kaydet
-- Tamamen çevrimdışı çalışır, verilerin cihazında kalır
-- Hesap açmaya ve üye olmaya gerek yok
-- Açık ve koyu tema
-- 22 dilde kullanılabilir
+- Hafta ve ay görünümleri
+- Renkli noktalar her antrenmanın türünü gösterir
+- Haftanın ilk gününü sen belirle
 
-ŞUNLAR İÇİN İDEAL
+TT Tracker Pro: TEK ÖDEME, ABONELİK YOK
 
-- Antrenman hacmini ve maç sonuçlarını izleyen müsabık sporcular
-- Düzenli çalışmak isteyen kulüp oyuncuları
-- Sporcularının yükünü takip eden antrenörler
-- Motivasyonunu korumak isteyen amatör oyuncular
+- Antrenman serileri ve haftalık antrenman yükü
+- Her rakibe karşı maç bilançosu
+- 6 ay, 1 yıl veya tüm zamanlar için haftalık grafikler
+- İki ek widget, bağlı egzersizlerde kalp atış hızı, CSV dışa aktarma ve vurgu renkleri
 
-Masa tenisi yolculuğunu bugün kaydetmeye başla. Her antrenman değerli.
+SADE TASARIM
+
+- Hesap veya kayıt gerekmez
+- Çevrimdışı çalışır
+- Reklam yok
+- Açık ve koyu temalar
+- 22 dil
+
+Bir sonraki antrenmanını veya pinpon maçını bugün kaydet. Oyununun nasıl geliştiğini gör.

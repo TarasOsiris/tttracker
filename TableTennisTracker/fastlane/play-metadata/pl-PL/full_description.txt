@@ -1,57 +1,54 @@
-Śledź swoje treningi tenisa stołowego jak zawodowiec
+Zapisuj każdy trening, mecz i przeciwnika w jednym prostym dzienniku tenisa stołowego i ping ponga.
 
-Table Tennis Training Tracker to treningowy towarzysz dla graczy na każdym poziomie. Buduj regularne nawyki, zapisuj każdy rozegrany mecz i obserwuj, jak z czasem rośnie twoja forma.
-
-Niezależnie od tego, czy mówisz „tenis stołowy”, czy „ping pong” – wszystkie treningi, mecze i przeciwnicy są w jednym prostym dzienniku treningowym.
+Dziennik tenisa stołowego pokazuje, ile trenujesz, z kim wygrywasz i jak zmienia się procent wygranych. Dla graczy klubowych i ligowych, trenerów i wszystkich, którzy grają w ping ponga dla przyjemności.
 
 ZAPISUJ TRENINGI W KILKA SEKUND
 
-Zapisuj trening ze wszystkimi ważnymi szczegółami:
+- Czas trwania od 10 do 300 minut
+- Rodzaj treningu: technika, gra meczowa, turniej, trening serwisu, trening fizyczny, gra swobodna lub inne
+- Intensywność (RPE) od 1 do 10
+- Notatki o ćwiczeniach, serwisach i elementach do poprawy
+- Zapis dzisiejszego treningu lub treningu z wcześniejszego dnia
 
-- Czas trwania – od 5 do 300 minut
-- Rodzaj treningu – technika, gra meczowa, turniej, trening serwisu, trening fizyczny, gra swobodna lub inne
-- RPE (Rate of Perceived Exertion) – oceń intensywność od 1 do 10, aby kontrolować obciążenie treningowe
-- Notatki – ćwiczenia, obserwacje, elementy do poprawy
-- Data – zapisz dzisiejszy trening lub uzupełnij wcześniejsze dni
+ZAPISUJ WYNIKI MECZÓW I PRZECIWNIKÓW
 
-ZAPISUJ MECZE I PRZECIWNIKÓW
+- Wynik każdego meczu w setach, w singlu lub deblu
+- Sparing, liga lub turniej oraz oznaczenie meczów rankingowych
+- Lista przeciwników z klubem, rankingiem, ręką grającą i stylem gry: atakujący, obrońca, wszechstronny, czopy lub defensor z podcięciem
+- Notatki do każdego meczu, żeby pamiętać, co się sprawdziło
 
-Do każdego treningu możesz dodać rozegrane mecze:
+STATYSTYKI TENISA STOŁOWEGO, W PRAKTYCE
 
-- Wyniki set po secie, w singlu lub deblu
-- Poziom rozgrywek – sparing, liga lub turniej
-- Oznaczaj mecze rankingowe
-- Lista przeciwników z klubem, rankingiem, ręką i stylem gry – atakujący, obrońca, wszechstronny, czopy lub defensor z podcięciem
-- Notatki do każdego meczu, żeby pamiętać, co naprawdę działało
-
-STATYSTYKI, KTÓRE ODPOWIADAJĄ NA PRAWDZIWE PYTANIA
-
-- Procent wygranych oraz bilans wygranych i porażek ze wszystkich zapisanych meczów
+- Procent wygranych oraz bilans wygranych i porażek
 - Wykres wyników meczów
 - Tygodniowy czas treningu z sumami i średnimi
-- Mapa aktywności z 12 miesięcy, która od razu pokazuje twoją regularność
-- Wybierz, które widżety pojawią się na ekranie statystyk
+- Mapa aktywności treningowej z 12 miesięcy
+- Ty wybierasz, które wykresy zobaczysz
 
-INTELIGENTNY KALENDARZ
+WIDŻETY I HEALTH CONNECT
 
-- Przełączaj widok miesiąca i tygodnia
-- Wskaźniki od razu pokazują, jak często trenujesz
-- Stuknij dowolną datę, aby zobaczyć treningi z tego dnia
+- Widżety na ekranie głównym: podsumowanie treningów, mapa aktywności i ostatni trening
+- Importuj trening tenisa stołowego z zegarka lub aplikacji fitness przez Health Connect. Aplikacja uzupełni datę i czas trwania
+
+ZOBACZ W KALENDARZU, JAK REGULARNIE TRENUJESZ
+
+- Widok tygodnia i miesiąca
+- Kolorowe kropki oznaczają rodzaje treningów
 - Ustaw własny pierwszy dzień tygodnia
 
-STWORZONE DLA GRACZY
+TT TRACKER PRO: JEDNA OPŁATA, BEZ ABONAMENTU
 
-- Zapisz trening w mniej niż 30 sekund
-- Działa w pełni offline – twoje dane zostają na twoim urządzeniu
-- Bez konta i bez rejestracji
+- Serie treningów i tygodniowe obciążenie treningowe
+- Bilans bezpośredni z każdym przeciwnikiem
+- Wykresy tygodniowe z 6 miesięcy, roku lub całego okresu
+- Dwa dodatkowe widżety, tętno z połączonych treningów, eksport do CSV i kolory akcentów
+
+PROSTA W OBSŁUDZE
+
+- Bez konta i rejestracji
+- Działa offline
+- Bez reklam
 - Jasny i ciemny motyw
-- Dostępne w 22 językach
+- 22 języki
 
-IDEALNE DLA
-
-- Zawodników śledzących objętość treningu i wyniki meczów
-- Graczy klubowych budujących regularne nawyki
-- Trenerów kontrolujących obciążenie zawodników
-- Amatorów, którzy chcą utrzymać motywację
-
-Zacznij śledzić swoją przygodę z tenisem stołowym już dziś. Każdy trening się liczy.
+Zapisz kolejny trening lub mecz ping ponga już dziś i zobacz, jak rozwija się twoja gra.

@@ -1,57 +1,54 @@
-Catat Latihan Tenis Mejamu Seperti Pemain Profesional
+Catat setiap sesi latihan, pertandingan, dan lawan di tenis meja atau pingpong dalam satu jurnal latihan yang praktis.
 
-Pendamping latihan untuk pemain di semua level. Bangun kebiasaan yang konsisten, catat setiap pertandingan yang kamu mainkan, dan lihat permainanmu terus berkembang.
+Pencatat Tenis Meja menunjukkan seberapa banyak kamu berlatih, siapa yang kamu kalahkan, dan perubahan persentase menangmu. Untuk pemain klub, pemain liga, pelatih, dan siapa pun yang main pingpong untuk hiburan.
 
-Mau disebut tenis meja atau pingpong, latihan, pertandingan, dan lawanmu tersimpan di satu jurnal.
+CATAT LATIHAN DALAM HITUNGAN DETIK
 
-CATAT SESI DALAM HITUNGAN DETIK
+- Durasi 10 hingga 300 menit
+- Jenis sesi: Teknik, Pertandingan, Turnamen, Latihan Servis, Fisik, Bermain Bebas, atau Lainnya
+- Intensitas (RPE) 1 hingga 10
+- Catatan tentang drill, servis, dan hal yang perlu diperbaiki
+- Catat latihan hari ini atau dari tanggal sebelumnya
 
-Simpan semua detail latihan yang penting:
+CATAT SKOR PERTANDINGAN DAN LAWAN
 
-- Durasi — mulai dari 5 sampai 300 menit
-- Jenis sesi — Teknik, Main Pertandingan, Turnamen, Latihan Servis, Fisik, Main Bebas, atau Lainnya
-- RPE (tingkat kelelahan yang dirasakan) — nilai intensitas dari 1 sampai 10 untuk memantau beban latihan
-- Catatan — drill yang dikerjakan, hasil pengamatan, hal yang perlu diperbaiki
-- Tanggal — catat sesi hari ini atau isi hari latihan yang terlewat
+- Skor setiap laga dalam jumlah gim yang dimenangi, tunggal atau ganda
+- Latihan, Liga, atau Turnamen, dengan penanda laga yang dihitung untuk peringkat
+- Daftar lawan dengan klub, rating, tangan dominan, dan gaya main: Penyerang, Bertahan, Serba Bisa, Pips, atau Chopper
+- Catatan tiap laga agar kamu ingat apa yang berhasil
 
-PERTANDINGAN DAN LAWAN
+STATISTIK TENIS MEJA YANG MENJAWAB PERTANYAANMU
 
-Setiap sesi bisa memuat pertandingan yang kamu mainkan:
-
-- Skor per game, tunggal atau ganda
-- Level kompetisi — Latihan, Liga, atau Turnamen
-- Tandai pertandingan yang dihitung peringkat
-- Simpan daftar lawan lengkap dengan klub, rating, tangan yang dipakai, dan gaya main — Penyerang, Bertahan, All-round, Bintik, atau Chopper
-- Catatan untuk tiap pertandingan, supaya kamu ingat apa yang benar-benar berhasil
-
-ANALITIK YANG MENJAWAB PERTANYAAN NYATA
-
-- Persentase menang serta rekor menang-kalah dari seluruh pertandingan
+- Persentase menang dan rekor menang-kalah
 - Grafik hasil pertandingan
-- Waktu latihan mingguan, lengkap dengan total dan rata-rata
-- Heatmap latihan 12 bulan yang memperlihatkan konsistensimu sekali lihat
-- Pilih sendiri widget mana yang muncul di layar analitik
+- Waktu latihan mingguan, dengan total dan rata-rata
+- Heatmap latihan 12 bulan
+- Pilih grafik yang ingin kamu lihat
 
-KALENDER YANG PRAKTIS
+WIDGET DAN HEALTH CONNECT
 
-- Berpindah antara tampilan bulan dan minggu
-- Penanda visual menunjukkan kepadatan sesi
-- Ketuk tanggal mana pun untuk melihat sesi hari itu
-- Tentukan sendiri hari pertama dalam seminggu
+- Widget Layar Utama untuk ringkasan latihan, heatmap aktivitas, dan sesi terakhirmu
+- Impor aktivitas tenis meja dari jam tangan atau aplikasi kebugaran lewat Health Connect. Aplikasi mengisi tanggal dan durasi
 
-DIBUAT UNTUK PEMAIN
+KALENDER UNTUK MELIHAT RUTINITASMU
 
-- Catat satu sesi dalam kurang dari 30 detik
-- Bekerja sepenuhnya offline — datamu tetap ada di perangkatmu
-- Tanpa akun, tanpa pendaftaran
+- Tampilan minggu dan bulan
+- Titik berwarna menunjukkan jenis tiap sesi
+- Pilih hari pertama dalam seminggu
+
+TT Tracker Pro: SEKALI BAYAR, TANPA LANGGANAN
+
+- Rekor latihan beruntun dan beban latihan mingguan
+- Rekor head-to-head untuk tiap lawan
+- Grafik mingguan untuk 6 bulan, setahun, atau semua waktu
+- Dua widget tambahan, detak jantung untuk aktivitas tertaut, ekspor CSV, dan warna aksen
+
+SENGAJA DIBUAT SEDERHANA
+
+- Tanpa akun atau pendaftaran
+- Berfungsi offline
+- Tanpa iklan
 - Tema terang dan gelap
-- Tersedia dalam 22 bahasa
+- 22 bahasa
 
-COCOK UNTUK
-
-- Pemain kompetitif yang memantau volume latihan dan hasil pertandingan
-- Pemain klub yang ingin membangun kebiasaan konsisten
-- Pelatih yang memantau beban latihan atletnya
-- Pemain rekreasional yang ingin tetap termotivasi
-
-Mulai catat perjalanan tenis mejamu hari ini. Setiap sesi berarti.
+Catat latihan atau laga pingpong berikutnya hari ini dan lihat permainanmu berkembang.

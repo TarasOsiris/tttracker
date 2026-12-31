@@ -1,57 +1,54 @@
-Houd je tafeltennistraining bij als een prof
+Houd elke training, wedstrijd en tegenstander bij in één overzichtelijk logboek voor tafeltennis en pingpong.
 
-Table Tennis Training Tracker is het trainingsmaatje voor spelers van elk niveau. Bouw een vaste routine op, leg elke wedstrijd vast en zie je spel met de tijd beter worden.
+Het tafeltennislogboek laat zien hoeveel je traint, van wie je wint en hoe je winstpercentage verandert. Voor clubspelers, competitiespelers, trainers en iedereen die voor de lol pingpongt.
 
-Of je het nu tafeltennis of pingpong noemt: elke training, wedstrijd en tegenstander staat in één eenvoudig trainingsdagboek.
+LEG TRAININGEN IN SECONDEN VAST
 
-TRAININGEN IN SECONDEN VASTLEGGEN
+- Duur van 10 tot 300 minuten
+- Soort training: Techniek, Wedstrijdspel, Toernooi, Opslagtraining, Conditie, Vrij spel of Overig
+- Intensiteit (RPE) van 1 tot 10
+- Notities over oefeningen, opslag en verbeterpunten
+- Leg de training van vandaag vast of vul een eerdere dag aan
 
-Leg je training vast met alle details die ertoe doen:
+HOUD UITSLAGEN EN TEGENSTANDERS BIJ
 
-- Duur - van 5 tot 300 minuten
-- Soort training - Techniek, Wedstrijdspel, Toernooi, Opslagtraining, Conditie, Vrij spel of Overig
-- RPE (Rate of Perceived Exertion) - beoordeel de intensiteit van 1 tot 10 om je trainingsbelasting te volgen
-- Notities - geoefende drills, observaties, verbeterpunten
-- Datum - leg de training van vandaag vast of vul eerdere trainingsdagen aan
+- De uitslag van elke wedstrijd in games, enkel of dubbel
+- Oefenwedstrijd, Competitie of Toernooi, met een markering voor rankingwedstrijden
+- Tegenstanderslijst met club, rating, speelhand en speelstijl: Aanvaller, Verdediger, Allround, Noppen of Chopper
+- Notities per wedstrijd, zodat je weet wat werkte
 
-WEDSTRIJDEN EN TEGENSTANDERS VASTLEGGEN
+TAFELTENNISSTATISTIEKEN DIE JE VRAGEN BEANTWOORDEN
 
-Bij elke training kun je de gespeelde wedstrijden opslaan:
-
-- Scores per game, enkel of dubbel
-- Niveau - Oefenwedstrijd, Competitie of Toernooi
-- Markeer wedstrijden die voor de ranking telden
-- Houd een lijst met tegenstanders bij, met club, rating, speelhand en speelstijl - Aanvaller, Verdediger, Allround, Noppen of Chopper
-- Notities per wedstrijd, zodat je weet wat echt werkte
-
-STATISTIEKEN DIE ECHTE VRAGEN BEANTWOORDEN
-
-- Winstpercentage en winst/verlies-balans over al je wedstrijden
+- Winstpercentage en winst-verliesbalans
 - Grafiek met wedstrijduitslagen
-- Trainingstijd per week, met totalen en gemiddelden
-- Een heatmap van 12 maanden die je regelmaat in één oogopslag laat zien
-- Kies zelf welke widgets op je statistiekenscherm staan
+- Trainingstijd per week met totalen en gemiddelden
+- Trainingsheatmap van 12 maanden
+- Jij kiest welke grafieken je ziet
 
-SLIMME KALENDERWEERGAVE
+WIDGETS EN HEALTH CONNECT
 
-- Wissel tussen maand- en weekweergave
-- Visuele markeringen tonen in één oogopslag hoe vaak je traint
-- Tik op een datum om de trainingen van die dag te zien
+- Widgets op je beginscherm voor je trainingsoverzicht, activiteitsheatmap en laatste training
+- Importeer een tafeltennisworkout van je horloge of fitnessapp via Health Connect. De app vult de datum en duur in
+
+JE TRAININGSRITME IN DE KALENDER
+
+- Week- en maandweergave
+- Gekleurde stippen tonen het soort training
 - Kies zelf de eerste dag van de week
 
-GEMAAKT VOOR SPELERS
+TT TRACKER PRO: ÉÉN KEER BETALEN, GEEN ABONNEMENT
 
-- Leg een training vast in minder dan 30 seconden
-- Werkt volledig offline - je gegevens blijven op je apparaat
-- Geen account nodig, geen registratie
+- Trainingsreeksen en trainingsbelasting per week
+- Onderlinge resultaten tegen elke tegenstander
+- Weekgrafieken over 6 maanden, een jaar of de hele periode
+- Twee extra widgets, hartslag bij gekoppelde workouts, CSV-export en accentkleuren
+
+BEWUST EENVOUDIG
+
+- Geen account of registratie
+- Werkt offline
+- Geen advertenties
 - Licht en donker thema
-- Beschikbaar in 22 talen
+- 22 talen
 
-PERFECT VOOR
-
-- Competitiespelers die trainingsvolume en wedstrijduitslagen bijhouden
-- Clubspelers die een vaste routine opbouwen
-- Trainers die de belasting van hun spelers volgen
-- Recreatieve spelers die gemotiveerd willen blijven
-
-Begin vandaag met het bijhouden van je tafeltennisreis. Elke training telt.
+Leg vandaag je volgende training of pingpongwedstrijd vast en zie hoe je spel zich ontwikkelt.

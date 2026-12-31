@@ -1,57 +1,54 @@
-Theo dõi việc tập bóng bàn như dân chuyên nghiệp
+Ghi lại mọi buổi tập, trận đấu và đối thủ bóng bàn hay ping pong trong một cuốn nhật ký tập luyện dễ dùng.
 
-Table Tennis Training Tracker là người bạn đồng hành tập luyện cho người chơi ở mọi trình độ. Xây dựng thói quen tập đều đặn, ghi lại mọi trận đấu và theo dõi trình độ của bạn tiến bộ theo thời gian.
-
-Dù bạn gọi là bóng bàn hay ping pong, mọi buổi tập, trận đấu và đối thủ đều nằm gọn trong một cuốn nhật ký tập luyện đơn giản.
+Nhật ký Bóng bàn cho bạn biết mình tập bao nhiêu, từng thắng ai và tỷ lệ thắng thay đổi ra sao. Dành cho người chơi ở CLB, người chơi ở các giải theo mùa, huấn luyện viên và mọi người chơi ping pong giải trí.
 
 GHI BUỔI TẬP TRONG VÀI GIÂY
 
-Ghi lại buổi tập với đầy đủ chi tiết quan trọng:
+- Thời lượng từ 10 đến 300 phút
+- Loại buổi tập: Kỹ thuật, Đánh trận, Giải đấu, Tập giao bóng, Thể lực, Đánh tự do hoặc Khác
+- Cường độ (RPE) từ 1 đến 10
+- Ghi chú về bài tập, cú giao bóng và điểm cần cải thiện
+- Ghi buổi tập hôm nay hoặc bất kỳ ngày nào trước đó
 
-- Thời lượng - từ 5 đến 300 phút
-- Loại buổi tập - Kỹ thuật, Đánh trận, Giải đấu, Tập giao bóng, Thể lực, Đánh tự do hoặc Khác
-- RPE (mức gắng sức cảm nhận) - chấm cường độ từ 1 đến 10 để theo dõi tải tập luyện
-- Ghi chú - bài tập đã luyện, nhận xét, điểm cần cải thiện
-- Ngày - ghi buổi tập hôm nay hoặc bổ sung những ngày tập trước đó
+GHI TỶ SỐ TRẬN ĐẤU VÀ ĐỐI THỦ
 
-GHI LẠI TRẬN ĐẤU VÀ ĐỐI THỦ
+- Tỷ số theo số ván thắng của mỗi trận đơn hoặc đôi
+- Tập luyện, giải vô địch hoặc giải đấu, kèm dấu cho trận tính điểm xếp hạng
+- Danh sách đối thủ kèm CLB, điểm xếp hạng, tay thuận và lối chơi: Tấn công, Phòng thủ, Toàn diện, Mặt gai hoặc Cắt bóng
+- Ghi chú từng trận để nhớ cách đánh nào có hiệu quả
 
-Mỗi buổi tập có thể lưu các trận đấu bạn đã chơi:
+THỐNG KÊ BÓNG BÀN GIẢI ĐÁP THẮC MẮC CỦA BẠN
 
-- Tỷ số từng ván, đánh đơn hoặc đánh đôi
-- Cấp độ thi đấu - Tập luyện, Giải vô địch hoặc Giải đấu
-- Đánh dấu các trận tính điểm xếp hạng
-- Danh sách đối thủ với CLB, điểm xếp hạng, tay thuận và lối chơi - Tấn công, Phòng thủ, Toàn diện, Mặt gai hoặc Cắt bóng
-- Ghi chú cho từng trận để bạn nhớ điều gì thực sự hiệu quả
-
-PHÂN TÍCH TRẢ LỜI NHỮNG CÂU HỎI THỰC TẾ
-
-- Tỷ lệ thắng và thành tích thắng/thua trên mọi trận đấu bạn ghi
+- Tỷ lệ thắng và thành tích thắng/thua
 - Biểu đồ kết quả trận đấu
 - Thời gian tập hằng tuần, kèm tổng và trung bình
-- Bản đồ nhiệt tập luyện 12 tháng cho thấy mức độ đều đặn chỉ trong nháy mắt
-- Tự chọn tiện ích hiển thị trên màn hình phân tích
+- Bản đồ nhiệt tập luyện 12 tháng
+- Tự chọn biểu đồ muốn xem
 
-LỊCH THÔNG MINH
+TIỆN ÍCH VÀ HEALTH CONNECT
 
-- Chuyển đổi giữa chế độ xem tháng và tuần
-- Chỉ báo trực quan cho thấy mật độ buổi tập trong nháy mắt
-- Chạm vào bất kỳ ngày nào để xem các buổi tập của ngày đó
+- Tiện ích Màn hình chính cho tổng quan tập luyện, bản đồ nhiệt hoạt động và buổi tập gần nhất
+- Nhập bài tập bóng bàn từ đồng hồ hoặc ứng dụng thể dục qua Health Connect. Ứng dụng tự điền ngày và thời lượng
+
+LỊCH THEO DÕI THÓI QUEN TẬP
+
+- Xem theo tuần hoặc theo tháng
+- Chấm màu cho biết loại của từng buổi tập
 - Tự chọn ngày đầu tuần
 
-DÀNH CHO NGƯỜI CHƠI
+TT Tracker Pro: TRẢ MỘT LẦN, KHÔNG CẦN ĐĂNG KÝ GÓI
 
-- Ghi một buổi tập chưa tới 30 giây
-- Hoạt động hoàn toàn ngoại tuyến - dữ liệu luôn nằm trên thiết bị của bạn
-- Không cần tài khoản, không cần đăng ký
+- Chuỗi tập luyện và tải tập luyện hằng tuần
+- Thành tích đối đầu với từng đối thủ
+- Biểu đồ theo tuần trong 6 tháng, 1 năm hoặc toàn bộ lịch sử
+- Hai tiện ích bổ sung, nhịp tim từ bài tập đã liên kết, xuất CSV và màu nhấn
+
+THIẾT KẾ ĐƠN GIẢN
+
+- Không cần tài khoản hay đăng ký
+- Dùng được khi ngoại tuyến
+- Không quảng cáo
 - Chủ đề sáng và tối
-- Hỗ trợ 22 ngôn ngữ
+- 22 ngôn ngữ
 
-PHÙ HỢP VỚI
-
-- Vận động viên thi đấu theo dõi khối lượng tập và kết quả trận đấu
-- Người chơi ở CLB muốn xây dựng thói quen tập đều đặn
-- Huấn luyện viên theo dõi khối lượng tập của học trò
-- Người chơi phong trào muốn giữ động lực
-
-Hãy bắt đầu ghi lại hành trình bóng bàn của bạn ngay hôm nay. Mỗi buổi tập đều có giá trị.
+Ghi lại buổi tập hoặc trận ping pong tiếp theo ngay hôm nay và xem lối chơi của bạn tiến bộ ra sao.

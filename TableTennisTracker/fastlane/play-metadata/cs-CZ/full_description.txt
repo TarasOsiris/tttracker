@@ -1,57 +1,54 @@
-Sleduj svůj trénink stolního tenisu jako profík
+Zapisuj si každý trénink, zápas i soupeře do jednoho přehledného deníku stolního tenisu a ping pongu.
 
-TT Tracker je tréninkový deník pro hráče stolního tenisu všech úrovní. Vybuduj si pravidelné návyky, zapisuj každý odehraný zápas a sleduj, jak se tvoje hra časem zlepšuje.
+Deník stolního tenisu ukáže, kolik trénuješ, koho porážíš a jak se mění tvoje úspěšnost. Je pro klubové a ligové hráče, trenéry i všechny, kdo hrají ping pong pro radost.
 
-Ať tomu říkáš stolní tenis, nebo ping pong, všechny tréninky, zápasy a soupeři jsou v jednom přehledném deníku.
+ZAPIŠ TRÉNINK ZA PÁR SEKUND
 
-ZÁPIS TRÉNINKU ZA PÁR SEKUND
+- Délka od 10 do 300 minut
+- Typ tréninku: technika, zápasová hra, turnaj, trénink podání, kondice, volná hra nebo jiné
+- Intenzita (RPE) od 1 do 10
+- Poznámky ke cvičením, podání i tomu, co zlepšit
+- Zapiš dnešní trénink nebo doplň trénink z dřívějška
 
-Zaznamenej trénink se všemi důležitými detaily:
+ZAPISUJ VÝSLEDKY ZÁPASŮ A SOUPEŘE
 
-- Délka – od 5 do 300 minut
-- Typ tréninku – technika, zápasová hra, turnaj, trénink podání, kondice, volná hra nebo jiné
-- RPE (Rate of Perceived Exertion, vnímaná námaha) – ohodnoť intenzitu od 1 do 10 a hlídej tréninkovou zátěž
-- Poznámky – cvičení, postřehy, co zlepšit
-- Datum – zapiš dnešní trénink nebo doplň starší tréninkové dny
+- Výsledek každého zápasu po setech, ve dvouhře i čtyřhře
+- Trénink, liga nebo turnaj a označení zápasů do žebříčku
+- Seznam soupeřů s klubem, hodnocením, hrající rukou a herním stylem: útočník, obránce, univerzál, čepy nebo čopař
+- Poznámky ke každému zápasu, ať víš, co se osvědčilo
 
-ZÁPASY A SOUPEŘI
+STATISTIKY STOLNÍHO TENISU, KTERÉ ODPOVÍDAJÍ NA TVÉ OTÁZKY
 
-Ke každému tréninku můžeš přidat odehrané zápasy:
-
-- Skóre po jednotlivých setech, dvouhra i čtyřhra
-- Úroveň soutěže – trénink, liga nebo turnaj
-- Označ zápasy, které se počítají do žebříčku
-- Seznam soupeřů s klubem, hodnocením, hrající rukou a herním stylem – útočník, obránce, univerzál, čepy nebo čopař
-- Poznámky ke každému zápasu, ať víš, co opravdu fungovalo
-
-STATISTIKY, KTERÉ ODPOVÍDAJÍ NA SKUTEČNÉ OTÁZKY
-
-- Úspěšnost a bilance výher a proher ze všech zapsaných zápasů
+- Úspěšnost a bilance výher a proher
 - Graf výsledků zápasů
 - Týdenní čas tréninku se součty a průměry
-- Teplotní mapa tréninků za 12 měsíců, která na první pohled ukáže tvoji pravidelnost
-- Vyber si, které widgety se zobrazí na obrazovce statistik
+- Teplotní mapa tréninků za 12 měsíců
+- Vyber si, které grafy se zobrazí
 
-CHYTRÝ KALENDÁŘ
+WIDGETY A HEALTH CONNECT
 
-- Přepínej mezi měsíčním a týdenním zobrazením
-- Barevné značky na první pohled ukážou, jak často trénuješ
-- Klepnutím na datum zobrazíš tréninky z daného dne
-- Nastav si vlastní první den týdne
+- Widgety na ploše se souhrnem tréninků, teplotní mapou aktivity a posledním tréninkem
+- Importuj cvičení stolního tenisu z hodinek či fitness aplikace přes Health Connect. Aplikace doplní datum a délku
 
-STVOŘENO PRO HRÁČE
+V KALENDÁŘI VIDÍŠ, JAK PRAVIDELNĚ TRÉNUJEŠ
 
-- Zápis tréninku za méně než 30 sekund
-- Funguje plně offline – data zůstávají ve tvém zařízení
-- Žádný účet, žádná registrace
+- Týdenní a měsíční zobrazení
+- Barevné tečky rozlišují typy tréninků
+- Zvol si první den týdne
+
+TT TRACKER PRO: JEDNA PLATBA, ŽÁDNÉ PŘEDPLATNÉ
+
+- Tréninkové série a týdenní tréninková zátěž
+- Vzájemná bilance s každým soupeřem
+- Týdenní grafy za 6 měsíců, rok nebo celou dobu
+- Dva další widgety, tepová frekvence u propojených cvičení, export do CSV a barvy zvýraznění
+
+V JEDNODUCHOSTI JE SÍLA
+
+- Bez účtu a bez registrace
+- Funguje offline
+- Bez reklam
 - Světlý a tmavý motiv
-- K dispozici ve 22 jazycích
+- 22 jazyků
 
-IDEÁLNÍ PRO
-
-- Závodní hráče, kteří sledují objem tréninku a výsledky zápasů
-- Klubové hráče, kteří si budují pravidelné návyky
-- Trenéry, kteří hlídají zátěž svých svěřenců
-- Rekreační hráče, kteří si chtějí udržet motivaci
-
-Začni sledovat svou cestu stolním tenisem ještě dnes. Každý trénink se počítá.
+Zapiš si další trénink nebo zápas v ping pongu ještě dnes a sleduj, jak se tvoje hra zlepšuje.

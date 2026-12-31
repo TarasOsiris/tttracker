@@ -1,57 +1,54 @@
-Jejak Latihan Tenis Meja Anda Seperti Pro
+Rekod setiap sesi, perlawanan dan lawan tenis meja dan ping pong dalam satu jurnal latihan yang mudah.
 
-Table Tennis Training Tracker ialah teman latihan untuk pemain semua peringkat. Bina tabiat yang konsisten, rekod setiap perlawanan yang anda main, dan lihat permainan anda bertambah baik dari semasa ke semasa.
+Penjejak Tenis Meja menunjukkan jumlah latihan anda, siapa yang anda kalahkan dan perubahan kadar menang anda. Untuk pemain kelab, pemain liga, jurulatih dan sesiapa yang bermain ping pong untuk suka-suka.
 
-Sama ada anda memanggilnya tenis meja atau ping pong, setiap sesi, perlawanan dan lawan disimpan dalam satu jurnal latihan yang mudah.
+REKOD LATIHAN DALAM BEBERAPA SAAT
 
-REKOD SESI DALAM BEBERAPA SAAT
+- Tempoh 10 hingga 300 minit
+- Jenis sesi: Teknik, Perlawanan, Kejohanan, Latihan Servis, Fizikal, Main Bebas atau Lain-lain
+- Intensiti (RPE) 1 hingga 10
+- Nota tentang latih tubi, servis dan perkara yang perlu diperbaik
+- Sesi hari ini atau mana-mana hari yang lalu
 
-Rekod latihan anda dengan semua butiran yang penting:
+REKOD SKOR PERLAWANAN DAN LAWAN
 
-- Tempoh - dari 5 hingga 300 minit
-- Jenis sesi - Teknik, Perlawanan, Kejohanan, Latihan Servis, Fizikal, Main Bebas atau Lain-lain
-- RPE (Rate of Perceived Exertion) - nilaikan intensiti dari 1 hingga 10 untuk memantau beban latihan
-- Nota - latih tubi yang dibuat, pemerhatian, perkara yang perlu diperbaiki
-- Tarikh - rekod sesi hari ini atau tambah hari latihan yang lalu
+- Skor setiap perlawanan mengikut set yang dimenangi, perseorangan atau beregu
+- Latihan, Liga atau Kejohanan, dengan tanda untuk perlawanan berperingkat
+- Senarai lawan dengan kelab, penarafan, tangan dominan dan gaya bermain: Penyerang, Pertahanan, Serba Boleh, Pips atau Chopper
+- Nota setiap perlawanan untuk mengingati apa yang berkesan
 
-REKOD PERLAWANAN DAN LAWAN
+STATISTIK TENIS MEJA YANG MENJAWAB SOALAN ANDA
 
-Setiap sesi boleh menyimpan perlawanan yang anda main:
-
-- Skor setiap set, perseorangan atau beregu
-- Tahap pertandingan - Latihan, Liga atau Kejohanan
-- Tandakan perlawanan yang berperingkat
-- Simpan senarai lawan dengan kelab, penarafan, tangan dominan dan gaya permainan - Penyerang, Pertahanan, Serba boleh, Pips atau Chopper
-- Nota bagi setiap perlawanan, supaya anda ingat apa yang benar-benar berkesan
-
-ANALITIK YANG MENJAWAB SOALAN SEBENAR
-
-- Kadar menang dan rekod menang/kalah bagi setiap perlawanan yang anda rekod
+- Kadar menang dan rekod menang kalah
 - Carta keputusan perlawanan
 - Masa latihan mingguan, dengan jumlah dan purata
-- Peta haba latihan 12 bulan yang menunjukkan konsistensi anda sepintas lalu
-- Pilih widget yang muncul pada skrin analitik anda
+- Peta haba latihan 12 bulan
+- Pilih carta yang anda mahu lihat
 
-PAPARAN KALENDAR PINTAR
+WIDGET DAN HEALTH CONNECT
 
-- Tukar antara paparan bulan dan minggu
-- Penunjuk visual memaparkan kepadatan sesi sepintas lalu
-- Ketik mana-mana tarikh untuk melihat sesi pada hari itu
-- Tetapkan sendiri hari pertama minggu
+- Widget Skrin Utama untuk ringkasan latihan, peta haba aktiviti dan sesi terakhir anda
+- Import senaman tenis meja daripada jam tangan atau apl kecergasan melalui Health Connect. Apl mengisi tarikh dan tempoh
 
-DIBINA UNTUK PEMAIN
+KALENDAR YANG MENUNJUKKAN RUTIN ANDA
 
-- Rekod sesi dalam masa kurang daripada 30 saat
-- Berfungsi sepenuhnya di luar talian - data anda kekal pada peranti anda
-- Tiada akaun diperlukan, tiada pendaftaran
+- Paparan minggu dan bulan
+- Titik berwarna menunjukkan jenis setiap sesi
+- Pilih hari pertama minggu
+
+TT Tracker Pro: SEKALI BAYAR, TANPA LANGGANAN
+
+- Rentetan latihan dan beban latihan mingguan
+- Rekod bersemuka dengan setiap lawan
+- Carta mingguan untuk 6 bulan, setahun atau sepanjang masa
+- Dua widget tambahan, kadar denyutan jantung bagi senaman terpaut, eksport CSV dan warna aksen
+
+REKA BENTUK RINGKAS
+
+- Tiada akaun atau pendaftaran
+- Berfungsi di luar talian
+- Tiada iklan
 - Tema cerah dan gelap
-- Tersedia dalam 22 bahasa
+- 22 bahasa
 
-SESUAI UNTUK
-
-- Pemain kompetitif yang menjejak volum latihan dan keputusan perlawanan
-- Pemain kelab yang membina tabiat yang konsisten
-- Jurulatih yang memantau beban kerja atlet
-- Pemain rekreasi yang mahu kekal bermotivasi
-
-Mula jejak perjalanan tenis meja anda hari ini. Setiap sesi bermakna.
+Rekod sesi latihan atau perlawanan ping pong seterusnya hari ini dan lihat kemajuan permainan anda.
