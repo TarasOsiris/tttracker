@@ -29,7 +29,8 @@ def current(*args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                     allow_abbrev=False)
     parser.add_argument("--version", required=True, help="App Store version id")
     parser.add_argument("--confirm", action="store_true", help="write the changes")
     parser.add_argument("--skip", action="append", default=[], metavar="LOCALE:FIELD", help="leave a field out, e.g. en-US:subtitle")
@@ -40,6 +41,13 @@ def main():
     if too_long:
         sys.exit(f"Too long: {too_long}")
 
+    unknown = [skip for skip in options.skip if tuple(skip.split(":")) not in texts]
+    if unknown:
+        sys.exit(f"--skip does not match a prepared text: {unknown}")
+
+    versions = json.loads(asc("versions", "list", "--app", APP, "--paginate", "--output", "json"))["data"]
+    if options.version not in [item["id"] for item in versions]:
+        sys.exit(f"{options.version} is not a version of app {APP}")
     version = current("--version", options.version)
     app_info = current("--app", APP, "--type", "app-info")
     changes = []

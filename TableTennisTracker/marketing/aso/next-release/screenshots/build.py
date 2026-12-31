@@ -88,15 +88,20 @@ def render(name: str, locale: str) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                     allow_abbrev=False)
     parser.add_argument("--store", choices=STORES, help="one store only")
     parser.add_argument("--locales", help="comma-separated store locales")
     options = parser.parse_args()
+    requested = options.locales.split(",") if options.locales else None
     jobs = []
     for name in [options.store] if options.store else STORES:
         folder = HERE.parent / STORES[name]["metadata"]
-        locales = options.locales.split(",") if options.locales else sorted(p.name for p in folder.iterdir() if p.is_dir())
-        jobs += [(name, locale) for locale in locales]
+        locales = sorted(path.name for path in folder.iterdir() if path.is_dir())
+        jobs += [(name, locale) for locale in locales if requested is None or locale in requested]
+    unknown = set(requested or []) - {locale for _, locale in jobs}
+    if unknown:
+        raise SystemExit(f"no store has the locale: {sorted(unknown)}")
     with ThreadPoolExecutor(4) as pool:
         for done in pool.map(lambda job: render(*job), jobs):
             print(done)
