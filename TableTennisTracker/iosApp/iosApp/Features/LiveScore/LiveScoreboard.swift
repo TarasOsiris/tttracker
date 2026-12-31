@@ -63,6 +63,7 @@ struct LiveScoreboard: View {
             .buttonStyle(.bordered)
             .controlSize(.large)
             .lineLimit(1)
+            .minimumScaleFactor(0.7)
             .disabled(match.points.isEmpty)
             .accessibilityIdentifier("liveScore.undo")
     }
