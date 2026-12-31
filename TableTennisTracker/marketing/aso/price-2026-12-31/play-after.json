@@ -1,0 +1,1665 @@
+{
+ "packageName": "xyz.tleskiv.tt",
+ "productId": "xyz.tleskiv.tt.pro.lifetime",
+ "listings": [
+  {
+   "languageCode": "ar",
+   "title": "Pro مدى الحياة",
+   "description": "رؤى، السجل الكامل، تصدير CSV"
+  },
+  {
+   "languageCode": "de-DE",
+   "title": "Pro – Lebenslang",
+   "description": "Einblicke, Historie, CSV-Export"
+  },
+  {
+   "languageCode": "en-AU",
+   "title": "Pro Lifetime",
+   "description": "Insights, full history, CSV export"
+  },
+  {
+   "languageCode": "en-CA",
+   "title": "Pro Lifetime",
+   "description": "Insights, full history, CSV export"
+  },
+  {
+   "languageCode": "en-GB",
+   "title": "Pro Lifetime",
+   "description": "Insights, full history, CSV export"
+  },
+  {
+   "languageCode": "en-US",
+   "title": "Pro Lifetime",
+   "description": "Insights, full history, CSV export"
+  },
+  {
+   "languageCode": "es-ES",
+   "title": "Pro de por vida",
+   "description": "Estadísticas, historial y CSV"
+  },
+  {
+   "languageCode": "es-419",
+   "title": "Pro de por vida",
+   "description": "Estadísticas, historial y CSV"
+  },
+  {
+   "languageCode": "es-US",
+   "title": "Pro de por vida",
+   "description": "Estadísticas, historial y CSV"
+  },
+  {
+   "languageCode": "fr-CA",
+   "title": "Pro à vie",
+   "description": "Indicateurs, historique, export CSV"
+  },
+  {
+   "languageCode": "fr-FR",
+   "title": "Pro à vie",
+   "description": "Indicateurs, historique, export CSV"
+  },
+  {
+   "languageCode": "hi-IN",
+   "title": "Pro लाइफ़टाइम",
+   "description": "इनसाइट्स, पूरा इतिहास, CSV एक्सपोर्ट"
+  },
+  {
+   "languageCode": "id",
+   "title": "Pro Seumur Hidup",
+   "description": "Wawasan, riwayat lengkap, ekspor CSV"
+  },
+  {
+   "languageCode": "it-IT",
+   "title": "Pro a vita",
+   "description": "Statistiche, storico, export CSV"
+  },
+  {
+   "languageCode": "ja-JP",
+   "title": "Pro 買い切り",
+   "description": "インサイト、全履歴、CSV出力"
+  },
+  {
+   "languageCode": "ko-KR",
+   "title": "Pro 평생 이용권",
+   "description": "인사이트, 전체 기록, CSV 내보내기"
+  },
+  {
+   "languageCode": "pt-BR",
+   "title": "Pro vitalício",
+   "description": "Estatísticas, histórico e CSV"
+  },
+  {
+   "languageCode": "pt-PT",
+   "title": "Pro vitalício",
+   "description": "Estatísticas, histórico e CSV"
+  },
+  {
+   "languageCode": "tr-TR",
+   "title": "Ömür Boyu Pro",
+   "description": "İçgörüler, tüm geçmiş, CSV"
+  },
+  {
+   "languageCode": "uk",
+   "title": "Pro назавжди",
+   "description": "Показники, історія, експорт CSV"
+  },
+  {
+   "languageCode": "zh-CN",
+   "title": "Pro 终身版",
+   "description": "训练洞察、完整历史和 CSV 导出"
+  }
+ ],
+ "purchaseOptions": [
+  {
+   "purchaseOptionId": "lifetime",
+   "state": "ACTIVE",
+   "buyOption": {
+    "legacyCompatible": true
+   },
+   "regionalPricingAndAvailabilityConfigs": [
+    {
+     "regionCode": "AE",
+     "price": {
+      "currencyCode": "AED",
+      "units": "26",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "AG",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "AL",
+     "price": {
+      "currencyCode": "USD",
+      "units": "4",
+      "nanos": 790000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "AM",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "AO",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "AR",
+     "price": {
+      "currencyCode": "ARS",
+      "units": "6500"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "AT",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "AU",
+     "price": {
+      "currencyCode": "AUD",
+      "units": "11",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "AW",
+     "price": {
+      "currencyCode": "USD",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "AZ",
+     "price": {
+      "currencyCode": "AZN",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BA",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BD",
+     "price": {
+      "currencyCode": "BDT",
+      "units": "290"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BE",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BF",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BG",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BH",
+     "price": {
+      "currencyCode": "USD",
+      "units": "7",
+      "nanos": 490000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BJ",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BM",
+     "price": {
+      "currencyCode": "USD",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BO",
+     "price": {
+      "currencyCode": "BOB",
+      "units": "23",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BR",
+     "price": {
+      "currencyCode": "BRL",
+      "units": "22",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BS",
+     "price": {
+      "currencyCode": "USD",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BW",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BY",
+     "price": {
+      "currencyCode": "USD",
+      "units": "4",
+      "nanos": 790000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "BZ",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CA",
+     "price": {
+      "currencyCode": "CAD",
+      "units": "9",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CD",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CF",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CG",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CH",
+     "price": {
+      "currencyCode": "CHF",
+      "units": "6",
+      "nanos": 500000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CI",
+     "price": {
+      "currencyCode": "XOF",
+      "units": "1500"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CL",
+     "price": {
+      "currencyCode": "CLP",
+      "units": "4900"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CM",
+     "price": {
+      "currencyCode": "XAF",
+      "units": "1500"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CO",
+     "price": {
+      "currencyCode": "COP",
+      "units": "7000"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CR",
+     "price": {
+      "currencyCode": "CRC",
+      "units": "1800"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CV",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CY",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "CZ",
+     "price": {
+      "currencyCode": "CZK",
+      "units": "109",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "DE",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "DJ",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "DK",
+     "price": {
+      "currencyCode": "DKK",
+      "units": "59"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "DM",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "DO",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "DZ",
+     "price": {
+      "currencyCode": "DZD",
+      "units": "550"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "EC",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "EE",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "EG",
+     "price": {
+      "currencyCode": "EGP",
+      "units": "119",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "ER",
+     "price": {
+      "currencyCode": "USD",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "ES",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "ET",
+     "price": {
+      "currencyCode": "ETB",
+      "units": "300"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "FI",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "FJ",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "FM",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "FR",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "GA",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "GB",
+     "price": {
+      "currencyCode": "GBP",
+      "units": "5",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "GD",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "GE",
+     "price": {
+      "currencyCode": "GEL",
+      "units": "14"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "GH",
+     "price": {
+      "currencyCode": "GHS",
+      "units": "25"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "GI",
+     "price": {
+      "currencyCode": "GBP",
+      "units": "5",
+      "nanos": 490000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "GM",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "GN",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "GR",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "GT",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "GW",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "HK",
+     "price": {
+      "currencyCode": "HKD",
+      "units": "55",
+      "nanos": 900000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "HN",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "HR",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "HT",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "HU",
+     "price": {
+      "currencyCode": "HUF",
+      "units": "1790"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "ID",
+     "price": {
+      "currencyCode": "IDR",
+      "units": "37000"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "IE",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "IL",
+     "price": {
+      "currencyCode": "ILS",
+      "units": "23",
+      "nanos": 900000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "IN",
+     "price": {
+      "currencyCode": "INR",
+      "units": "220"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "IQ",
+     "price": {
+      "currencyCode": "IQD",
+      "units": "6000"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "IS",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "IT",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "JM",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "JO",
+     "price": {
+      "currencyCode": "JOD",
+      "units": "2",
+      "nanos": 850000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "JP",
+     "price": {
+      "currencyCode": "JPY",
+      "units": "1250"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "KE",
+     "price": {
+      "currencyCode": "KES",
+      "units": "300"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "KG",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "KH",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "KM",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "KN",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "KR",
+     "price": {
+      "currencyCode": "KRW",
+      "units": "10000"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "KW",
+     "price": {
+      "currencyCode": "USD",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "KY",
+     "price": {
+      "currencyCode": "USD",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "KZ",
+     "price": {
+      "currencyCode": "KZT",
+      "units": "2090"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "LA",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "LB",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "LC",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "LI",
+     "price": {
+      "currencyCode": "CHF",
+      "units": "6",
+      "nanos": 500000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "LK",
+     "price": {
+      "currencyCode": "LKR",
+      "units": "675"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "LR",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "LT",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "LU",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "LV",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "LY",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MA",
+     "price": {
+      "currencyCode": "MAD",
+      "units": "24",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MC",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MD",
+     "price": {
+      "currencyCode": "USD",
+      "units": "4",
+      "nanos": 790000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MK",
+     "price": {
+      "currencyCode": "USD",
+      "units": "4",
+      "nanos": 690000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "ML",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MM",
+     "price": {
+      "currencyCode": "MMK",
+      "units": "4000"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MN",
+     "price": {
+      "currencyCode": "MNT",
+      "units": "14500"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MO",
+     "price": {
+      "currencyCode": "MOP",
+      "units": "56",
+      "nanos": 880000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MT",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MU",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MV",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MX",
+     "price": {
+      "currencyCode": "MXN",
+      "units": "95"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MY",
+     "price": {
+      "currencyCode": "MYR",
+      "units": "17",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "MZ",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "NA",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "NE",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "NG",
+     "price": {
+      "currencyCode": "NGN",
+      "units": "2950"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "NI",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "NL",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "NO",
+     "price": {
+      "currencyCode": "NOK",
+      "units": "89"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "NP",
+     "price": {
+      "currencyCode": "USD",
+      "units": "2",
+      "nanos": 290000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "NZ",
+     "price": {
+      "currencyCode": "NZD",
+      "units": "14",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "OM",
+     "price": {
+      "currencyCode": "USD",
+      "units": "7",
+      "nanos": 490000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "PA",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "PE",
+     "price": {
+      "currencyCode": "PEN",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "PG",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "PH",
+     "price": {
+      "currencyCode": "PHP",
+      "units": "145"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "PK",
+     "price": {
+      "currencyCode": "PKR",
+      "units": "550"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "PL",
+     "price": {
+      "currencyCode": "PLN",
+      "units": "20",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "PT",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "PY",
+     "price": {
+      "currencyCode": "PYG",
+      "units": "20000"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "QA",
+     "price": {
+      "currencyCode": "QAR",
+      "units": "25"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "RO",
+     "price": {
+      "currencyCode": "RON",
+      "units": "23",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "RS",
+     "price": {
+      "currencyCode": "RSD",
+      "units": "549"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "RU",
+     "price": {
+      "currencyCode": "RUB",
+      "units": "339"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "RW",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SA",
+     "price": {
+      "currencyCode": "SAR",
+      "units": "29",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SB",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SC",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SE",
+     "price": {
+      "currencyCode": "SEK",
+      "units": "95"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SG",
+     "price": {
+      "currencyCode": "SGD",
+      "units": "9",
+      "nanos": 980000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SI",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SK",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SL",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SM",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SN",
+     "price": {
+      "currencyCode": "XOF",
+      "units": "1500"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SO",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SR",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "SV",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "TC",
+     "price": {
+      "currencyCode": "USD",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "TD",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "TG",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "TH",
+     "price": {
+      "currencyCode": "THB",
+      "units": "150"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "TJ",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "TM",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "TN",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "TO",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "TR",
+     "price": {
+      "currencyCode": "TRY",
+      "units": "249",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "TT",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "TW",
+     "price": {
+      "currencyCode": "TWD",
+      "units": "240"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "TZ",
+     "price": {
+      "currencyCode": "TZS",
+      "units": "6500"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "UA",
+     "price": {
+      "currencyCode": "UAH",
+      "units": "109",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "UG",
+     "price": {
+      "currencyCode": "USD",
+      "units": "2",
+      "nanos": 390000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "US",
+     "price": {
+      "currencyCode": "USD",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "UY",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "UZ",
+     "price": {
+      "currencyCode": "UZS",
+      "units": "27400"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "VA",
+     "price": {
+      "currencyCode": "EUR",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "VE",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "VG",
+     "price": {
+      "currencyCode": "USD",
+      "units": "6",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "VN",
+     "price": {
+      "currencyCode": "VND",
+      "units": "52000"
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "VU",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "WS",
+     "price": {
+      "currencyCode": "USD",
+      "units": "3",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "YE",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "ZA",
+     "price": {
+      "currencyCode": "ZAR",
+      "units": "82",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "ZM",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    },
+    {
+     "regionCode": "ZW",
+     "price": {
+      "currencyCode": "USD",
+      "units": "1",
+      "nanos": 990000000
+     },
+     "availability": "AVAILABLE"
+    }
+   ],
+   "newRegionsConfig": {
+    "usdPrice": {
+     "currencyCode": "USD",
+     "units": "6",
+     "nanos": 990000000
+    },
+    "eurPrice": {
+     "currencyCode": "EUR",
+     "units": "6",
+     "nanos": 990000000
+    },
+    "availability": "AVAILABLE"
+   }
+  }
+ ],
+ "regionsVersion": {
+  "version": "2026/01"
+ }
+}

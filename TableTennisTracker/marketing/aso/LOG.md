@@ -18,6 +18,33 @@ The live text is in `fastlane/metadata/<locale>/` (App Store) and `fastlane/play
 
 ---
 
+## 2026-12-31: version 1.4.0 with Live Score submitted, new Google Play price
+
+### Submitted, not live yet
+
+| Where | What |
+|---|---|
+| App Store, version 1.4.0 (32) | All texts of `next-release/ios` in 28 locales, 7 new iPhone images for each locale, release notes. State: waiting for review |
+| Google Play, version code 32 | The release for all users, with release notes in 33 languages. State: sent for review |
+
+- The Google Play texts and images of `next-release/play` wait until version code 32 is live. After that, move all
+  texts into `fastlane/` and delete `next-release/`.
+- The iPad images did not change.
+
+### Live now: Google Play price of Pro
+
+| Market | Price |
+|---|---|
+| High income | US $6.99, EUR 6.99, GBP 5.99 |
+| Middle | about $3.99 |
+| Low | about $1.99 |
+
+- 174 regions, and each price is equal or lower than before. The state before and after is in `price-2026-12-31/`.
+- The App Store price did not change ($20.0 in the US).
+- **Baseline and check:** compare the Android purchases in RevenueCat with the eight weeks before December 31.
+
+**Check on 2027-01-14 and 2027-02-11.** Result: to do.
+
 ## 2026-12-31: Google Play texts and App Store promotional text
 
 ### Live now
