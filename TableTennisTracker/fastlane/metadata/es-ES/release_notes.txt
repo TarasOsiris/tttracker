@@ -1,3 +1,5 @@
-• Configura la duración, el esfuerzo, el tipo y las notas predeterminados de las nuevas sesiones en Ajustes.
-• Consulta tu porcentaje de victorias en el gráfico de victorias y derrotas.
-• Abre el sitio web en el idioma de la app desde Ajustes.
+Marcador en vivo: apunta el tanteo de un partido punto a punto. La app te indica quién saca y puedes deshacer cualquier punto. El partido se guarda en tu diario con el resultado de cada juego.
+
+La lista de sesiones muestra ahora los resultados de tus partidos.
+
+Hemos corregido un fallo que podía mostrar una sesión en el día equivocado en algunas zonas horarias.

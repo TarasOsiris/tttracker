@@ -1,3 +1,5 @@
-• Set default duration, effort, session type and notes for new sessions in Settings.
-• See your win rate in the win/loss chart.
-• Open the website in your app language from Settings.
+Live Score: keep the score of a match point by point. The app shows who serves, you can undo any point, and the match goes into your journal with the score of every game.
+
+The session list now shows your match results.
+
+Fixed: in some time zones, a session could appear on the wrong day.

@@ -1,3 +1,5 @@
-• Stel in Instellingen de standaardduur, inspanning, het type en notities voor nieuwe sessies in.
-• Bekijk je winstpercentage in de grafiek met winst en verlies.
-• Open de website vanuit Instellingen in de taal van de app.
+Livescore: houd de stand van een wedstrijd punt voor punt bij. De app laat zien wie er serveert en je kunt elk punt ongedaan maken. De wedstrijd komt in je logboek, met de stand van elke game.
+
+In de trainingslijst zie je nu ook je wedstrijduitslagen.
+
+Opgelost: in sommige tijdzones kon een training op de verkeerde dag verschijnen.

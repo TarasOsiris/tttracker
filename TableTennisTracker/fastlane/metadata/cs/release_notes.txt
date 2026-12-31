@@ -1,3 +1,5 @@
-• V nastavení určete výchozí délku, námahu, typ a poznámky pro nové tréninky.
-• Zobrazte si úspěšnost v grafu výher a proher.
-• Otevřete web z nastavení v jazyce aplikace.
+Počítadlo skóre: zapisuj skóre zápasu bod po bodu. Aplikace ukazuje, kdo podává. Kterýkoli bod můžeš vrátit a zápas se uloží do deníku s výsledkem každého setu.
+
+V seznamu tréninků teď vidíš výsledky svých zápasů.
+
+Oprava: V některých časových pásmech se trénink mohl zobrazit u nesprávného dne.

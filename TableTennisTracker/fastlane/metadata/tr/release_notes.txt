@@ -1,3 +1,5 @@
-• Ayarlardan yeni antrenmanlar için varsayılan süre, efor, tür ve notları belirleyin.
-• Galibiyet/mağlubiyet grafiğinde kazanma oranınızı görün.
-• Ayarlardan web sitesini uygulama dilinizde açın.
+Canlı Skor: Maçın skorunu sayı sayı tut. Uygulama servis sırasının kimde olduğunu gösterir. İstediğin sayıyı geri alabilirsin. Maç, her setin skoruyla birlikte antrenman defterine kaydedilir.
+
+Antrenman listesinde artık maç sonuçlarını da görebilirsin.
+
+Bazı saat dilimlerinde antrenmanın yanlış günde görünebilmesine neden olan sorunu düzelttik.

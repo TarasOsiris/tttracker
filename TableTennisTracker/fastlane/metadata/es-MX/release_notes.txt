@@ -1,3 +1,5 @@
-• Configura la duración, el esfuerzo, el tipo y las notas predeterminados de las nuevas sesiones en Ajustes.
-• Consulta tu porcentaje de victorias en el gráfico de victorias y derrotas.
-• Abre el sitio web en el idioma de la app desde Ajustes.
+Marcador en vivo: lleva el marcador de un partido punto por punto. La app te muestra quién saca y puedes deshacer cualquier punto. El partido queda en tu bitácora con el puntaje de cada juego.
+
+Ahora puedes ver los resultados de tus partidos en la lista de sesiones.
+
+Corregimos un error por el que una sesión podía aparecer en la fecha incorrecta en algunas zonas horarias.

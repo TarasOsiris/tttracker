@@ -1,3 +1,5 @@
-• Defina a duração, o esforço, o tipo e as notas predefinidos das novas sessões nas definições.
-• Veja a sua percentagem de vitórias no gráfico de vitórias e derrotas.
-• Abra o site no idioma da aplicação a partir das definições.
+Placar ao vivo: regista o marcador de um jogo ponto a ponto. A aplicação mostra quem está a servir e podes desfazer qualquer ponto. O jogo fica no teu diário com o resultado de cada set.
+
+A lista de sessões mostra agora os resultados dos teus jogos.
+
+Corrigimos um erro que podia fazer com que uma sessão aparecesse no dia errado em alguns fusos horários.

@@ -1,3 +1,5 @@
-• Atur durasi, tingkat usaha, jenis, dan catatan bawaan untuk sesi baru di Pengaturan.
-• Lihat persentase kemenangan di grafik menang/kalah.
-• Buka situs web dalam bahasa aplikasi dari Pengaturan.
+Skor Langsung: catat skor pertandingan poin demi poin. Aplikasi menunjukkan siapa yang melakukan servis, dan kamu bisa membatalkan poin mana pun. Pertandingan tersimpan di jurnalmu dengan skor tiap gim.
+
+Hasil pertandinganmu kini muncul di daftar latihan.
+
+Kami memperbaiki masalah yang membuat sesi latihan bisa muncul pada hari yang salah di beberapa zona waktu.

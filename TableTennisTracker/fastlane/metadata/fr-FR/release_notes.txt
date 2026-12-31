@@ -1,3 +1,5 @@
-• Définissez la durée, l’effort, le type et les notes par défaut des nouvelles séances dans les réglages.
-• Consultez votre pourcentage de victoires dans le graphique des victoires et défaites.
-• Ouvrez le site dans la langue de l’app depuis les réglages.
+Score en direct : notez le score d’un match point par point. L’app vous indique qui sert et vous pouvez annuler n’importe quel point. Le match est enregistré dans votre carnet avec le score de chaque manche.
+
+La liste des séances affiche désormais vos résultats de match.
+
+Correction : dans certains fuseaux horaires, une séance pouvait s’afficher à une date erronée.

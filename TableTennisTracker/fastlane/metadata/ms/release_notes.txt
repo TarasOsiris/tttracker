@@ -1,3 +1,5 @@
-• Tetapkan tempoh, tahap usaha, jenis dan nota lalai untuk sesi baharu dalam Tetapan.
-• Lihat peratus kemenangan dalam carta menang/kalah.
-• Buka laman web dalam bahasa apl melalui Tetapan.
+Skor Langsung: catat skor perlawanan mata demi mata. Aplikasi menunjukkan giliran servis dan anda boleh membatalkan mana-mana mata. Perlawanan disimpan dalam jurnal anda bersama skor setiap set.
+
+Senarai sesi kini memaparkan keputusan perlawanan anda.
+
+Kami membetulkan masalah yang menyebabkan sesi kadangkala dipaparkan pada hari yang salah dalam sesetengah zon waktu.

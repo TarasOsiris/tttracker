@@ -1,3 +1,5 @@
-• Đặt thời lượng, mức gắng sức, loại và ghi chú mặc định cho buổi tập mới trong Cài đặt.
-• Xem tỷ lệ thắng trong biểu đồ thắng/thua.
-• Mở trang web bằng ngôn ngữ của ứng dụng từ Cài đặt.
+Tỷ số trực tiếp: ghi tỷ số trận đấu theo từng điểm. Ứng dụng cho biết ai đến lượt giao bóng. Bạn có thể hoàn tác bất kỳ điểm nào. Trận đấu được lưu vào nhật ký cùng tỷ số từng ván.
+
+Danh sách buổi tập giờ hiển thị kết quả các trận đấu của bạn.
+
+Đã sửa lỗi khiến buổi tập có thể hiển thị sai ngày ở một số múi giờ.

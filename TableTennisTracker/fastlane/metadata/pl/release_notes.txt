@@ -1,3 +1,5 @@
-• Ustaw domyślny czas trwania, wysiłek, typ i notatki dla nowych treningów w ustawieniach.
-• Sprawdź procent wygranych na wykresie zwycięstw i porażek.
-• Otwórz stronę w języku aplikacji z ustawień.
+Licznik punktów: zapisuj wynik meczu punkt po punkcie. Aplikacja pokazuje, kto serwuje, a ty możesz cofnąć dowolny punkt. Mecz trafia do twojego dziennika wraz z wynikiem każdego seta.
+
+Na liście treningów zobaczysz teraz wyniki swoich meczów.
+
+Poprawiliśmy błąd, przez który w niektórych strefach czasowych trening mógł się wyświetlać pod niewłaściwą datą.

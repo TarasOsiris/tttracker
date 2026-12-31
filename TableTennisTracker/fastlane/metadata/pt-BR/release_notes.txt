@@ -1,3 +1,5 @@
-• Defina a duração, o esforço, o tipo e as notas padrão das novas sessões nas configurações.
-• Veja sua porcentagem de vitórias no gráfico de vitórias e derrotas.
-• Abra o site no idioma do aplicativo pelas configurações.
+Placar ao vivo: marque o placar de uma partida ponto a ponto. O app mostra quem está sacando e você pode desfazer qualquer ponto. A partida fica no seu diário com o placar de cada set.
+
+A lista de sessões agora mostra os resultados das suas partidas.
+
+Corrigimos um erro que podia fazer uma sessão aparecer no dia errado em alguns fusos horários.

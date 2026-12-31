@@ -1,3 +1,5 @@
-• Imposta durata, intensità, tipo e note predefiniti per le nuove sessioni nelle impostazioni.
-• Visualizza la percentuale di vittorie nel grafico di vittorie e sconfitte.
-• Apri il sito web nella lingua dell’app dalle impostazioni.
+Segnapunti live: segna il punteggio di una partita punto per punto. L’app ti mostra chi è al servizio e puoi annullare qualsiasi punto. La partita viene salvata nel tuo diario con il punteggio di ogni set.
+
+Ora nell’elenco degli allenamenti trovi anche i risultati delle tue partite.
+
+Abbiamo corretto un errore per cui, in alcuni fusi orari, un allenamento poteva comparire nel giorno sbagliato.

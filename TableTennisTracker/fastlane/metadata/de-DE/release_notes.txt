@@ -1,3 +1,5 @@
-• Lege in den Einstellungen Dauer, Anstrengung, Trainingsart und Notizen für neue Einheiten fest.
-• Sieh deine Siegquote im Sieg/Niederlage-Diagramm.
-• Öffne die Website über die Einstellungen in deiner App-Sprache.
+Live-Spielstand: Halte den Spielstand Punkt für Punkt fest. Die App zeigt dir, wer Aufschlag hat. Du kannst jeden Punkt rückgängig machen. Das Spiel landet mit den Ergebnissen aller Sätze in deinem Tagebuch.
+
+In der Liste deiner Trainingseinheiten siehst du jetzt auch deine Spielergebnisse.
+
+Fehler behoben: In manchen Zeitzonen konnte eine Trainingseinheit am falschen Tag erscheinen.

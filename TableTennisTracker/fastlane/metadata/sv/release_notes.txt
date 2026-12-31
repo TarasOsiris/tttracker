@@ -1,3 +1,5 @@
-• Ange standardvärden för längd, ansträngning, typ och anteckningar för nya pass i Inställningar.
-• Se din vinstprocent i diagrammet över vinster och förluster.
-• Öppna webbplatsen på appens språk från Inställningar.
+Poängtavla: håll koll på ställningen i en match, poäng för poäng. Appen visar vem som servar och du kan ångra vilken poäng som helst. Matchen sparas i din dagbok med resultatet i varje set.
+
+I listan över träningspass ser du nu dina matchresultat.
+
+Vi har rättat ett fel som gjorde att ett träningspass kunde visas på fel dag i vissa tidszoner.
