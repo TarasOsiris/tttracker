@@ -130,6 +130,7 @@ final class NavigationUITests: XCTestCase {
 
     /// The app asks for a rating after the second saved session, and the prompt covers the list. The
     /// count stays in the database between tests, so any test that saves can be the one that gets it.
+    /// The system draws the prompt, so its button has no identifier: the simulator must be in English.
     private func saveNewSession() {
         tap("sessions.add")
         assertVisible("screen.sessionForm")
