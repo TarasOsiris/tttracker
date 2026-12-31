@@ -60,7 +60,8 @@ fun App(deepLink: DeepLink? = null, onDeepLinkHandled: () -> Unit = {}) {
 	val currentLocale = appLocale ?: return
 
 	val baseContext = LocalContext.current
-	val localizedContext = remember(baseContext, currentLocale) {
+	val configuration = LocalConfiguration.current
+	val localizedContext = remember(baseContext, currentLocale, configuration) {
 		viewModel.applyLocale(currentLocale)
 		baseContext.localizedFor(currentLocale)
 	}
@@ -77,7 +78,9 @@ fun App(deepLink: DeepLink? = null, onDeepLinkHandled: () -> Unit = {}) {
 		CompositionLocalProvider(
 			LocalContext provides localizedContext,
 			LocalResources provides localizedContext.resources,
-			LocalConfiguration provides localizedContext.resources.configuration
+			LocalConfiguration provides remember(localizedContext) {
+				Configuration(localizedContext.resources.configuration)
+			}
 		) {
 			ProHost {
 				val effectiveAccent = if (LocalPro.current.hasProFeatures) accent else AppAccent.DEFAULT
