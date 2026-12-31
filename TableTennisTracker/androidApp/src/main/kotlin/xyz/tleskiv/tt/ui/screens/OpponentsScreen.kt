@@ -212,32 +212,14 @@ private fun OpponentCard(
 					fontWeight = FontWeight.Medium,
 					color = MaterialTheme.colorScheme.onSurface
 				)
-				val club = opponent.club
-				val rating = opponent.rating
-				if (!club.isNullOrBlank() || rating != null) {
-					Row(verticalAlignment = Alignment.CenterVertically) {
-						if (!club.isNullOrBlank()) {
-							Text(
-								text = club,
-								style = MaterialTheme.typography.bodySmall,
-								color = MaterialTheme.colorScheme.onSurfaceVariant
-							)
-						}
-						if (!club.isNullOrBlank() && rating != null) {
-							Text(
-								text = " • ",
-								style = MaterialTheme.typography.bodySmall,
-								color = MaterialTheme.colorScheme.onSurfaceVariant
-							)
-						}
-						if (rating != null) {
-							Text(
-								text = stringResource(R.string.opponent_rating_format, rating.toInt()),
-								style = MaterialTheme.typography.bodySmall,
-								color = MaterialTheme.colorScheme.onSurfaceVariant
-							)
-						}
-					}
+				val rating = opponent.rating?.let { stringResource(R.string.opponent_rating_format, it.toInt()) }
+				val subtitle = listOfNotNull(opponent.club?.takeIf(String::isNotBlank), rating).joinToString(" • ")
+				if (subtitle.isNotEmpty()) {
+					Text(
+						text = subtitle,
+						style = MaterialTheme.typography.bodySmall,
+						color = MaterialTheme.colorScheme.onSurfaceVariant
+					)
 				}
 				val notes = opponent.notes
 				if (!notes.isNullOrBlank()) {
