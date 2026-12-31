@@ -33,12 +33,8 @@ class ReviewPromptServiceImpl(
 	override suspend fun recordSessionCreated() {
 		catchingFailures(Unit) {
 			mutex.withLock {
-				val stored = metadataRepository.getValues(listOf(KEY_SESSIONS_CREATED, KEY_FIRST_SESSION_AT))
-				val sessionsCreated = (stored[KEY_SESSIONS_CREATED]?.toIntOrNull() ?: 0) + 1
-				val firstSessionAt = stored[KEY_FIRST_SESSION_AT] ?: nowStored()
-				metadataRepository.update(
-					mapOf(KEY_SESSIONS_CREATED to sessionsCreated.toString(), KEY_FIRST_SESSION_AT to firstSessionAt)
-				)
+				val sessionsCreated = (metadataRepository.getValue(KEY_SESSIONS_CREATED)?.toIntOrNull() ?: 0) + 1
+				metadataRepository.setValue(KEY_SESSIONS_CREATED, sessionsCreated.toString())
 			}
 		}
 		_sessionCreated.tryEmit(Unit)
@@ -79,7 +75,6 @@ class ReviewPromptServiceImpl(
 		val stored = metadataRepository.getValues(ALL_KEYS)
 		return ReviewPromptState(
 			sessionsCreated = stored[KEY_SESSIONS_CREATED]?.toIntOrNull() ?: 0,
-			firstSessionAt = stored[KEY_FIRST_SESSION_AT]?.toInstant(),
 			lastRequestedVersion = stored[KEY_LAST_REQUESTED_VERSION],
 			lastRequestedAt = stored[KEY_LAST_REQUESTED_AT]?.toInstant(),
 			isForced = stored[KEY_FORCED] != null
@@ -92,13 +87,12 @@ class ReviewPromptServiceImpl(
 
 	companion object {
 		const val KEY_SESSIONS_CREATED = "review.sessions_created"
-		const val KEY_FIRST_SESSION_AT = "review.first_session_at"
 		const val KEY_LAST_REQUESTED_VERSION = "review.last_requested_version"
 		const val KEY_LAST_REQUESTED_AT = "review.last_requested_at"
 		const val KEY_FORCED = "review.forced"
 
 		private val ALL_KEYS = listOf(
-			KEY_SESSIONS_CREATED, KEY_FIRST_SESSION_AT, KEY_LAST_REQUESTED_VERSION, KEY_LAST_REQUESTED_AT, KEY_FORCED
+			KEY_SESSIONS_CREATED, KEY_LAST_REQUESTED_VERSION, KEY_LAST_REQUESTED_AT, KEY_FORCED
 		)
 	}
 }

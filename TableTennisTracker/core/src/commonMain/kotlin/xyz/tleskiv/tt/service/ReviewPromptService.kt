@@ -25,23 +25,20 @@ interface ReviewPromptService {
 
 data class ReviewPromptState(
 	val sessionsCreated: Int = 0,
-	val firstSessionAt: Instant? = null,
 	val lastRequestedVersion: String? = null,
 	val lastRequestedAt: Instant? = null,
 	val isForced: Boolean = false
 ) {
 	fun isDue(versionName: String, now: Instant): Boolean {
 		if (isForced) return true
-		val firstSessionAt = firstSessionAt ?: return false
-		if (sessionsCreated < MIN_SESSIONS_CREATED || now - firstSessionAt < MIN_TIME_SINCE_FIRST_SESSION) return false
+		if (sessionsCreated < MIN_SESSIONS_CREATED) return false
 		if (lastRequestedVersion == versionName) return false
 		val lastRequestedAt = lastRequestedAt ?: return true
 		return now - lastRequestedAt >= MIN_TIME_BETWEEN_REQUESTS
 	}
 
 	companion object {
-		const val MIN_SESSIONS_CREATED = 3
-		val MIN_TIME_SINCE_FIRST_SESSION = 3.days
+		const val MIN_SESSIONS_CREATED = 2
 		val MIN_TIME_BETWEEN_REQUESTS = 120.days
 	}
 }
