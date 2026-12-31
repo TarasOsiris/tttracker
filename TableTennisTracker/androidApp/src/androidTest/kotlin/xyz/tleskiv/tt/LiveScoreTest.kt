@@ -55,7 +55,7 @@ class LiveScoreTest {
 		val opponentName = "Anna Kovac"
 		val pointsToWinMatch = 33
 		val expectedGames = 3 to 0
-		val expectedNotes = "11-0, 11-0, 11-0"
+		val expectedNotes = "11–0, 11–0, 11–0"
 		val today = today()
 
 		clickTag(TestTags.SESSIONS_SCORE_MATCH)
@@ -82,7 +82,7 @@ class LiveScoreTest {
 	}
 
 	@Test
-	fun recreateActivity_duringMatch_keepsTheScore() = with(composeTestRule) {
+	fun recreateActivity_duringMatch_keepsTheScoreboardOpen() = with(composeTestRule) {
 		val myPoints = 4
 
 		clickTag(TestTags.SESSIONS_SCORE_MATCH)
@@ -92,8 +92,6 @@ class LiveScoreTest {
 		repeat(myPoints) { clickTag(TestTags.LIVE_SCORE_MY_SIDE) }
 		activityRule.scenario.recreate()
 
-		waitForTag(TestTags.SESSIONS_LIVE_MATCH)
-		clickTag(TestTags.SESSIONS_LIVE_MATCH)
 		waitForTag(TestTags.LIVE_SCORE_MY_SIDE)
 		assertTextDisplayed("$myPoints")
 	}

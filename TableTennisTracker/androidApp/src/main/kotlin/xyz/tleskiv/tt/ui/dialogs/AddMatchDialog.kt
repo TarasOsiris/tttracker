@@ -13,7 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -40,7 +40,7 @@ fun AddMatchDialog(
 	onConfirm: (PendingMatch) -> Unit,
 	onDismiss: () -> Unit,
 	viewModel: AddMatchDialogViewModel = koinViewModel(
-		key = editingMatch?.id ?: remember { Uuid.random().toString() }
+		key = editingMatch?.id ?: rememberSaveable { Uuid.random().toString() }
 	) { parametersOf(editingMatch) }
 ) {
 	val inputData = viewModel.inputData

@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.LocaleList
 import android.view.ContextThemeWrapper
+import android.view.View
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,15 +16,17 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.android.play.core.ktx.launchReview
 import com.google.android.play.core.ktx.requestReview
 import com.google.android.play.core.review.ReviewManagerFactory
@@ -38,9 +41,9 @@ import xyz.tleskiv.tt.model.AppLocale
 import xyz.tleskiv.tt.model.AppThemeMode.DARK
 import xyz.tleskiv.tt.model.AppThemeMode.LIGHT
 import xyz.tleskiv.tt.model.AppThemeMode.SYSTEM
+import xyz.tleskiv.tt.ui.nav.TopLevelBackStackHolder
 import xyz.tleskiv.tt.ui.nav.navdisplay.TopNavDisplay
 import xyz.tleskiv.tt.ui.nav.routes.CoreAppRoute
-import xyz.tleskiv.tt.ui.nav.routes.TopLevelRoute
 import xyz.tleskiv.tt.ui.pro.LocalPro
 import xyz.tleskiv.tt.ui.pro.ProHost
 import xyz.tleskiv.tt.ui.theme.AppTheme
@@ -78,9 +81,10 @@ fun App(deepLink: DeepLink? = null, onDeepLinkHandled: () -> Unit = {}) {
 		CompositionLocalProvider(
 			LocalContext provides localizedContext,
 			LocalResources provides localizedContext.resources,
-			LocalConfiguration provides remember(localizedContext) {
+			LocalConfiguration provides remember(localizedContext, configuration) {
 				Configuration(localizedContext.resources.configuration)
-			}
+			},
+			LocalLayoutDirection provides localizedContext.resources.configuration.composeLayoutDirection
 		) {
 			ProHost {
 				val effectiveAccent = if (LocalPro.current.hasProFeatures) accent else AppAccent.DEFAULT
@@ -89,7 +93,7 @@ fun App(deepLink: DeepLink? = null, onDeepLinkHandled: () -> Unit = {}) {
 						modifier = Modifier.fillMaxSize(),
 						color = MaterialTheme.colorScheme.surface
 					) {
-						val topLevelBackStack = remember { mutableStateListOf<TopLevelRoute>(CoreAppRoute) }
+						val topLevelBackStack = viewModel<TopLevelBackStackHolder>().backStack
 						TopNavDisplay(topLevelBackStack, deepLink, onDeepLinkHandled)
 						ReviewPromptEffect(viewModel) { topLevelBackStack.lastOrNull() == CoreAppRoute }
 					}
@@ -137,3 +141,6 @@ private fun Context.localizedFor(locale: AppLocale): Context {
 	configuration.setLocales(LocaleList(Locale.forLanguageTag(locale.languageTag)))
 	return ContextThemeWrapper(this, theme).apply { applyOverrideConfiguration(configuration) }
 }
+
+private val Configuration.composeLayoutDirection: LayoutDirection
+	get() = if (layoutDirection == View.LAYOUT_DIRECTION_RTL) LayoutDirection.Rtl else LayoutDirection.Ltr
