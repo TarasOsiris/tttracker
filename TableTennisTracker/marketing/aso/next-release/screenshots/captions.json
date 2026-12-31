@@ -1,0 +1,170 @@
+{
+	"en": {
+		"score": "Score your match, point by point",
+		"stats": "Watch your win rate grow",
+		"opponents": "Know every opponent you play",
+		"journal": "Log training and matches in seconds",
+		"calendar": "See every training day"
+	},
+	"ar": {
+		"score": "احسب نقاط المباراة نقطة بنقطة",
+		"stats": "شاهد نسبة فوزك ترتفع",
+		"opponents": "تعرّف على كل خصم تلعب ضده",
+		"journal": "سجّل تدريباتك ومبارياتك في ثوانٍ",
+		"calendar": "شاهد كل أيام تدريبك"
+	},
+	"cs": {
+		"score": "Počítej skóre bod po bodu",
+		"stats": "Sleduj, jak roste tvoje úspěšnost",
+		"opponents": "Poznej každého soupeře",
+		"journal": "Zapiš trénink i zápas za pár sekund",
+		"calendar": "Měj přehled o všech dnech tréninku"
+	},
+	"de": {
+		"score": "Zähl jeden Punkt im Spiel",
+		"stats": "Sieh, wie deine Siegquote steigt",
+		"opponents": "Kenne jeden deiner Gegner",
+		"journal": "Spiel & Training in Sekunden erfassen",
+		"calendar": "Sieh alle deine Trainingstage"
+	},
+	"es": {
+		"score": "Lleva el tanteo punto a punto",
+		"stats": "Mira cómo sube tu % de victorias",
+		"opponents": "Conoce a cada uno de tus rivales",
+		"journal": "Anota entrenos y partidos en segundos",
+		"calendar": "Ve todos tus días de entreno"
+	},
+	"es-MX": {
+		"score": "Lleva el puntaje punto a punto",
+		"stats": "Ve cómo sube tu % de victorias",
+		"opponents": "Conoce a cada uno de tus oponentes",
+		"journal": "Anota entrenos y partidos en segundos",
+		"calendar": "Ve todos tus días de entrenamiento"
+	},
+	"fr": {
+		"score": "Notez le score point par point",
+		"stats": "Voyez votre taux de victoire grimper",
+		"opponents": "Connaissez chacun de vos adversaires",
+		"journal": "Notez séances et matchs en un instant",
+		"calendar": "Tous vos jours d’entraînement"
+	},
+	"hi": {
+		"score": "मैच का हर अंक दर्ज करें",
+		"stats": "अपनी जीत दर बढ़ते देखें",
+		"opponents": "हर प्रतिद्वंद्वी को जानें",
+		"journal": "झटपट दर्ज करें अभ्यास और मैच",
+		"calendar": "अभ्यास के सारे दिन देखें"
+	},
+	"id": {
+		"score": "Catat skor laga poin demi poin",
+		"stats": "Lihat persentase menangmu naik",
+		"opponents": "Kenali setiap lawanmu",
+		"journal": "Catat latihan dan laga dalam sekejap",
+		"calendar": "Lihat semua hari latihanmu"
+	},
+	"it": {
+		"score": "Segna il punteggio punto dopo punto",
+		"stats": "La tua percentuale di vittorie sale",
+		"opponents": "Conosci ogni tuo avversario",
+		"journal": "Registra partite e allenamenti al volo",
+		"calendar": "Vedi tutti i giorni di allenamento"
+	},
+	"ja": {
+		"score": "試合の得点を1点ずつ記録",
+		"stats": "勝率の伸びをひと目で",
+		"opponents": "対戦相手の特徴がひと目で",
+		"journal": "練習も試合も\n数秒で記録",
+		"calendar": "練習した日がひと目でわかる"
+	},
+	"ko": {
+		"score": "경기 점수를 한 점씩 기록",
+		"stats": "오르는 승률을 한눈에",
+		"opponents": "만난 상대를 하나하나 파악",
+		"journal": "훈련과 경기를\n몇 초 만에 기록",
+		"calendar": "모든 훈련일을 한눈에"
+	},
+	"ms": {
+		"score": "Kira mata perlawanan satu demi satu",
+		"stats": "Lihat kadar menang anda meningkat",
+		"opponents": "Kenali setiap lawan anda",
+		"journal": "Rekod latihan dan perlawanan segera",
+		"calendar": "Lihat semua hari latihan anda"
+	},
+	"nl": {
+		"score": "Tel elk punt van je wedstrijd",
+		"stats": "Zie je winstpercentage stijgen",
+		"opponents": "Ken al je tegenstanders",
+		"journal": "Log training en duels in seconden",
+		"calendar": "Zie al je trainingsdagen"
+	},
+	"pl": {
+		"score": "Licz punkty w meczu, jeden po drugim",
+		"stats": "Zobacz, jak rośnie procent wygranych",
+		"opponents": "Poznaj każdego przeciwnika",
+		"journal": "Zapisz trening i mecz w kilka sekund",
+		"calendar": "Zobacz wszystkie dni treningowe"
+	},
+	"pt": {
+		"score": "Marque o placar ponto a ponto",
+		"stats": "Veja sua taxa de vitórias subir",
+		"opponents": "Conheça cada um dos seus oponentes",
+		"journal": "Anote treinos e partidas em segundos",
+		"calendar": "Veja todos os seus dias de treino"
+	},
+	"pt-PT": {
+		"score": "Marca o jogo ponto a ponto",
+		"stats": "Vê subir a tua percentagem de vitórias",
+		"opponents": "Conhece cada um dos teus adversários",
+		"journal": "Regista treinos e jogos em segundos",
+		"calendar": "Vê todos os teus dias de treino"
+	},
+	"sv": {
+		"score": "Räkna matchens poäng ett i taget",
+		"stats": "Se din vinstandel stiga",
+		"opponents": "Lär känna alla dina motståndare",
+		"journal": "Logga pass och matcher på sekunder",
+		"calendar": "Se alla dina träningsdagar"
+	},
+	"th": {
+		"score": "นับแต้มแมตช์ทีละแต้ม",
+		"stats": "ดูอัตราชนะของคุณเพิ่มขึ้น",
+		"opponents": "รู้จักคู่แข่งทุกคนที่เจอ",
+		"journal": "บันทึกการซ้อมและแมตช์\nในไม่กี่วิ",
+		"calendar": "ดูทุกวันที่คุณซ้อม"
+	},
+	"tr": {
+		"score": "Maçın skorunu sayı sayı tut",
+		"stats": "Galibiyet oranının artışını izle",
+		"opponents": "Her rakibini tanı",
+		"journal": "Antrenman ve maçı anında kaydet",
+		"calendar": "Tüm antrenman günlerini gör"
+	},
+	"uk": {
+		"score": "Рахуйте очки в матчі одне за одним",
+		"stats": "Стежте, як зростає відсоток перемог",
+		"opponents": "Знайте кожного свого суперника",
+		"journal": "Записуйте тренування й матчі за мить",
+		"calendar": "Переглядайте всі дні тренувань"
+	},
+	"vi": {
+		"score": "Ghi từng điểm trong trận đấu",
+		"stats": "Xem tỷ lệ thắng tăng dần",
+		"opponents": "Hiểu rõ từng đối thủ bạn gặp",
+		"journal": "Ghi buổi tập và trận đấu chỉ vài giây",
+		"calendar": "Xem tất cả những ngày bạn tập"
+	},
+	"zh-CN": {
+		"score": "比赛每一分都能随手记",
+		"stats": "看着你的胜率一步步提升",
+		"opponents": "了解交过手的每一位对手",
+		"journal": "训练和比赛\n几秒就能记下",
+		"calendar": "每个训练日都一目了然"
+	},
+	"zh-TW": {
+		"score": "比賽一分一分輕鬆記",
+		"stats": "看著自己的勝率一路提升",
+		"opponents": "認識交過手的每一位對手",
+		"journal": "訓練和比賽\n幾秒就能記錄",
+		"calendar": "每個訓練日一目了然"
+	}
+}

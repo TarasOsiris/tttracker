@@ -1,8 +1,12 @@
 package xyz.tleskiv.tt
 
 import android.graphics.Bitmap
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.test.core.app.takeScreenshot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -73,6 +77,11 @@ class StoreScreenshotTest {
 		idle()
 		capture(locale, "01-sessions")
 
+		showLastTournament()
+		capture(locale, "10-journal")
+		clickTag(TestTags.SESSIONS_TODAY)
+		idle()
+
 		clickTag(TestTags.SESSIONS_ADD)
 		waitForTag(TestTags.SCREEN_SESSION_FORM)
 		capture(locale, "02-sessionForm")
@@ -109,6 +118,18 @@ class StoreScreenshotTest {
 		clickTag(TestTags.TAB_SESSIONS)
 		idle()
 		capture(locale, "07-dark")
+	}
+
+	/// The days around today are half empty; the days from the last tournament on have results and training.
+	/// Each day is two rows, a header and one session or the empty text, because the showcase never has
+	/// two sessions on a day.
+	private fun showLastTournament() = with(composeTestRule) {
+		val listRangeDays = 365
+		val daysAgo = 5
+		val rowsPerDay = 2
+		onNode(hasScrollToIndexAction() and hasAnyDescendant(hasTestTag(TestTags.SESSION_ROW)))
+			.performScrollToIndex((listRangeDays - daysAgo) * rowsPerDay)
+		idle()
 	}
 
 	/// A match in its fourth game, scored through the service: the showcase needs the board, not 70 taps.

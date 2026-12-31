@@ -9,7 +9,7 @@ Do not apply them before a version with Live Score is in the store or in review.
 | `ios/<locale>/promotionalText.txt` | Live Score announcement | 28 locales |
 | `ios/<locale>/subtitle.txt`, `keywords.txt` | Scoreboard words | en-US, de-DE, es-ES, es-MX, it, pt-BR, ja, ko, zh-Hans, tr |
 | `play/<locale>/` | Short and full description with Live Score | 33 locales |
-| `screenshots/` | Five new frames for each language | See "Screenshots" |
+| `screenshots/` | Five new frames, captions in 24 languages | All locales. See "Screenshots" |
 
 The app name and the Google Play title do not change: they hold the #1 ranks.
 
@@ -44,19 +44,26 @@ To go back, use `../baseline-2026-12-31/`. For the subtitle and keywords, wait s
 
 ## Screenshots
 
-`screenshots/build.py` makes the frames from the raw captures of the app and the captions in `captions.json`.
+`screenshots/en-US/` holds the finished English set for both stores. `screenshots/build.py` makes the same five frames
+for all store locales (33 for Google Play, 28 for the App Store) from the raw captures and `captions.json`:
 
-1. Live Score: the scoreboard
-2. Win rate: the analytics screen
-3. Opponents
-4. The session list with match results
-5. The month view
+| Frame | Screen | Replaces in the live set |
+|---|---|---|
+| 1 | Live Score | "Track your table tennis training sessions!", a list with "No sessions" |
+| 2 | Win rate | The third image |
+| 3 | Opponents. The records are part of Pro, so the caption does not promise them | The sixth image |
+| 4 | Sessions with match results | "Add matches played", an empty form |
+| 5 | Month view | The fifth image |
 
-Frames 1 to 5 replace images 1 to 6 of the live set. Keep the live images "dark theme" and "settings" at the end.
+Keep the live images "dark theme" and "settings" at the end. The iPad images do not change.
 
-    tools/screenshots/capture_android.sh        # raw captures in build/screenshots/
-    tools/screenshots/capture_ios.sh
-    python3 marketing/aso/next-release/screenshots/build.py
+Take new captures on the release day, because the app can change before that:
+
+    tools/screenshots/capture_android.sh
+    tools/screenshots/capture_ios.sh iphone
+    python3 marketing/aso/next-release/screenshots/build.py     # writes build/store-screenshots/
+
+Upload the images by hand or with `asc` and `gplay`. `apply.py` does not upload images.
 
 ## What's New (English)
 

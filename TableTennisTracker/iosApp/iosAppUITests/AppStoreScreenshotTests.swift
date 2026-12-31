@@ -59,7 +59,7 @@ final class AppStoreScreenshotTests: XCTestCase {
         isPad
             ? ["01-sessions", "02-sessionForm", "03-analytics", "07-dark"]
             : ["01-sessions", "02-sessionForm", "03-analytics", "04-matchEditor",
-               "05-calendar", "06-opponents", "07-dark", "08-settings", "09-liveScore"]
+               "05-calendar", "06-opponents", "07-dark", "08-settings", "09-liveScore", "10-journal"]
     }
 
     override func setUp() {
@@ -101,6 +101,13 @@ final class AppStoreScreenshotTests: XCTestCase {
         // "Select a session" — half the screenshot saying nothing. Selecting today's session fills it.
         if isPad { tapFirstHittable("session.row") }
         capture(locale, "01-sessions")
+
+        if !isPad {
+            // The days around today are half empty; the week before has a tournament and training.
+            tap("calendar.previousPeriod")
+            capture(locale, "10-journal")
+            showSessionsAtToday()
+        }
 
         tap("sessions.add")
         waitFor("screen.sessionForm")

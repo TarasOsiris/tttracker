@@ -67,7 +67,7 @@ demo -e command clock -e hhmm 0941
 demo -e command battery -e plugged false -e level 100
 # `fully true` clears the "no internet" badge on the wifi glyph, and hiding the mobile radio keeps
 # a stray "3G" out of the shot — a store screenshot should not look like a bad connection.
-demo -e command network -e wifi show -e level 4
+demo -e command network -e wifi show -e level 4 -e fully true
 demo -e command network -e mobile hide
 demo -e command network -e fully true
 demo -e command notifications -e visible false
