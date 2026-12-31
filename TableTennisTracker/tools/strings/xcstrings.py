@@ -27,7 +27,8 @@ SOURCE_LANGUAGE = "en"
 # Android's `values-zh-rCN` and `values-zh-rTW` are Apple's `zh-CN` and `zh-TW`, which is what
 # knownRegions and CFBundleLocalizations already use. Apple resolves every Traditional preference
 # (`zh-Hant-HK`, `zh-Hant-MO`) onto `zh-TW`, so one catalog covers Hong Kong too.
-LANGUAGE_OVERRIDES = {"zh-rCN": "zh-CN", "zh-rTW": "zh-TW"}
+# Android reads Indonesian only from its old code, "in"; a values-id folder is never used.
+LANGUAGE_OVERRIDES = {"in": "id", "zh-rCN": "zh-CN", "zh-rTW": "zh-TW"}
 
 # Unreferenced anywhere in Kotlin. Kept in strings.xml (the Android UI owns that file) but not
 # carried onto iOS.

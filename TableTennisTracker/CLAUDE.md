@@ -403,7 +403,7 @@ iOS: `tools/strings/xcstrings.py` projects them onto `iosApp/Common/Resources/Sh
 
 Apostrophes must be escaped as `\'` — aapt rejects a bare `'` in a string resource.
 
-**Supported locales:** ar, cs, de, es, fr, hi, id, it, ja, ko, ms, nl, pl, pt, sv, th, tr, uk, vi, zh-rCN, zh-rTW
+**Supported locales:** ar, cs, de, es, fr, hi, in (Indonesian: Android does not read `values-id`), it, ja, ko, ms, nl, pl, pt, sv, th, tr, uk, vi, zh-rCN, zh-rTW
 
 **During development:**
 
