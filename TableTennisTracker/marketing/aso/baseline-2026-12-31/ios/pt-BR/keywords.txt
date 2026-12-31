@@ -1,0 +1,1 @@
+adversário,treinador,liga,torneio,vitórias,saque,raquete,exercícios,sets,caderno,estatísticas,jogos

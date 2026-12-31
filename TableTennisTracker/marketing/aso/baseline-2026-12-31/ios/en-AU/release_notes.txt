@@ -1,0 +1,3 @@
+• Set default duration, effort, session type and notes for new sessions in Settings.
+• See your win rate in the win/loss chart.
+• Open the website in your app language from Settings.

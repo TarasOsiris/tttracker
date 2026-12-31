@@ -1,0 +1,1 @@
+tracker,diary,notes,notebook,coach,league,tournament,opponent,practice,win rate,pingpong,tabletennis

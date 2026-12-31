@@ -1,0 +1,1 @@
+journal,tournoi,ligue,victoires,raquette,service,club,statistiques,classement,pointage,adversaires

@@ -1,0 +1,3 @@
+• Ayarlardan yeni antrenmanlar için varsayılan süre, efor, tür ve notları belirleyin.
+• Galibiyet/mağlubiyet grafiğinde kazanma oranınızı görün.
+• Ayarlardan web sitesini uygulama dilinizde açın.

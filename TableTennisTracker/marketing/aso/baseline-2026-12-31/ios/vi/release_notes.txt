@@ -1,0 +1,3 @@
+• Đặt thời lượng, mức gắng sức, loại và ghi chú mặc định cho buổi tập mới trong Cài đặt.
+• Xem tỷ lệ thắng trong biểu đồ thắng/thua.
+• Mở trang web bằng ngôn ngữ của ứng dụng từ Cài đặt.

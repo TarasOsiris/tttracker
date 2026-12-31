@@ -1,0 +1,3 @@
+• Tetapkan tempoh, tahap usaha, jenis dan nota lalai untuk sesi baharu dalam Tetapan.
+• Lihat peratus kemenangan dalam carta menang/kalah.
+• Buka laman web dalam bahasa apl melalui Tetapan.

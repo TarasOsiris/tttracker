@@ -1,0 +1,1 @@
+turnier,liga,verein,trainer,siegquote,aufschlag,doppel,übungen,bilanz,noppen,gegner,ergebnisse,ttr

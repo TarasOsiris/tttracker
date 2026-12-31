@@ -1,0 +1,3 @@
+• Atur durasi, tingkat usaha, jenis, dan catatan bawaan untuk sesi baru di Pengaturan.
+• Lihat persentase kemenangan di grafik menang/kalah.
+• Buka situs web dalam bahasa aplikasi dari Pengaturan.

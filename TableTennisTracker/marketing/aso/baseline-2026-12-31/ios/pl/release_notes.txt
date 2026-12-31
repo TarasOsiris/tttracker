@@ -1,0 +1,3 @@
+• Ustaw domyślny czas trwania, wysiłek, typ i notatki dla nowych treningów w ustawieniach.
+• Sprawdź procent wygranych na wykresie zwycięstw i porażek.
+• Otwórz stronę w języku aplikacji z ustawień.

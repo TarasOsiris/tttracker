@@ -1,0 +1,72 @@
+[
+ {
+  "type": "APP_IPHONE_65",
+  "images": [
+   {
+    "id": "e6edbc3a-d327-4925-a28c-26c58789040d",
+    "file": "01_iPhone 6.5_ Display Portrait_en-US.png",
+    "checksum": "97d45329eb63acd0ecb10fe172df412b"
+   },
+   {
+    "id": "ed06d29c-bb09-4122-beee-6b7c199098d9",
+    "file": "02_iPhone 6.5_ Display Portrait_en-US.png",
+    "checksum": "6210a29c35bf3d9fe7f9edac4cfcc29f"
+   },
+   {
+    "id": "bbde32da-699f-46d9-a3b1-fee5da7d6710",
+    "file": "03_iPhone 6.5_ Display Portrait_en-US.png",
+    "checksum": "7aaef337973d23cd491e6e3ee2a54178"
+   },
+   {
+    "id": "d21e86f5-7e3a-4b6d-9b13-a90e1254cd49",
+    "file": "04_iPhone 6.5_ Display Portrait_en-US.png",
+    "checksum": "a99cac951c33c58ee215c1b4d165affb"
+   },
+   {
+    "id": "7a61c1ff-8c36-43f9-951c-5838518b0981",
+    "file": "05_iPhone 6.5_ Display Portrait_en-US.png",
+    "checksum": "798e7ca50ec638da42311805bc72e64e"
+   },
+   {
+    "id": "2a3e43f9-e3d0-40e6-912b-6059045e67c1",
+    "file": "06_iPhone 6.5_ Display Portrait_en-US.png",
+    "checksum": "1c745d3f2b1ab344a0f31277fe2e21ed"
+   },
+   {
+    "id": "5c542a81-9a66-4ae8-a989-5e0788ea8424",
+    "file": "07_iPhone 6.5_ Display Portrait_en-US.png",
+    "checksum": "807317c82a1ff41f64bf15ab8e99931e"
+   },
+   {
+    "id": "03cf322b-fb2d-459c-bf6e-8a56318bf6a4",
+    "file": "08_iPhone 6.5_ Display Portrait_en-US.png",
+    "checksum": "97a7c7ef425ba88adaa35cec26e188ef"
+   }
+  ]
+ },
+ {
+  "type": "APP_IPAD_PRO_3GEN_129",
+  "images": [
+   {
+    "id": "61bce39e-c5f4-4d51-8464-d07545a59e84",
+    "file": "01_iPad 13_ Display Portrait_en-US.png",
+    "checksum": "67d2e750c91f3d7deb1d70e921dd9df0"
+   },
+   {
+    "id": "c0845d70-3b27-4b3a-9fbe-380a81bc28f3",
+    "file": "02_iPad 13_ Display Portrait_en-US.png",
+    "checksum": "ab103680d08aee2d50a7ed725a0d0e5f"
+   },
+   {
+    "id": "c513e425-50c4-4ed6-ad2c-38ba121e305a",
+    "file": "03_iPad 13_ Display Portrait_en-US.png",
+    "checksum": "b12b33fd721107c3c48143dcd7ab4a94"
+   },
+   {
+    "id": "364a3028-f487-487b-aef8-1b92fc3b0574",
+    "file": "04_iPad 13_ Display Portrait_en-US.png",
+    "checksum": "222f0b4d85b57a15c56dc2e5ab6a0e11"
+   }
+  ]
+ }
+]
