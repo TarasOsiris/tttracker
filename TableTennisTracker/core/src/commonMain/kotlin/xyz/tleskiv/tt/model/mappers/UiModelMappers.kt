@@ -1,7 +1,9 @@
 package xyz.tleskiv.tt.model.mappers
 
 import xyz.tleskiv.tt.data.model.Match
+import xyz.tleskiv.tt.data.model.Opponent
 import xyz.tleskiv.tt.data.model.TrainingSession
+import xyz.tleskiv.tt.livematch.LiveMatch
 import xyz.tleskiv.tt.service.MatchInput
 import xyz.tleskiv.tt.util.ext.day
 import xyz.tleskiv.tt.viewmodel.sessions.PendingMatch
@@ -40,6 +42,15 @@ fun Match.toPendingMatch(): PendingMatch = PendingMatch(
 	isRanked = isRanked,
 	competitionLevel = competitionLevel,
 	notes = notes
+)
+
+fun LiveMatch.toPendingMatch(opponent: Opponent?): PendingMatch = PendingMatch(
+	id = id,
+	opponentName = opponent?.name ?: opponentName.trim(),
+	opponentId = opponent?.id,
+	myGamesWon = score.myGames,
+	opponentGamesWon = score.opponentGames,
+	notes = gameScoresText()
 )
 
 fun PendingMatch.toMatchInput(): MatchInput = MatchInput(

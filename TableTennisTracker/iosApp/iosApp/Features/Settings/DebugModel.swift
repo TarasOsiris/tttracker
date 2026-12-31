@@ -25,15 +25,18 @@ final class DebugModel {
     @ObservationIgnored private let sessions: any TrainingSessionService
     @ObservationIgnored private let opponents: any OpponentService
     @ObservationIgnored private let reviewPrompt: any ReviewPromptService
+    @ObservationIgnored private let liveMatch: any LiveMatchService
 
     init(
         sessions: any TrainingSessionService = Services.sessions,
         opponents: any OpponentService = Services.opponents,
-        reviewPrompt: any ReviewPromptService = Services.reviewPrompt
+        reviewPrompt: any ReviewPromptService = Services.reviewPrompt,
+        liveMatch: any LiveMatchService = Services.liveMatch
     ) {
         self.sessions = sessions
         self.opponents = opponents
         self.reviewPrompt = reviewPrompt
+        self.liveMatch = liveMatch
     }
 
     func requestReviewAfterNextSession() async {
@@ -103,6 +106,11 @@ final class DebugModel {
 
         try? await ShowcaseSeeder(trainingSessionService: sessions, opponentService: opponents)
             .seed(languageTag: LocalizationController.shared.languageTag)
+    }
+
+    func startShowcaseMatch() {
+        ShowcaseSeeder(trainingSessionService: sessions, opponentService: opponents)
+            .startLiveMatch(liveMatchService: liveMatch)
     }
 
     private func matches(against roster: [(KotlinUuid, String)]) -> [MatchInput] {

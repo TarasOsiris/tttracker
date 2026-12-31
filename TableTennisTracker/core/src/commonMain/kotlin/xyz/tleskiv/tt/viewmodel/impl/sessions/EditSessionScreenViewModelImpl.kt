@@ -12,6 +12,7 @@ import xyz.tleskiv.tt.data.model.enums.SessionType
 import xyz.tleskiv.tt.di.components.AnalyticsService
 import xyz.tleskiv.tt.model.mappers.toMatchInput
 import xyz.tleskiv.tt.model.mappers.toPendingMatch
+import xyz.tleskiv.tt.service.LiveMatchService
 import xyz.tleskiv.tt.service.TrainingSessionService
 import xyz.tleskiv.tt.util.ext.day
 import xyz.tleskiv.tt.util.today
@@ -23,8 +24,10 @@ import kotlin.uuid.Uuid
 
 class EditSessionScreenViewModelImpl(
 	sessionId: String,
+	private val isFromLiveMatch: Boolean,
 	private val sessionService: TrainingSessionService,
-	private val analyticsService: AnalyticsService
+	private val analyticsService: AnalyticsService,
+	private val liveMatchService: LiveMatchService
 ) : EditSessionScreenViewModel() {
 	private val _uiState = MutableStateFlow(EditSessionUiState())
 	override val uiState: StateFlow<EditSessionUiState> = _uiState.asStateFlow()
@@ -53,6 +56,7 @@ class EditSessionScreenViewModelImpl(
 			isLinkedToHealth = session.healthWorkoutId != null
 
 			inputData.pendingMatches.value = session.matches.map { it.toPendingMatch() }
+			if (isFromLiveMatch) liveMatchService.draft()?.let { inputData.addMatch(it.match) }
 
 			_uiState.value = EditSessionUiState(isLoading = false)
 		}
@@ -78,6 +82,7 @@ class EditSessionScreenViewModelImpl(
 					isLinkedToHealth = isLinkedToHealth
 				)
 			)
+			liveMatchService.sessionSaved(inputData.pendingMatches.value.map { it.id })
 			onSuccess()
 		}
 	}

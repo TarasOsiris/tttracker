@@ -5,6 +5,9 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
 import kotlinx.datetime.toLocalDateTime
+import xyz.tleskiv.tt.livematch.LiveMatchFormat
+import xyz.tleskiv.tt.livematch.MatchSide
+import xyz.tleskiv.tt.service.LiveMatchService
 import xyz.tleskiv.tt.service.MatchInput
 import xyz.tleskiv.tt.service.OpponentService
 import xyz.tleskiv.tt.service.TrainingSessionService
@@ -66,6 +69,17 @@ class ShowcaseSeeder(
 					)
 				}
 			)
+		}
+	}
+
+	/// Leaves the match of the listing's scoreboard under way: two games to one, eight points to six.
+	/// Separate from [seed], because its banner would show over every other screenshot.
+	fun startLiveMatch(liveMatchService: LiveMatchService) {
+		liveMatchService.start(ShowcaseData.opponents.first().name, LiveMatchFormat(), MatchSide.ME)
+		ShowcaseData.liveMatchGames.forEach { game ->
+			val (leader, trailing) = if (game.mine > game.opponents) MatchSide.ME to game.opponents else MatchSide.OPPONENT to game.mine
+			repeat(trailing) { MatchSide.entries.forEach(liveMatchService::addPoint) }
+			repeat(maxOf(game.mine, game.opponents) - trailing) { liveMatchService.addPoint(leader) }
 		}
 	}
 

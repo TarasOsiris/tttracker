@@ -5,9 +5,6 @@ import Shared
 @MainActor
 @Observable
 final class MatchEditorModel {
-    /// How many name suggestions the Compose `OpponentField` offers.
-    private static let suggestionLimit = 5
-
     var opponentName: String
     var myGamesWon: Int
     var opponentGamesWon: Int
@@ -26,19 +23,7 @@ final class MatchEditorModel {
 
     var canSave: Bool { !opponentName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
-    /// Known opponents whose name contains what has been typed, minus an exact hit — once the name
-    /// matches there is nothing left to suggest.
-    var suggestions: [Opponent] {
-        let query = opponentName.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !query.isEmpty else { return Array(opponents.prefix(Self.suggestionLimit)) }
-        guard !opponents.contains(where: { $0.name.caseInsensitiveCompare(query) == .orderedSame }) else { return [] }
-        // `localizedStandardContains` is the Finder-style match: diacritic- and width-insensitive
-        // as well as caseless, so "jan" finds "Ján" across a roster spanning every app locale.
-        return opponents
-            .filter { $0.name.localizedStandardContains(query) }
-            .prefix(Self.suggestionLimit)
-            .map { $0 }
-    }
+    var suggestions: [Opponent] { opponents.suggestions(for: opponentName) }
 
     init(editing match: PendingMatch?, opponents service: any OpponentService = Services.opponents) {
         isEditing = match != nil

@@ -17,6 +17,7 @@ import xyz.tleskiv.tt.model.AppLocale
 import xyz.tleskiv.tt.model.AppThemeMode
 import xyz.tleskiv.tt.pro.ProModel
 import xyz.tleskiv.tt.repo.UserPreferencesRepository
+import xyz.tleskiv.tt.service.LiveMatchService
 import xyz.tleskiv.tt.service.OpponentService
 import xyz.tleskiv.tt.service.TrainingSessionService
 import xyz.tleskiv.tt.showcase.ShowcaseData
@@ -102,10 +103,28 @@ class StoreScreenshotTest {
 		capture(locale, "08-settings")
 		goBack(times = 2)
 
+		captureLiveScore(locale)
+
 		setTheme(AppThemeMode.DARK)
 		clickTag(TestTags.TAB_SESSIONS)
 		idle()
 		capture(locale, "07-dark")
+	}
+
+	/// A match in its fourth game, scored through the service: the showcase needs the board, not 70 taps.
+	private fun captureLiveScore(locale: String) = with(composeTestRule) {
+		val liveMatch: LiveMatchService = GlobalContext.get().get()
+		clickTag(TestTags.TAB_SESSIONS)
+		runOnUiThread {
+			ShowcaseSeeder(GlobalContext.get().get(), GlobalContext.get().get()).startLiveMatch(liveMatch)
+		}
+		waitForTag(TestTags.SESSIONS_LIVE_MATCH)
+		clickTag(TestTags.SESSIONS_LIVE_MATCH)
+		waitForTag(TestTags.LIVE_SCORE_MY_SIDE)
+		capture(locale, "09-liveScore")
+		goBack()
+		runOnUiThread { liveMatch.discard() }
+		idle()
 	}
 
 	// MARK: Data and preferences

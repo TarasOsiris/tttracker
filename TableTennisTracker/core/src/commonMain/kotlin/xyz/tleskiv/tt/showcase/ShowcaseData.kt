@@ -4,6 +4,7 @@ import xyz.tleskiv.tt.data.model.enums.CompetitionLevel
 import xyz.tleskiv.tt.data.model.enums.Handedness
 import xyz.tleskiv.tt.data.model.enums.PlayingStyle
 import xyz.tleskiv.tt.data.model.enums.SessionType
+import xyz.tleskiv.tt.livematch.GamePoints
 
 /// The dataset the App Store and Play Store screenshots are taken against.
 ///
@@ -25,6 +26,9 @@ object ShowcaseData {
 		ShowcaseOpponent("Amara Diallo", "Paris Elite", 1649.0, Handedness.LEFT, PlayingStyle.PIPS, null),
 		ShowcaseOpponent("Chen Wei", "Shanghai Blades", 2014.0, Handedness.RIGHT, PlayingStyle.ATTACKER, "Play wide to the forehand.")
 	)
+
+	/// The games of the match on the scoreboard, the last one still under way.
+	val liveMatchGames: List<GamePoints> = listOf(GamePoints(11, 8), GamePoints(9, 11), GamePoints(11, 6), GamePoints(8, 6))
 
 	/// Session notes per app language, indexed by [ShowcaseSession.note].
 	///

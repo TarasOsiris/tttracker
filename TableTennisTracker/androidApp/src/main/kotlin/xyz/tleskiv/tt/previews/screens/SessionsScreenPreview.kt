@@ -18,3 +18,19 @@ fun SessionsScreenPreview() {
 		SessionsScreen(topAppBarState = TopAppBarState(), viewModel = FakeSessionsScreenViewModel())
 	}
 }
+
+@Preview(showBackground = true)
+@Composable
+fun SessionsScreenFirstRunPreview() {
+	AppTheme {
+		SessionsScreen(topAppBarState = TopAppBarState(), viewModel = FakeSessionsScreenViewModel.empty())
+	}
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SessionsScreenLiveMatchPreview() {
+	AppTheme {
+		SessionsScreen(topAppBarState = TopAppBarState(), viewModel = FakeSessionsScreenViewModel.withLiveMatch())
+	}
+}

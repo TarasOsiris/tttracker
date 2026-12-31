@@ -10,6 +10,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import xyz.tleskiv.tt.deeplink.DeepLink
 import xyz.tleskiv.tt.pro.PaywallSource
+import xyz.tleskiv.tt.service.LiveMatchDraft
 import xyz.tleskiv.tt.ui.nav.TopLevelBackStack
 import xyz.tleskiv.tt.ui.nav.instantTransitionMetadata
 import xyz.tleskiv.tt.ui.nav.openDeepLink
@@ -20,6 +21,7 @@ import xyz.tleskiv.tt.ui.nav.routes.CreateSessionRoute
 import xyz.tleskiv.tt.ui.nav.routes.DebugRoute
 import xyz.tleskiv.tt.ui.nav.routes.EditSessionRoute
 import xyz.tleskiv.tt.ui.nav.routes.GeneralSettingsRoute
+import xyz.tleskiv.tt.ui.nav.routes.LiveScoreRoute
 import xyz.tleskiv.tt.ui.nav.routes.NAV_BAR_TAB_ROUTES
 import xyz.tleskiv.tt.ui.nav.routes.OpponentsRoute
 import xyz.tleskiv.tt.ui.nav.routes.SessionDetailsRoute
@@ -31,6 +33,7 @@ import xyz.tleskiv.tt.ui.screens.CreateSessionScreen
 import xyz.tleskiv.tt.ui.screens.DebugScreen
 import xyz.tleskiv.tt.ui.screens.EditSessionScreen
 import xyz.tleskiv.tt.ui.screens.GeneralSettingsScreen
+import xyz.tleskiv.tt.ui.screens.LiveScoreScreen
 import xyz.tleskiv.tt.ui.screens.OpponentsScreen
 import xyz.tleskiv.tt.ui.screens.SessionDetailsScreen
 import xyz.tleskiv.tt.ui.screens.SettingsScreen
@@ -72,14 +75,25 @@ fun TopNavDisplay(
 				is CreateSessionRoute -> NavEntry(key, metadata = modalEntryMetadata) {
 					CreateSessionScreen(
 						initialDate = key.initialDate,
-						onNavigateBack = { topLevelBackStack.pop(key) }
+						isFromLiveMatch = key.isFromLiveMatch,
+						onNavigateBack = { topLevelBackStack.pop(key) },
+						onSaved = { topLevelBackStack.popSaved(key) }
 					)
 				}
 
 				is EditSessionRoute -> NavEntry(key, metadata = instantTransitionMetadata) {
 					EditSessionScreen(
 						sessionId = key.sessionId,
-						onClose = { topLevelBackStack.pop(key) }
+						isFromLiveMatch = key.isFromLiveMatch,
+						onClose = { topLevelBackStack.pop(key) },
+						onSaved = { topLevelBackStack.popSaved(key) }
+					)
+				}
+
+				is LiveScoreRoute -> NavEntry(key, metadata = modalEntryMetadata) {
+					LiveScoreScreen(
+						onClose = { topLevelBackStack.pop(key) },
+						onSave = { draft -> topLevelBackStack.addOnTop(key, draft.toRoute()) }
 					)
 				}
 
@@ -125,6 +139,21 @@ fun TopNavDisplay(
 			}
 		}
 	)
+}
+
+private fun LiveMatchDraft.toRoute(): TopLevelRoute =
+	sessionId?.let { EditSessionRoute(it.toString(), isFromLiveMatch = true) }
+		?: CreateSessionRoute(date, isFromLiveMatch = true)
+
+/// A second tap while the first is still opening its screen must not open it twice.
+private fun SnapshotStateList<TopLevelRoute>.addOnTop(of: TopLevelRoute, route: TopLevelRoute) {
+	if (last() == of) add(route)
+}
+
+/// A saved session closes the scoreboard under its form too, since the match it held is now in the journal.
+private fun SnapshotStateList<TopLevelRoute>.popSaved(key: TopLevelRoute) {
+	if (last() == key) remove(LiveScoreRoute)
+	pop(key)
 }
 
 /// A second close from a screen already leaving must not pop the one beneath it, nor empty the stack.

@@ -9,6 +9,7 @@ import xyz.tleskiv.tt.di.components.LocaleApplier
 import xyz.tleskiv.tt.di.components.NativeInfoProvider
 import xyz.tleskiv.tt.repo.UserPreferencesRepository
 import xyz.tleskiv.tt.service.InsightsService
+import xyz.tleskiv.tt.service.LiveMatchService
 import xyz.tleskiv.tt.service.MatchService
 import xyz.tleskiv.tt.service.OpponentService
 import xyz.tleskiv.tt.service.ReviewPromptService
@@ -40,6 +41,7 @@ object IosServices : KoinComponent {
 	val insightsService: InsightsService get() = get()
 	val matchService: MatchService get() = get()
 	val userIdService: UserIdService get() = get()
+	val liveMatchService: LiveMatchService get() = get()
 	val reviewPromptService: ReviewPromptService get() = get()
 	val nativeInfoProvider: NativeInfoProvider get() = get()
 	val externalAppLauncher: ExternalAppLauncher get() = get()

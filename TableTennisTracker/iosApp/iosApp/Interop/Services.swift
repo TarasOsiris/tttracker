@@ -11,6 +11,7 @@ enum Services {
     static var sessionDefaults: any UserPreferencesService { IosServices.shared.userPreferencesService }
     static var trainingAnalytics: any TrainingAnalyticsService { IosServices.shared.trainingAnalyticsService }
     static var insights: any InsightsService { IosServices.shared.insightsService }
+    static var liveMatch: any LiveMatchService { IosServices.shared.liveMatchService }
     static var userId: any UserIdService { IosServices.shared.userIdService }
     static var reviewPrompt: any ReviewPromptService { IosServices.shared.reviewPromptService }
     static var deviceInfo: any NativeInfoProvider { IosServices.shared.nativeInfoProvider }

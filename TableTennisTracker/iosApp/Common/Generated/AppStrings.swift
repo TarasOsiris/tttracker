@@ -311,6 +311,12 @@ enum L {
 	/// Edit Match
 	static var editMatch: String { Localization.string("edit_match") }
 
+	/// Score a match point by point, or log today's training.
+	static var firstRunMessage: String { Localization.string("first_run_message") }
+
+	/// Start your table tennis journal
+	static var firstRunTitle: String { Localization.string("first_run_title") }
+
 	/// Left
 	static var handednessLeft: String { Localization.string("handedness_left") }
 
@@ -495,6 +501,90 @@ enum L {
 
 	/// Select language
 	static var languageSelectTitle: String { Localization.string("language_select_title") }
+
+	/// Score a Match
+	static var liveScoreAction: String { Localization.string("live_score_action") }
+
+	/// Add a point
+	static var liveScoreAddPoint: String { Localization.string("live_score_add_point") }
+
+	/// Best of (games)
+	static var liveScoreBestOf: String { Localization.string("live_score_best_of") }
+
+	/// Discard Match
+	static var liveScoreDiscard: String { Localization.string("live_score_discard") }
+
+	/// The score is not in your journal yet. This action cannot be undone.
+	static var liveScoreDiscardMessage: String { Localization.string("live_score_discard_message") }
+
+	/// Discard this match?
+	static var liveScoreDiscardTitle: String { Localization.string("live_score_discard_title") }
+
+	/// End Match
+	static var liveScoreEndMatch: String { Localization.string("live_score_end_match") }
+
+	/// First serve
+	static var liveScoreFirstServe: String { Localization.string("live_score_first_serve") }
+
+	/// Game %1$lld
+	static func liveScoreGameFormat(_ a1: Int) -> String {
+		Localization.format("live_score_game_format", a1)
+	}
+
+	/// Games won: %1$lld
+	static func liveScoreGamesWonFormat(_ a1: Int) -> String {
+		Localization.format("live_score_games_won_format", a1)
+	}
+
+	/// Match in progress
+	static var liveScoreInProgress: String { Localization.string("live_score_in_progress") }
+
+	/// Keep Playing
+	static var liveScoreKeepPlaying: String { Localization.string("live_score_keep_playing") }
+
+	/// The games are level. Finish one more game to save a result.
+	static var liveScoreLevelHint: String { Localization.string("live_score_level_hint") }
+
+	/// Match ended
+	static var liveScoreMatchEnded: String { Localization.string("live_score_match_ended") }
+
+	/// Add your opponent's name to save this match.
+	static var liveScoreNameHint: String { Localization.string("live_score_name_hint") }
+
+	/// Opponent (optional)
+	static var liveScoreOpponentOptional: String { Localization.string("live_score_opponent_optional") }
+
+	/// %1$@ won
+	static func liveScoreOpponentWon(_ a1: String) -> String {
+		Localization.format("live_score_opponent_won", a1)
+	}
+
+	/// Points per game
+	static var liveScorePointsPerGame: String { Localization.string("live_score_points_per_game") }
+
+	/// Resume
+	static var liveScoreResume: String { Localization.string("live_score_resume") }
+
+	/// Save to Journal
+	static var liveScoreSave: String { Localization.string("live_score_save") }
+
+	/// Serve
+	static var liveScoreServe: String { Localization.string("live_score_serve") }
+
+	/// Start Match
+	static var liveScoreStart: String { Localization.string("live_score_start") }
+
+	/// Swap sides
+	static var liveScoreSwapSides: String { Localization.string("live_score_swap_sides") }
+
+	/// Live Score
+	static var liveScoreTitle: String { Localization.string("live_score_title") }
+
+	/// Undo
+	static var liveScoreUndo: String { Localization.string("live_score_undo") }
+
+	/// You won!
+	static var liveScoreYouWon: String { Localization.string("live_score_you_won") }
 
 	/// L
 	static var matchLoss: String { Localization.string("match_loss") }

@@ -62,6 +62,18 @@ enum KotlinFlow {
         }
     }
 
+    /// `observe` for a flow that emits null when there is nothing to show.
+    @discardableResult
+    static func observeOptional<T>(
+        _ flow: AnyKotlinFlow,
+        as _: T.Type = T.self,
+        onEach: @escaping @MainActor (T?) -> Void
+    ) -> FlowSubscription {
+        FlowObserverKt.observeNullable(flow) { erased in
+            MainActor.assumeIsolated { onEach(erased as? T) }
+        }
+    }
+
     /// Kotlin `Boolean` arrives boxed. Going through `KotlinBoolean` rather than `as? Bool` keeps
     /// the cast honest — `NSNumber as? Bool` succeeds for any numeric value.
     @discardableResult

@@ -7,6 +7,7 @@ import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
 import xyz.tleskiv.tt.data.model.enums.SessionType
+import xyz.tleskiv.tt.livematch.LiveMatch
 import xyz.tleskiv.tt.util.today
 import xyz.tleskiv.tt.viewmodel.sessions.SessionsScreenViewModel
 import kotlin.uuid.ExperimentalUuidApi
@@ -14,9 +15,12 @@ import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
 class FakeSessionsScreenViewModel(
-	sessions: Map<LocalDate, List<SessionUiModel>> = createSampleSessions()
+	sessions: Map<LocalDate, List<SessionUiModel>> = createSampleSessions(),
+	liveMatch: LiveMatch? = null
 ) : SessionsScreenViewModel() {
 	override val sessions: StateFlow<Map<LocalDate, List<SessionUiModel>>> = MutableStateFlow(sessions)
+	override val isJournalEmpty: StateFlow<Boolean> = MutableStateFlow(sessions.isEmpty())
+	override val liveMatch: StateFlow<LiveMatch?> = MutableStateFlow(liveMatch)
 	override val firstDayOfWeek: StateFlow<DayOfWeek> = MutableStateFlow(DayOfWeek.MONDAY)
 	override val highlightCurrentDay: StateFlow<Boolean> = MutableStateFlow(true)
 	override val inputData: InputData = InputData()
@@ -56,6 +60,7 @@ class FakeSessionsScreenViewModel(
 				}.toMap()
 		}
 
+		fun withLiveMatch() = FakeSessionsScreenViewModel(liveMatch = FakeLiveScoreScreenViewModel.sampleMatch())
 		fun withData() = FakeSessionsScreenViewModel(createSampleSessions())
 		fun empty() = FakeSessionsScreenViewModel(emptyMap())
 	}

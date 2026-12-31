@@ -8,8 +8,9 @@ struct AddSessionButton: View {
     private static let diameter: CGFloat = 56
     private static let margin: CGFloat = 16
 
-    /// How much the list must leave below its last row for that row to scroll out from under it.
-    static let clearance = diameter + margin * 2
+    /// How much the list must leave below its last row for that row to scroll out from under it and
+    /// under the score button above it.
+    static let clearance = diameter + margin * 2 + ScoreMatchButton.diameter
 
     var body: some View {
         button

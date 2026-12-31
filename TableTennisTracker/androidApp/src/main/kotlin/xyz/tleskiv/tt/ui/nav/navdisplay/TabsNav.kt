@@ -36,6 +36,7 @@ import xyz.tleskiv.tt.ui.nav.instantTransitionMetadata
 import xyz.tleskiv.tt.ui.nav.routes.AnalyticsRoute
 import xyz.tleskiv.tt.ui.nav.routes.CoreAppRoute
 import xyz.tleskiv.tt.ui.nav.routes.CreateSessionRoute
+import xyz.tleskiv.tt.ui.nav.routes.LiveScoreRoute
 import xyz.tleskiv.tt.ui.nav.routes.NAV_BAR_TAB_ROUTES
 import xyz.tleskiv.tt.ui.nav.routes.NavBarTabLevelRoute
 import xyz.tleskiv.tt.ui.nav.routes.SessionDetailsRoute
@@ -112,6 +113,9 @@ fun TabsNavDisplay(
 							},
 							onAddSession = { selectedDate ->
 								topLevelBackStack.add(CreateSessionRoute(selectedDate))
+							},
+							onScoreMatch = {
+								if (topLevelBackStack.lastOrNull() == CoreAppRoute) topLevelBackStack.add(LiveScoreRoute)
 							},
 							topAppBarState = currentTopAppBarState
 						)

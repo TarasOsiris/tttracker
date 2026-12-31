@@ -24,3 +24,10 @@ fun <T : Any> Flow<T>.observe(onEach: (T) -> Unit): Cancellable {
 	scope.launch { collect { onEach(it) } }
 	return Cancellable(scope)
 }
+
+/** [observe] for a flow whose null means "nothing there", which Swift must be told about too. */
+fun <T : Any> Flow<T?>.observeNullable(onEach: (T?) -> Unit): Cancellable {
+	val scope = CoroutineScope(Dispatchers.Main.immediate)
+	scope.launch { collect { onEach(it) } }
+	return Cancellable(scope)
+}

@@ -20,6 +20,7 @@ import xyz.tleskiv.tt.viewmodel.impl.dialogs.AddOpponentDialogViewModelImpl
 import xyz.tleskiv.tt.viewmodel.impl.dialogs.EditOpponentDialogViewModelImpl
 import xyz.tleskiv.tt.viewmodel.impl.health.HealthWorkoutPickerViewModelImpl
 import xyz.tleskiv.tt.viewmodel.impl.health.SessionHealthViewModelImpl
+import xyz.tleskiv.tt.viewmodel.impl.livematch.LiveScoreScreenViewModelImpl
 import xyz.tleskiv.tt.viewmodel.impl.sessions.CreateSessionScreenViewModelImpl
 import xyz.tleskiv.tt.viewmodel.impl.sessions.EditSessionScreenViewModelImpl
 import xyz.tleskiv.tt.viewmodel.impl.sessions.SessionDetailsScreenViewModelImpl
@@ -27,6 +28,7 @@ import xyz.tleskiv.tt.viewmodel.impl.sessions.SessionsScreenViewModelImpl
 import xyz.tleskiv.tt.viewmodel.impl.settings.DataExportViewModelImpl
 import xyz.tleskiv.tt.viewmodel.impl.settings.GeneralSettingsScreenViewModelImpl
 import xyz.tleskiv.tt.viewmodel.impl.settings.OpponentsScreenViewModelImpl
+import xyz.tleskiv.tt.viewmodel.livematch.LiveScoreScreenViewModel
 import xyz.tleskiv.tt.viewmodel.sessions.CreateSessionScreenViewModel
 import xyz.tleskiv.tt.viewmodel.sessions.EditSessionScreenViewModel
 import xyz.tleskiv.tt.viewmodel.sessions.PendingMatch
@@ -41,13 +43,18 @@ val viewModelModule = module {
 	viewModelOf(::SessionsScreenViewModelImpl) bind SessionsScreenViewModel::class
 	viewModelOf(::AnalyticsScreenViewModelImpl) bind AnalyticsScreenViewModel::class
 	viewModel<CreateSessionScreenViewModel> { params ->
-		CreateSessionScreenViewModelImpl(params.getOrNull<LocalDate>(), get(), get(), get(), get(), get())
+		CreateSessionScreenViewModelImpl(
+			params.getOrNull<LocalDate>(), params.getOrNull<Boolean>() ?: false, get(), get(), get(), get(), get(), get()
+		)
 	}
 	viewModel<HealthWorkoutPickerViewModel> { params ->
 		HealthWorkoutPickerViewModelImpl(params.getOrNull<HealthWorkoutPickerViewModel.Target>(), get(), get())
 	}
 	viewModel<SessionHealthViewModel> { params -> SessionHealthViewModelImpl(params.get<String>(), get(), get(), get()) }
-	viewModelOf(::EditSessionScreenViewModelImpl) bind EditSessionScreenViewModel::class
+	viewModel<EditSessionScreenViewModel> { params ->
+		EditSessionScreenViewModelImpl(params.get<String>(), params.getOrNull<Boolean>() ?: false, get(), get(), get())
+	}
+	viewModelOf(::LiveScoreScreenViewModelImpl) bind LiveScoreScreenViewModel::class
 	viewModelOf(::SessionDetailsScreenViewModelImpl) bind SessionDetailsScreenViewModel::class
 	viewModelOf(::GeneralSettingsScreenViewModelImpl) bind GeneralSettingsScreenViewModel::class
 	viewModelOf(::OpponentsScreenViewModelImpl) bind OpponentsScreenViewModel::class

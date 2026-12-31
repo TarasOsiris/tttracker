@@ -30,6 +30,9 @@ final class SessionFormModel {
     /// Whether the session being edited is linked to a workout, which keeps its values out of analytics.
     @ObservationIgnored private var isLinkedToHealth = false
 
+    /// A match session is mostly its matches, so the form asks for them right after the type.
+    var putsMatchesFirst: Bool { kind.kotlin.isMatchBased }
+
     var durationMinutes: Int { Int(duration.rounded()) }
     var rpe: Int { Int(intensity.rounded()) }
 
@@ -43,8 +46,9 @@ final class SessionFormModel {
 
     let isEditing: Bool
 
-    /// Linking an existing session is done from its details, so only a new one imports.
-    var canImportFromHealth: Bool { !isEditing && health.isAvailable }
+    /// Linking an existing session is done from its details, so only a new one imports. A scored match
+    /// already brings its day and duration, and the form shows it first.
+    var canImportFromHealth: Bool { !isEditing && !isFromLiveMatch && health.isAvailable }
 
     var canSave: Bool { Self.durationRange.contains(durationMinutes) && !isSaving }
 
@@ -54,15 +58,21 @@ final class SessionFormModel {
     @ObservationIgnored private let analytics: any AnalyticsService
     @ObservationIgnored private let reviewPrompt: any ReviewPromptService
     @ObservationIgnored private let health: HealthStore
+    @ObservationIgnored private let liveMatch: any LiveMatchService
+
+    /// Whether the form opens with the match from the Live Score screen filled in.
+    @ObservationIgnored private let isFromLiveMatch: Bool
 
     init(
         sessionId: String? = nil,
         day: Date = .now,
+        isFromLiveMatch: Bool = false,
         sessions: any TrainingSessionService = Services.sessions,
         defaults: any UserPreferencesService = Services.sessionDefaults,
         analytics: any AnalyticsService = Services.analytics,
         reviewPrompt: any ReviewPromptService = Services.reviewPrompt,
-        health: HealthStore = .shared
+        health: HealthStore = .shared,
+        liveMatch: any LiveMatchService = Services.liveMatch
     ) {
         // Resolve the id once, so an unparseable one cannot fall through to the create path and add
         // a second session instead of editing the one that was tapped.
@@ -75,9 +85,21 @@ final class SessionFormModel {
         self.analytics = analytics
         self.reviewPrompt = reviewPrompt
         self.health = health
+        self.liveMatch = liveMatch
+        self.isFromLiveMatch = isFromLiveMatch
     }
 
     func load() async {
+        await loadSession()
+        guard isFromLiveMatch, let draft = try? await liveMatch.draft() else { return }
+        if !isEditing {
+            kind = .matchPlay
+            duration = Double(draft.durationMinutes)
+        }
+        upsert(PendingMatch(draft.match))
+    }
+
+    private func loadSession() async {
         guard let editing else { return await seedFromDefaults() }
         if let session = try? await sessions.getSessionById(id: editing), let item = SessionItem(session) {
             day = item.day
@@ -126,6 +148,7 @@ final class SessionFormModel {
                 if healthWorkout != nil { analytics.capture(event: "health_workout_imported", properties: nil) }
                 try? await reviewPrompt.recordSessionCreated()
             }
+            liveMatch.sessionSaved(matchIds: matches.map(\.id))
             return true
         } catch {
             isSaving = false
@@ -133,7 +156,6 @@ final class SessionFormModel {
             return false
         }
     }
-
 
     /// Fills the form from a workout: its day and length, and the effort rated on Apple Watch as RPE.
     func importWorkout(_ workout: HealthWorkout) async {

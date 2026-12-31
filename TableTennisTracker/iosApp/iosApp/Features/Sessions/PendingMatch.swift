@@ -63,6 +63,21 @@ extension PendingMatch {
         )
     }
 
+    /// The match scored on the Live Score screen, already linked to its opponent by `:core`.
+    init(_ match: Shared.PendingMatch) {
+        self.init(
+            id: match.id,
+            opponentName: match.opponentName,
+            opponentId: match.opponentId?.stringId,
+            myGamesWon: Int(match.myGamesWon),
+            opponentGamesWon: Int(match.opponentGamesWon),
+            isDoubles: match.isDoubles,
+            isRanked: match.isRanked,
+            competition: Competition(match.competitionLevel),
+            notes: match.notes
+        )
+    }
+
     /// Every argument is passed explicitly: `MatchInput`'s four Kotlin defaults do not survive the
     /// Objective-C export.
     var input: MatchInput {

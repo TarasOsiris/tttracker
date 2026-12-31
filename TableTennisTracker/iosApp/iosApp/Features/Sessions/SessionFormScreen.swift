@@ -10,8 +10,10 @@ struct SessionFormScreen: View {
     /// Called once the session has been stored, just before the sheet dismisses itself.
     private let onSave: () -> Void
 
-    init(sessionId: String? = nil, day: Date, onSave: @escaping () -> Void = {}) {
-        _model = StateModel(wrappedValue: SessionFormModel(sessionId: sessionId, day: day))
+    init(sessionId: String? = nil, day: Date, isFromLiveMatch: Bool = false, onSave: @escaping () -> Void = {}) {
+        _model = StateModel(
+            wrappedValue: SessionFormModel(sessionId: sessionId, day: day, isFromLiveMatch: isFromLiveMatch)
+        )
         self.onSave = onSave
     }
 
@@ -25,9 +27,10 @@ struct SessionFormScreen: View {
                     dateSection
                     durationSection
                     typeSection
+                    if model.putsMatchesFirst { matchesSection }
                     rpeSection
                     notesSection
-                    matchesSection
+                    if !model.putsMatchesFirst { matchesSection }
                 }
             }
             .accessibilityIdentifier("screen.sessionForm")

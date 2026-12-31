@@ -1,5 +1,6 @@
 package xyz.tleskiv.tt.ui.widgets.fields
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,7 +32,8 @@ fun OpponentField(
 	opponentName: String,
 	selectedOpponentId: Uuid?,
 	opponents: List<Opponent>,
-	onOpponentSelected: (name: String, id: Uuid?) -> Unit
+	onOpponentSelected: (name: String, id: Uuid?) -> Unit,
+	@StringRes labelRes: Int = R.string.label_opponent
 ) {
 	var expanded by remember { mutableStateOf(false) }
 
@@ -44,7 +46,7 @@ fun OpponentField(
 	}
 
 	Column {
-		FieldLabel(R.string.label_opponent)
+		FieldLabel(labelRes)
 		Spacer(modifier = Modifier.height(8.dp))
 		ExposedDropdownMenuBox(
 			expanded = expanded && filteredOpponents.isNotEmpty(),

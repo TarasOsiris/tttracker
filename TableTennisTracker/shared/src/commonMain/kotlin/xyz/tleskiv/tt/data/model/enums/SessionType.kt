@@ -9,6 +9,9 @@ enum class SessionType(val dbValue: String) {
 	FREE_PLAY("free_play"),
 	OTHER("other");
 
+	/** Sessions that consist of matches: the form asks for them first, and a scored match joins them. */
+	val isMatchBased: Boolean get() = this == MATCH_PLAY || this == TOURNAMENT
+
 	companion object {
 		fun fromDb(value: String): SessionType =
 			entries.firstOrNull { it.dbValue == value }

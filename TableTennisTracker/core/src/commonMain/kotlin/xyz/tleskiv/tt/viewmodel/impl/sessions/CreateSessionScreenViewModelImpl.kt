@@ -7,10 +7,12 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import xyz.tleskiv.tt.analytics.sessionEventProperties
+import xyz.tleskiv.tt.data.model.enums.SessionType
 import xyz.tleskiv.tt.di.components.AnalyticsService
 import xyz.tleskiv.tt.di.components.HealthDataSource
 import xyz.tleskiv.tt.health.HealthWorkout
 import xyz.tleskiv.tt.model.mappers.toMatchInput
+import xyz.tleskiv.tt.service.LiveMatchService
 import xyz.tleskiv.tt.service.ReviewPromptService
 import xyz.tleskiv.tt.service.TrainingSessionService
 import xyz.tleskiv.tt.service.UserPreferencesService
@@ -20,16 +22,18 @@ import xyz.tleskiv.tt.viewmodel.sessions.PendingMatch
 
 class CreateSessionScreenViewModelImpl(
 	date: LocalDate?,
+	private val isFromLiveMatch: Boolean,
 	private val sessionService: TrainingSessionService,
 	private val preferencesService: UserPreferencesService,
 	private val analyticsService: AnalyticsService,
 	private val healthDataSource: HealthDataSource,
-	private val reviewPromptService: ReviewPromptService
+	private val reviewPromptService: ReviewPromptService,
+	private val liveMatchService: LiveMatchService
 ) : CreateSessionScreenViewModel() {
 	private val _startDate = date ?: today()
 	override val initialDate: LocalDate = _startDate
 	override val inputData = InputData(viewModelScope, _startDate)
-	override val canImportFromHealth: Boolean get() = healthDataSource.isAvailable
+	override val canImportFromHealth: Boolean get() = healthDataSource.isAvailable && !isFromLiveMatch
 
 	init {
 		viewModelScope.launch {
@@ -38,7 +42,16 @@ class CreateSessionScreenViewModelImpl(
 			inputData.rpeValue.value = prefs.defaultRpe
 			inputData.selectedSessionType.value = prefs.defaultSessionType
 			inputData.notes.value = prefs.defaultNotes
+			if (isFromLiveMatch) fillFromLiveMatch()
 		}
+	}
+
+	private suspend fun fillFromLiveMatch() {
+		val draft = liveMatchService.draft() ?: return
+		inputData.selectedDate.value = draft.date
+		inputData.durationMinutes.value = draft.durationMinutes
+		inputData.selectedSessionType.value = SessionType.MATCH_PLAY
+		inputData.addMatch(draft.match)
 	}
 
 	/** Set by the first Save, so a double tap cannot add the session (and its matches) twice. */
@@ -67,6 +80,7 @@ class CreateSessionScreenViewModelImpl(
 				)
 			)
 			if (inputData.healthWorkout.value != null) analyticsService.capture("health_workout_imported")
+			liveMatchService.sessionSaved(inputData.pendingMatches.value.map { it.id })
 			reviewPromptService.recordSessionCreated()
 			onSuccess()
 		}

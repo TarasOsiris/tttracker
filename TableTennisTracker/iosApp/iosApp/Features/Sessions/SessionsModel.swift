@@ -12,6 +12,12 @@ final class SessionsModel {
     private(set) var firstWeekday = WeekStart.monday.firstWeekday
     private(set) var highlightsToday = true
 
+    /// True once the journal has loaded and holds no session, so the first-run card never flashes on launch.
+    private(set) var isJournalEmpty = false
+
+    /// The match being scored point by point, if any.
+    private(set) var liveMatch: LiveMatch?
+
     /// Every day the list renders, oldest first, and the day it is centred on.
     ///
     /// Both are rebuilt by `refreshToday()` rather than fixed at construction: the model outlives a
@@ -29,7 +35,8 @@ final class SessionsModel {
     init(
         sessions: any TrainingSessionService = Services.sessions,
         preferences: any UserPreferencesRepository = Services.preferences,
-        reviewPrompt: any ReviewPromptService = Services.reviewPrompt
+        reviewPrompt: any ReviewPromptService = Services.reviewPrompt,
+        liveMatch: any LiveMatchService = Services.liveMatch
     ) {
         self.reviewPrompt = reviewPrompt
         refreshToday()
@@ -40,7 +47,11 @@ final class SessionsModel {
                 // sessions in undefined order, so sort by creation to keep rows from swapping.
                 let grouped = Dictionary(grouping: all.compactMap(SessionItem.init), by: \.day)
                 self?.sessionsByDay = grouped.mapValues { $0.sorted { $0.createdAt < $1.createdAt } }
+                self?.isJournalEmpty = all.isEmpty
             }
+        )
+        subscriptions.insert(
+            KotlinFlow.observeOptional(liveMatch.match, as: LiveMatch.self) { [weak self] in self?.liveMatch = $0 }
         )
         subscriptions.insert(
             KotlinFlow.observe(preferences.weekStartDay, as: Shared.WeekStartDay.self) { [weak self] in

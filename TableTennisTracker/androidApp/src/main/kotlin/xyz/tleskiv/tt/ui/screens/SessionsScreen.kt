@@ -95,6 +95,10 @@ import xyz.tleskiv.tt.ui.nav.navdisplay.TopAppBarState
 import xyz.tleskiv.tt.ui.widgets.AddFab
 import xyz.tleskiv.tt.ui.widgets.FabListBottomPadding
 import xyz.tleskiv.tt.ui.widgets.SessionListItem
+import xyz.tleskiv.tt.ui.widgets.livescore.FirstRunCard
+import xyz.tleskiv.tt.ui.widgets.livescore.LiveMatchBanner
+import xyz.tleskiv.tt.ui.widgets.livescore.ScoreMatchFab
+import xyz.tleskiv.tt.ui.widgets.livescore.ScoreMatchFabHeight
 import xyz.tleskiv.tt.util.ext.displayText
 import xyz.tleskiv.tt.util.ext.formatDateHeader
 import xyz.tleskiv.tt.util.ext.formatMonthYear
@@ -110,11 +114,14 @@ private const val MAX_DAY_DOTS = 4
 fun SessionsScreen(
 	onNavigateToDetails: (String) -> Unit = {},
 	onAddSession: (LocalDate) -> Unit = {},
+	onScoreMatch: () -> Unit = {},
 	topAppBarState: TopAppBarState,
 	viewModel: SessionsScreenViewModel = koinViewModel()
 ) {
 	val inputData = viewModel.inputData
 	val sessionsByDate by viewModel.sessions.collectAsStateWithLifecycle()
+	val isJournalEmpty by viewModel.isJournalEmpty.collectAsStateWithLifecycle()
+	val liveMatch by viewModel.liveMatch.collectAsStateWithLifecycle()
 	val firstDayOfWeek by viewModel.firstDayOfWeek.collectAsStateWithLifecycle()
 	val highlightCurrentDay by viewModel.highlightCurrentDay.collectAsStateWithLifecycle()
 
@@ -250,22 +257,37 @@ fun SessionsScreen(
 				isLandscape = isLandscape
 			)
 
+			liveMatch?.let {
+				LiveMatchBanner(
+					match = it,
+					onClick = onScoreMatch,
+					endPadding = if (isLandscape) FabListBottomPadding else 0.dp
+				)
+			}
+
 			SessionsListContent(
 				currentDate = inputData.currentDate,
 				startDate = inputData.startDate,
 				listState = listState,
 				sessionsByDate = sessionsByDate,
-				onNavigateToDetails = onNavigateToDetails
+				onNavigateToDetails = onNavigateToDetails,
+				firstRunCard = if (isJournalEmpty && liveMatch == null) {
+					{
+						FirstRunCard(
+							onScoreMatch = onScoreMatch,
+							onAddSession = { onAddSession(inputData.currentDate) },
+							modifier = Modifier.padding(16.dp)
+						)
+					}
+				} else null
 			)
 		}
 
-		AddFab(
-			onClick = { onAddSession(selectedDate) },
-			icon = ImageVector.vectorResource(R.drawable.ic_add),
-			contentDescription = R.string.action_add_session,
-			containerColor = MaterialTheme.colorScheme.primary,
-			contentColor = MaterialTheme.colorScheme.onPrimary,
-			modifier = Modifier.align(Alignment.BottomEnd).testTag(TestTags.SESSIONS_ADD)
+		SessionsFabs(
+			isLandscape = isLandscape,
+			onScoreMatch = onScoreMatch.takeIf { liveMatch == null },
+			onAddSession = { onAddSession(selectedDate) },
+			modifier = Modifier.align(Alignment.BottomEnd)
 		)
 	}
 }
@@ -537,20 +559,52 @@ private fun SessionTypeDots(sessions: List<SessionUiModel>, isSelected: Boolean)
 	}
 }
 
+/** Side by side in landscape, where a stack would reach up over the calendar. */
+@Composable
+private fun SessionsFabs(
+	isLandscape: Boolean,
+	onScoreMatch: (() -> Unit)?,
+	onAddSession: () -> Unit,
+	modifier: Modifier = Modifier
+) {
+	val addFab: @Composable () -> Unit = {
+		AddFab(
+			onClick = onAddSession,
+			icon = ImageVector.vectorResource(R.drawable.ic_add),
+			contentDescription = R.string.action_add_session,
+			containerColor = MaterialTheme.colorScheme.primary,
+			contentColor = MaterialTheme.colorScheme.onPrimary,
+			modifier = Modifier.testTag(TestTags.SESSIONS_ADD)
+		)
+	}
+	if (isLandscape) {
+		Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+			onScoreMatch?.let { ScoreMatchFab(onClick = it) }
+			addFab()
+		}
+	} else {
+		Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+			onScoreMatch?.let { ScoreMatchFab(onClick = it) }
+			addFab()
+		}
+	}
+}
+
 @Composable
 private fun SessionsListContent(
 	currentDate: LocalDate,
 	startDate: LocalDate,
 	listState: LazyListState,
 	sessionsByDate: Map<LocalDate, List<SessionUiModel>>,
-	onNavigateToDetails: (String) -> Unit
+	onNavigateToDetails: (String) -> Unit,
+	firstRunCard: (@Composable () -> Unit)?
 ) {
 	val totalDays = remember { DATE_LIST_RANGE_DAYS * 2 + 1 }
 
 	LazyColumn(
 		state = listState,
 		modifier = Modifier.fillMaxSize(),
-		contentPadding = PaddingValues(bottom = FabListBottomPadding)
+		contentPadding = PaddingValues(bottom = FabListBottomPadding + ScoreMatchFabHeight)
 	) {
 		for (dayOffset in 0 until totalDays) {
 			val date = startDate.plus(DatePeriod(days = dayOffset))
@@ -559,7 +613,8 @@ private fun SessionsListContent(
 				date = date,
 				currentDate = currentDate,
 				sessions = sessions,
-				onSessionClick = onNavigateToDetails
+				onSessionClick = onNavigateToDetails,
+				emptyContent = firstRunCard.takeIf { date == currentDate } ?: { NoSessionsPlaceholder() }
 			)
 		}
 	}
@@ -569,7 +624,8 @@ private fun LazyListScope.dateSection(
 	date: LocalDate,
 	currentDate: LocalDate,
 	sessions: List<SessionUiModel>,
-	onSessionClick: (String) -> Unit
+	onSessionClick: (String) -> Unit,
+	emptyContent: @Composable () -> Unit
 ) {
 	stickyHeader(key = "header-${date.toEpochDays()}") {
 		DateHeader(date = date, currentDate = currentDate)
@@ -577,7 +633,7 @@ private fun LazyListScope.dateSection(
 
 	if (sessions.isEmpty()) {
 		item(key = "empty-${date.toEpochDays()}") {
-			NoSessionsPlaceholder()
+			emptyContent()
 		}
 	} else {
 		items(

@@ -31,14 +31,12 @@ struct SessionsScreen: View {
 
     @State private var isCalendarExpanded = false
 
-    /// Owned by the tab, so a deep link from a widget can raise the sheet on a day of its own
-    /// choosing rather than on whichever day the list is parked at.
+    /// The create form and the scoreboard this screen opens. The tab presents them.
     @Binding var newSession: NewSessionTarget?
+    @Binding var showsLiveScore: Bool
 
-    /// Set by the create form once it has stored a session; turned into `asksForReview` only after the
-    /// sheet has fully gone, so a cancelled form never asks.
-    @State private var didCreateSession = false
-    @State private var asksForReview = false
+    /// Raised by the tab once a new session is stored and its form has fully gone.
+    @Binding var asksForReview: Bool
 
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.requestReview) private var requestReview
@@ -47,11 +45,15 @@ struct SessionsScreen: View {
         model: SessionsModel,
         selectedSession: Binding<String?>,
         newSession: Binding<NewSessionTarget?>,
+        showsLiveScore: Binding<Bool>,
+        asksForReview: Binding<Bool>,
         startsExpanded: Bool = false
     ) {
         self.model = model
         _selectedSession = selectedSession
         _newSession = newSession
+        _showsLiveScore = showsLiveScore
+        _asksForReview = asksForReview
         _isCalendarExpanded = State(initialValue: startsExpanded)
     }
 
@@ -59,16 +61,19 @@ struct SessionsScreen: View {
         VStack(spacing: 0) {
             SessionCalendar(model: model, selection: selection, isExpanded: $isCalendarExpanded)
             Divider()
+            if let match = model.liveMatch {
+                LiveMatchBanner(match: match) { showsLiveScore = true }
+            }
             dayList
                 .overlay(alignment: .bottomTrailing) {
-                    AddSessionButton { create(on: topDay ?? model.today) }
+                    VStack(spacing: 0) {
+                        if model.liveMatch == nil { ScoreMatchButton { showsLiveScore = true } }
+                        AddSessionButton { create(on: topDay ?? model.today) }
+                    }
                 }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { model.refreshToday() }
-        }
-        .sheet(item: $newSession, onDismiss: sessionFormDidDismiss) { target in
-            SessionFormScreen(day: target.day) { didCreateSession = true }
         }
         // Keyed on the scene phase too, so leaving the app during the wait cancels the ask.
         .task(id: asksForReview && scenePhase == .active) {
@@ -97,18 +102,14 @@ struct SessionsScreen: View {
 
     private func create(on day: Date) { newSession = NewSessionTarget(day: day) }
 
-    private func sessionFormDidDismiss() {
-        asksForReview = didCreateSession
-        didCreateSession = false
-    }
-
     /// A moment after the form has closed, and only over the list itself: never once the app has left
     /// the foreground, while another sheet is up, or more often than the policy in `:core` allows.
     private func askForReviewIfDue() async {
         guard asksForReview else { return }
         defer { asksForReview = false }
         try? await Task.sleep(for: .seconds(1.5))
-        guard !Task.isCancelled, newSession == nil, !UIApplication.shared.isPresentingOverKeyWindow else { return }
+        guard !Task.isCancelled, newSession == nil, !showsLiveScore,
+              !UIApplication.shared.isPresentingOverKeyWindow else { return }
         guard await model.shouldRequestReview() else { return }
         requestReview()
         await model.markReviewRequested()
@@ -163,7 +164,10 @@ struct SessionsScreen: View {
 
     @ViewBuilder private func daySessions(on day: Date) -> some View {
         let sessions = model.sessions(on: day)
-        if sessions.isEmpty {
+        if model.isJournalEmpty, model.liveMatch == nil, day == model.today {
+            FirstRunCard(onScoreMatch: { showsLiveScore = true }, onAddSession: { create(on: day) })
+                .padding(16)
+        } else if sessions.isEmpty {
             Text(L.sessionsEmpty)
                 .font(.subheadline)
                 .foregroundStyle(.tertiary)

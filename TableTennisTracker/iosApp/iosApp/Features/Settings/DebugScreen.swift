@@ -42,6 +42,8 @@ struct DebugScreen: View {
                 }
                 .accessibilityIdentifier("debug.seedShowcase")
                 .disabled(model.isBusy)
+                Button(L.liveScoreAction, action: model.startShowcaseMatch)
+                    .accessibilityIdentifier("debug.startLiveMatch")
             }
             Section(L.debugReviewPromptTitle) {
                 Text(L.debugReviewPromptDescription)

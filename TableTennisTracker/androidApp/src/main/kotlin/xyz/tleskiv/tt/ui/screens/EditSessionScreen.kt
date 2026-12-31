@@ -40,8 +40,10 @@ import xyz.tleskiv.tt.viewmodel.sessions.PendingMatch
 @Composable
 fun EditSessionScreen(
 	sessionId: String,
+	isFromLiveMatch: Boolean = false,
 	onClose: () -> Unit = {},
-	viewModel: EditSessionScreenViewModel = koinViewModel { parametersOf(sessionId) }
+	onSaved: () -> Unit = onClose,
+	viewModel: EditSessionScreenViewModel = koinViewModel { parametersOf(sessionId, isFromLiveMatch) }
 ) {
 	val inputData = viewModel.inputData
 	val isFormValid by inputData.isFormValid.collectAsStateWithLifecycle()
@@ -55,7 +57,7 @@ fun EditSessionScreen(
 				navigationIcon = { BackButton(onClose) },
 				actions = {
 					Button(
-						onClick = { viewModel.saveSession(onClose) },
+						onClick = { viewModel.saveSession(onSaved) },
 						enabled = isFormValid && !uiState.isLoading && uiState.error == null
 					) {
 						Text(stringResource(R.string.action_save))
@@ -155,6 +157,20 @@ private fun EditSessionScreenContent(
 		onTypeSelected = { selectedSessionType = it }
 	)
 
+	val matchesField: @Composable () -> Unit = {
+		MatchesField(
+			matches = pendingMatches,
+			onAddMatch = { inputData.showAddMatchDialog.value = true },
+			onEditMatch = { match ->
+				inputData.editingMatch.value = match
+				inputData.showAddMatchDialog.value = true
+			},
+			onDeleteMatch = { match -> onRemovePendingMatch(match.id) }
+		)
+	}
+
+	if (selectedSessionType.isMatchBased) matchesField()
+
 	RpeField(rpeValue = rpeValue, onRpeChange = { rpeValue = it })
 
 	NotesField(
@@ -163,13 +179,5 @@ private fun EditSessionScreenContent(
 		onNotesChange = { notes = it }
 	)
 
-	MatchesField(
-		matches = pendingMatches,
-		onAddMatch = { inputData.showAddMatchDialog.value = true },
-		onEditMatch = { match ->
-			inputData.editingMatch.value = match
-			inputData.showAddMatchDialog.value = true
-		},
-		onDeleteMatch = { match -> onRemovePendingMatch(match.id) }
-	)
+	if (!selectedSessionType.isMatchBased) matchesField()
 }

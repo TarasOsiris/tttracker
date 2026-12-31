@@ -43,25 +43,8 @@ struct MatchEditorSheet: View {
 
     private var opponentSection: some View {
         Section(L.labelOpponent) {
-            TextField(L.labelOpponent, text: $model.opponentName)
-                .textInputAutocapitalization(.words)
-                .autocorrectionDisabled()
+            OpponentNameRows(name: $model.opponentName, suggestions: model.suggestions, onChoose: model.choose)
                 .onChange(of: model.opponentName) { _, _ in model.nameChanged() }
-
-            ForEach(model.suggestions) { opponent in
-                Button {
-                    model.choose(opponent)
-                } label: {
-                    HStack {
-                        Text(opponent.name).foregroundStyle(.primary)
-                        if let subtitle = opponent.subtitle {
-                            Text(subtitle).font(.caption).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                    }
-                }
-                .accessibilityElement(children: .combine)
-            }
         }
     }
 

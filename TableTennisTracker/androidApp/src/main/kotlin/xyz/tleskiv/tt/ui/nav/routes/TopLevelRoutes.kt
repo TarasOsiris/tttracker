@@ -6,11 +6,13 @@ sealed interface TopLevelRoute
 
 data object CoreAppRoute : TopLevelRoute
 
-data class CreateSessionRoute(val initialDate: LocalDate? = null) : TopLevelRoute
+data class CreateSessionRoute(val initialDate: LocalDate? = null, val isFromLiveMatch: Boolean = false) : TopLevelRoute
 
 data class SessionDetailsRoute(val sessionId: String) : TopLevelRoute
 
-data class EditSessionRoute(val sessionId: String) : TopLevelRoute
+data class EditSessionRoute(val sessionId: String, val isFromLiveMatch: Boolean = false) : TopLevelRoute
+
+data object LiveScoreRoute : TopLevelRoute
 
 data object SettingsRoute : TopLevelRoute
 

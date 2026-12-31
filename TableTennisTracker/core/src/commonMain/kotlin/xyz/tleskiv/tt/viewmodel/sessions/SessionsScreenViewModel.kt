@@ -10,6 +10,7 @@ import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import kotlinx.datetime.yearMonth
 import xyz.tleskiv.tt.data.model.enums.SessionType
+import xyz.tleskiv.tt.livematch.LiveMatch
 import xyz.tleskiv.tt.util.today
 import xyz.tleskiv.tt.viewmodel.ViewModelBase
 import kotlin.uuid.Uuid
@@ -19,6 +20,11 @@ private const val DATE_LIST_RANGE_DAYS = 365
 
 abstract class SessionsScreenViewModel : ViewModelBase() {
 	abstract val sessions: StateFlow<Map<LocalDate, List<SessionUiModel>>>
+
+	/** True once the journal is known to have no session at all; false while it loads. */
+	abstract val isJournalEmpty: StateFlow<Boolean>
+
+	abstract val liveMatch: StateFlow<LiveMatch?>
 
 	data class SessionUiModel(
 		val id: Uuid,

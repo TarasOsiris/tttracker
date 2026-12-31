@@ -377,4 +377,34 @@
 	<string name="hc_workout_missing">This workout isn\'t in Health Connect on this device.</string>
 	<string name="hc_energy_format">%1$d kcal</string>
 	<string name="hc_pro_benefit_title">Heart rate from Health Connect</string>
+
+	<!-- Live score -->
+	<string name="live_score_title">Live Score</string>
+	<string name="live_score_action">Score a Match</string>
+	<string name="live_score_opponent_optional">Opponent (optional)</string>
+	<string name="live_score_best_of">Best of (games)</string>
+	<string name="live_score_points_per_game">Points per game</string>
+	<string name="live_score_first_serve">First serve</string>
+	<string name="live_score_start">Start Match</string>
+	<string name="live_score_serve">Serve</string>
+	<string name="live_score_game_format">Game %1$d</string>
+	<string name="live_score_games_won_format">Games won: %1$d</string>
+	<string name="live_score_add_point">Add a point</string>
+	<string name="live_score_undo">Undo</string>
+	<string name="live_score_swap_sides">Swap sides</string>
+	<string name="live_score_end_match">End Match</string>
+	<string name="live_score_keep_playing">Keep Playing</string>
+	<string name="live_score_you_won">You won!</string>
+	<string name="live_score_opponent_won">%1$s won</string>
+	<string name="live_score_match_ended">Match ended</string>
+	<string name="live_score_save">Save to Journal</string>
+	<string name="live_score_name_hint">Add your opponent\'s name to save this match.</string>
+	<string name="live_score_level_hint">The games are level. Finish one more game to save a result.</string>
+	<string name="live_score_discard">Discard Match</string>
+	<string name="live_score_discard_title">Discard this match?</string>
+	<string name="live_score_discard_message">The score is not in your journal yet. This action cannot be undone.</string>
+	<string name="live_score_in_progress">Match in progress</string>
+	<string name="live_score_resume">Resume</string>
+	<string name="first_run_title">Start your table tennis journal</string>
+	<string name="first_run_message">Score a match point by point, or log today\'s training.</string>
 </resources>

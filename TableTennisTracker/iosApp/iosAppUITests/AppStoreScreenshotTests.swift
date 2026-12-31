@@ -59,7 +59,7 @@ final class AppStoreScreenshotTests: XCTestCase {
         isPad
             ? ["01-sessions", "02-sessionForm", "03-analytics", "07-dark"]
             : ["01-sessions", "02-sessionForm", "03-analytics", "04-matchEditor",
-               "05-calendar", "06-opponents", "07-dark", "08-settings"]
+               "05-calendar", "06-opponents", "07-dark", "08-settings", "09-liveScore"]
     }
 
     override func setUp() {
@@ -146,6 +146,8 @@ final class AppStoreScreenshotTests: XCTestCase {
             closeSettings()
         }
 
+        if !isPad { captureLiveScore(locale: locale) }
+
         // Relaunch rather than capture straight after the switch: changing the theme rebuilds the
         // tab, and the rebuilt sessions list comes back parked a day off today with the "Today"
         // action hidden, so there is nothing to tap to recover it.
@@ -158,6 +160,25 @@ final class AppStoreScreenshotTests: XCTestCase {
         if isPad { tapFirstHittable("session.row") }
         capture(locale, "07-dark")
         setTheme(.system)
+    }
+
+    /// The debug screen puts the showcase match under way; scoring it by hand would take 70 taps.
+    /// It is discarded after, or its banner would stay over the dark shot.
+    private func captureLiveScore(locale: String) {
+        openSettings()
+        scrollTo("settings.debug")
+        tap("settings.debug")
+        tap("debug.startLiveMatch")
+        navigateBack()
+        closeSettings()
+        showSessionsAtToday()
+        tap("sessions.liveMatch")
+        waitFor("liveScore.mySide")
+        capture(locale, "09-liveScore")
+        tap("liveScore.end")
+        tap("liveScore.discard")
+        tap("liveScore.discardConfirm")
+        waitFor("sessions.scoreMatch")
     }
 
     /// Settings → Developer → Debug → clear, then seed.
